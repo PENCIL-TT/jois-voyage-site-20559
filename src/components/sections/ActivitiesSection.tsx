@@ -12,8 +12,8 @@ export const ActivitiesSection = () => {
             alt="Performing arts activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jois-yellow/90 to-transparent flex items-end p-6 lg:p-8">
-            <div className="space-y-3 lg:space-y-4 text-foreground">
+          <div className="absolute inset-0 bg-gradient-to-t from-jois-yellow/60 to-transparent flex items-end p-6 lg:p-8">
+            <div className="space-y-3 lg:space-y-4 text-white">
               <Music className="w-12 h-12 lg:w-14 lg:h-14" />
               <h2 className="font-heading text-2xl lg:text-3xl font-bold">Performing Arts</h2>
               <p className="font-body text-sm lg:text-base">
@@ -31,8 +31,8 @@ export const ActivitiesSection = () => {
             alt="Physical education activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jois-green/90 to-transparent flex items-end p-6 lg:p-8">
-            <div className="space-y-3 lg:space-y-4 text-foreground">
+          <div className="absolute inset-0 bg-gradient-to-t from-jois-green/60 to-transparent flex items-end p-6 lg:p-8">
+            <div className="space-y-3 lg:space-y-4 text-white">
               <Ship className="w-12 h-12 lg:w-14 lg:h-14" />
               <h2 className="font-heading text-2xl lg:text-3xl font-bold">Physical Education</h2>
               <p className="font-body text-sm lg:text-base">
@@ -50,8 +50,8 @@ export const ActivitiesSection = () => {
             alt="Cooking activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jois-pink/90 to-transparent flex items-end p-6 lg:p-8">
-            <div className="space-y-3 lg:space-y-4 text-primary-foreground">
+          <div className="absolute inset-0 bg-gradient-to-t from-jois-pink/60 to-transparent flex items-end p-6 lg:p-8">
+            <div className="space-y-3 lg:space-y-4 text-white">
               <div className="text-4xl lg:text-5xl">👨‍🍳</div>
               <h2 className="font-heading text-2xl lg:text-3xl font-bold">Flameless Cooking</h2>
               <p className="font-body text-sm lg:text-base">
@@ -69,8 +69,8 @@ export const ActivitiesSection = () => {
             alt="Art and craft activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-jois-blue/90 to-transparent flex items-end p-6 lg:p-8">
-            <div className="space-y-3 lg:space-y-4 text-primary-foreground">
+          <div className="absolute inset-0 bg-gradient-to-t from-jois-blue/60 to-transparent flex items-end p-6 lg:p-8">
+            <div className="space-y-3 lg:space-y-4 text-white">
               <Palette className="w-12 h-12 lg:w-14 lg:h-14" />
               <h2 className="font-heading text-2xl lg:text-3xl font-bold">Art & Craft</h2>
               <p className="font-body text-sm lg:text-base">
