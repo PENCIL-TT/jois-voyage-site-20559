@@ -1,8 +1,4 @@
 import { Music, Ship, Palette } from "lucide-react";
-import performingArtsImage from "@/assets/performing-arts.jpg";
-import physicalEdImage from "@/assets/physical-education.jpg";
-import cookingImage from "@/assets/cooking.jpg";
-import artCraftImage from "@/assets/art-craft.jpg";
 
 export const ActivitiesSection = () => {
   return (
@@ -12,7 +8,7 @@ export const ActivitiesSection = () => {
         {/* Performing Arts */}
         <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
           <img
-            src={performingArtsImage}
+            src="/Performingarts.jpg"
             alt="Performing arts activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
@@ -31,7 +27,7 @@ export const ActivitiesSection = () => {
         {/* Physical Education */}
         <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
           <img
-            src={physicalEdImage}
+            src="/physical education.jpg"
             alt="Physical education activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
@@ -50,7 +46,7 @@ export const ActivitiesSection = () => {
         {/* Flameless Cooking */}
         <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
           <img
-            src={cookingImage}
+            src="/Flameless Cooking.jpg"
             alt="Cooking activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
@@ -69,7 +65,7 @@ export const ActivitiesSection = () => {
         {/* Art & Craft */}
         <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
           <img
-            src={artCraftImage}
+            src="/artncraft.jpg"
             alt="Art and craft activities"
             className="w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-700"
           />
