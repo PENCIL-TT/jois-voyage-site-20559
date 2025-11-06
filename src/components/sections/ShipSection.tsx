@@ -3,6 +3,7 @@ import React from "react";
 import { Card } from "@/components/ui/card";
 import { Users, Anchor, BookOpen, Palette } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { FloatingObjects } from "./FloatingObjects";
 
 type Item = {
   num: string;
@@ -54,9 +55,10 @@ export const ShipSection: React.FC = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="ship"
-      className="w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8"
+      className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1400px]">
+      <FloatingObjects />
+      <div className="relative z-10 mx-auto max-w-[1400px]">
         {/* Walker-style layout */}
         <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
           {ITEMS.map((item, idx) => (
