@@ -11,7 +11,7 @@ export const VisionMissionSection: React.FC = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="vision-mission"
-      className="w-full px-6 lg:px-16 py-20 bg-gradient-to-b from-background via-muted/30 to-background"
+      className="w-full px-6 lg:px-16 py-20 bg-[rgba(243,229,211,0.4)]" // ✅ soft sandal with low opacity
     >
       <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2 items-stretch">
         {/* VISION */}
