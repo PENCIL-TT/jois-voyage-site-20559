@@ -1,5 +1,5 @@
-import { Ship } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/jois-logo.png";
 
 interface HeaderProps {
   scrollProgress: number;
@@ -15,7 +15,11 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Ship className="w-8 h-8 lg:w-10 lg:h-10 text-primary animate-pulse" />
+          <img 
+            src={logo} 
+            alt="JOIS Logo" 
+            className="h-10 lg:h-14 w-auto object-contain"
+          />
           <div className="hidden sm:block">
             <h1 className="font-heading text-lg lg:text-xl font-bold leading-tight">
               <span className="text-jois-pink">Junior</span>{" "}

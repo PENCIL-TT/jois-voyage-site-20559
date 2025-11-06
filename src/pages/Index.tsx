@@ -7,6 +7,8 @@ import { CurriculumSection } from "@/components/sections/CurriculumSection";
 import { MontessoriSection } from "@/components/sections/MontessoriSection";
 import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
 import { ProgramsSection } from "@/components/sections/ProgramsSection";
+import { ScheduleSection } from "@/components/sections/ScheduleSection";
+import { DaycareSection } from "@/components/sections/DaycareSection";
 import { SafetySection } from "@/components/sections/SafetySection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 
@@ -43,6 +45,8 @@ const Index = () => {
         <MontessoriSection />
         <ActivitiesSection />
         <ProgramsSection />
+        <ScheduleSection />
+        <DaycareSection />
         <SafetySection />
         <ClosingSection />
       </main>
