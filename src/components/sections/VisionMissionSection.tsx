@@ -2,91 +2,82 @@
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { Telescope, Target } from "lucide-react";
 
-export const VisionMissionSection = () => {
-  const { ref, isVisible } = useScrollAnimation(0.2);
+export const VisionMissionSection: React.FC = () => {
+  const { ref, isVisible } = useScrollAnimation(0.15);
 
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="vision-mission"
-      className="w-full bg-gradient-to-br from-background via-muted/40 to-background py-12 px-6 lg:px-16"
+      className="w-full px-6 lg:px-16 py-10 bg-gradient-to-b from-background via-muted/30 to-background"
     >
-      {/* Heading */}
-      <div
-        className={[
-          "max-w-6xl mx-auto text-center mb-10",
-          isVisible ? "animate-fade-in-up" : "opacity-0 translate-y-4",
-        ].join(" ")}
-        style={{ animationDelay: "50ms", animationFillMode: "both" }}
-      >
-        <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground mb-3">
-          Vision &amp; Mission
-        </h2>
-        <p className="text-foreground/70 text-base md:text-lg">
-          Our guiding light for every child’s journey of discovery.
-        </p>
-      </div>
+      <div className="max-w-6xl mx-auto grid gap-8 md:grid-cols-2">
+        {/* VISION */}
+        <div className="relative">
+          {/* top badge */}
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 z-10">
+            <div className="h-14 w-14 rounded-full bg-white/10 ring-4 ring-white/40 shadow-md backdrop-blur flex items-center justify-center">
+              <Telescope className="h-6 w-6 text-white" />
+            </div>
+          </div>
 
-      {/* Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        {/* Vision */}
-        <Card
-          className={[
-            "p-8 rounded-3xl shadow-xl bg-card/70 backdrop-blur",
-            "transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl",
-            isVisible ? "animate-fade-in-up" : "opacity-0 translate-y-6",
-          ].join(" ")}
-          style={{ animationDelay: "150ms", animationFillMode: "both" }}
-        >
-          <h3 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-4">
-            Vision
-          </h3>
-          <p className="font-body text-lg md:text-xl text-foreground/80 leading-relaxed italic">
-            “To be a guiding light in every child’s odyssey of discovery,
-            inspiring lifelong learning and holistic growth.”
-          </p>
-          {/* subtle underline that slides in */}
-          <span
+          <Card
             className={[
-              "mt-5 block h-1 w-20 rounded-full bg-jois-blue/70",
-              isVisible ? "animate-slide-in" : "opacity-0 -translate-x-full",
+              "rounded-3xl shadow-xl text-white",
+              "bg-jois-blue", // uses your Tailwind token (hsl var)
+              "px-6 md:px-8 py-8 md:py-10",
+              "transition-all duration-300",
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
             ].join(" ")}
-            style={{ animationDelay: "300ms", animationFillMode: "both" }}
-          />
-        </Card>
+          >
+            <div className="space-y-5">
+              <h3 className="tracking-[0.35em] text-sm md:text-[0.95rem] font-extrabold uppercase">
+                Vision
+              </h3>
+              <p className="text-base md:text-lg leading-relaxed">
+                “To be a guiding light in every child’s odyssey of discovery, inspiring lifelong
+                learning and holistic growth.”
+              </p>
+            </div>
+          </Card>
 
-        {/* Mission */}
-        <Card
-          className={[
-            "p-8 rounded-3xl shadow-xl bg-card/70 backdrop-blur",
-            "transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl",
-            isVisible ? "animate-fade-in-up" : "opacity-0 translate-y-6",
-          ].join(" ")}
-          style={{ animationDelay: "250ms", animationFillMode: "both" }}
-        >
-          <h3 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground mb-4">
-            Mission
-          </h3>
-          <p className="font-body text-lg md:text-xl text-foreground/80 leading-relaxed italic">
-            “At JOIS, we craft joyful, child-first experiences that ignite
-            imagination, nurture character, and prepare young minds to soar —
-            ready for both academic success and life’s grand adventures with
-            confidence and freedom.”
-          </p>
-          <span
+          {/* subtle glow */}
+          <div className="mx-6 mt-3 h-6 rounded-full bg-jois-blue/20 blur-xl" />
+        </div>
+
+        {/* MISSION */}
+        <div className="relative">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 z-10">
+            <div className="h-14 w-14 rounded-full bg-white/10 ring-4 ring-white/40 shadow-md backdrop-blur flex items-center justify-center">
+              <Target className="h-6 w-6 text-white" />
+            </div>
+          </div>
+
+          <Card
             className={[
-              "mt-5 block h-1 w-20 rounded-full bg-jois-green/70",
-              isVisible ? "animate-slide-in" : "opacity-0 -translate-x-full",
+              "rounded-3xl shadow-xl text-white",
+              "bg-jois-green",
+              "px-6 md:px-8 py-8 md:py-10",
+              "transition-all duration-300",
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
             ].join(" ")}
-            style={{ animationDelay: "400ms", animationFillMode: "both" }}
-          />
-        </Card>
-      </div>
+          >
+            <div className="space-y-5">
+              <h3 className="tracking-[0.35em] text-sm md:text-[0.95rem] font-extrabold uppercase">
+                Mission
+              </h3>
+              <p className="text-base md:text-lg leading-relaxed">
+                “At JOIS, we craft joyful, child-first experiences that ignite imagination, nurture
+                character, and prepare young minds to soar — ready for both academic success and
+                life’s grand adventures with confidence and freedom.”
+              </p>
+            </div>
+          </Card>
 
-      {/* Decorative bottom wave (very subtle, optional) */}
-      <div className="pointer-events-none mt-12 max-w-6xl mx-auto h-2 overflow-hidden rounded-full bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-blue">
-        <div className="h-full w-[160%] -translate-x-1/4 animate-wave bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+          <div className="mx-6 mt-3 h-6 rounded-full bg-jois-green/20 blur-xl" />
+        </div>
       </div>
     </section>
   );
