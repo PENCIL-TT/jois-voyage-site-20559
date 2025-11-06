@@ -1,0 +1,53 @@
+import { useEffect, useState } from "react";
+import { Header } from "@/components/layout/Header";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { PhilosophySection } from "@/components/sections/PhilosophySection";
+import { ShipSection } from "@/components/sections/ShipSection";
+import { CurriculumSection } from "@/components/sections/CurriculumSection";
+import { MontessoriSection } from "@/components/sections/MontessoriSection";
+import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
+import { ProgramsSection } from "@/components/sections/ProgramsSection";
+import { SafetySection } from "@/components/sections/SafetySection";
+import { ClosingSection } from "@/components/sections/ClosingSection";
+
+const Index = () => {
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollElement = document.scrollingElement || document.documentElement;
+      const { scrollTop, scrollHeight, clientHeight } = scrollElement;
+      const maxScroll = scrollHeight - clientHeight;
+      const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+      setScrollProgress(progress);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  return (
+    <>
+      <Header scrollProgress={scrollProgress} />
+
+      <main className="pt-16 lg:pt-20 space-y-0">
+        <HeroSection />
+        <PhilosophySection />
+        <ShipSection />
+        <CurriculumSection />
+        <MontessoriSection />
+        <ActivitiesSection />
+        <ProgramsSection />
+        <SafetySection />
+        <ClosingSection />
+      </main>
+    </>
+  );
+};
+
+export default Index;
