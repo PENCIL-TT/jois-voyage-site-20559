@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
 import { ShipSection } from "@/components/sections/ShipSection";
+import { VisionMissionSection } from "@/components/sections/VisionMissionSection"; // ✅ NEW
 import { CurriculumSection } from "@/components/sections/CurriculumSection";
 import { MontessoriSection } from "@/components/sections/MontessoriSection";
 import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
@@ -41,6 +42,7 @@ const Index = () => {
         <HeroSection />
         <PhilosophySection />
         <ShipSection />
+        <VisionMissionSection /> {/* ✅ NEW */}
         <CurriculumSection />
         <MontessoriSection />
         <ActivitiesSection />
