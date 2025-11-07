@@ -41,12 +41,12 @@ const Index = () => {
       <main className="pt-16 lg:pt-20 space-y-0">
         <HeroSection />
         <PhilosophySection />
+         <VisionMissionSection /> {/* ✅ NEW */}
         <ShipSection />
-        <VisionMissionSection /> {/* ✅ NEW */}
+        <ProgramsSection />
         <CurriculumSection />
         <MontessoriSection />
         <ActivitiesSection />
-        <ProgramsSection />
         <ScheduleSection />
         <DaycareSection />
         <SafetySection />
