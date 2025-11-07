@@ -1,17 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-
 import { HeroSection } from "@/components/sections/HeroSection";
-import { ServicesSection } from "@/components/sections/ServicesSection"; // ← use ServicesSection instead of ShipSection
-
-// keep your other sections if you use them:
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
-import { VisionMissionSection } from "@/components/sections/VisionMissionSection";
+import { ShipSection } from "@/components/sections/ShipSection";
+import { VisionMissionSection } from "@/components/sections/VisionMissionSection"; // ✅ NEW
 import { CurriculumSection } from "@/components/sections/CurriculumSection";
 import { MontessoriSection } from "@/components/sections/MontessoriSection";
 import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
 import { ProgramsSection } from "@/components/sections/ProgramsSection";
+import { ScheduleSection } from "@/components/sections/ScheduleSection";
+import { DaycareSection } from "@/components/sections/DaycareSection";
 import { SafetySection } from "@/components/sections/SafetySection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 
@@ -26,34 +24,35 @@ const Index = () => {
       const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
       setScrollProgress(progress);
     };
-    window.addEventListener("scroll", updateProgress, { passive: true });
+
     updateProgress();
-    return () => window.removeEventListener("scroll", updateProgress);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
+    <>
+      <Header scrollProgress={scrollProgress} />
 
-      <main className="flex-grow">
-        {/* Dark hero */}
+      <main className="pt-16 lg:pt-20 space-y-0">
         <HeroSection />
-        {/* White rounded services strip just below hero */}
-        <ServicesSection />
-
-        {/* keep the rest of your site sections as-is */}
         <PhilosophySection />
-        <VisionMissionSection />
+         <VisionMissionSection /> {/* ✅ NEW */}
+        <ShipSection />
+        <ProgramsSection />
         <CurriculumSection />
         <MontessoriSection />
         <ActivitiesSection />
-        <ProgramsSection />
+        <ScheduleSection />
+        <DaycareSection />
         <SafetySection />
         <ClosingSection />
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 
