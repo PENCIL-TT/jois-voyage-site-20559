@@ -1,4 +1,4 @@
-import { Camera, Shield, Clock, Eye, Lock, Wifi } from "lucide-react";
+import { Camera, Shield, Clock, Eye, Lock, CheckCircle2, Monitor } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 export const SafetySection = () => {
@@ -30,137 +30,160 @@ export const SafetySection = () => {
     {
       icon: Shield,
       title: "Secure Access",
-      description: "Military-grade encryption with password-protected viewing for authorized parents only",
-      color: "from-emerald-400 to-teal-500",
-      bgColor: "bg-emerald-500/10"
+      description: "End-to-end encrypted connections with multi-factor authentication ensure only authorized parents can access their child's classroom feed.",
+      color: "text-emerald-600"
     },
     {
-      icon: Camera,
-      title: "Real-Time Streaming",
-      description: "Crystal-clear HD video streaming so you can watch your child's activities as they happen",
-      color: "from-blue-400 to-indigo-500",
-      bgColor: "bg-blue-500/10"
+      icon: Monitor,
+      title: "HD Live Streaming",
+      description: "High-definition video quality with adaptive streaming technology provides clear, real-time visibility into your child's daily activities.",
+      color: "text-blue-600"
     },
     {
       icon: Clock,
       title: "24/7 Availability",
-      description: "Access footage anytime, anywhere from your phone, tablet, or computer",
-      color: "from-purple-400 to-pink-500",
-      bgColor: "bg-purple-500/10"
+      description: "Access from any device, anywhere in the world. Our cloud infrastructure ensures reliable connectivity at all times.",
+      color: "text-purple-600"
     }
+  ];
+
+  const securityFeatures = [
+    "SSL/TLS Encryption",
+    "GDPR Compliant",
+    "SOC 2 Certified",
+    "Regular Security Audits"
   ];
 
   return (
     <section 
       ref={ref}
-      className="relative w-full min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 lg:p-16 overflow-hidden"
+      className="relative w-full min-h-screen flex items-center justify-center bg-white p-6 lg:p-16 overflow-hidden"
     >
-      {/* Animated background grid */}
-      <div className="absolute inset-0 opacity-20">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 opacity-[0.02]">
         <div className="absolute inset-0" style={{
-          backgroundImage: 'linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px)',
-          backgroundSize: '50px 50px'
+          backgroundImage: 'radial-gradient(circle, #000 1px, transparent 1px)',
+          backgroundSize: '24px 24px'
         }}></div>
       </div>
 
-      {/* Glowing orbs */}
-      <div className="absolute top-20 left-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-
-      <div className={`relative z-10 max-w-6xl w-full space-y-12 lg:space-y-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+      <div className={`relative z-10 max-w-7xl w-full space-y-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         
         {/* Header */}
-        <div className="text-center space-y-6">
-          <div className="inline-flex items-center justify-center w-20 h-20 lg:w-28 lg:h-28 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-2xl shadow-blue-500/50 mb-4">
-            <Eye className="w-10 h-10 lg:w-14 lg:h-14 animate-pulse" />
+        <div className="text-center space-y-8 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-100 rounded-full">
+            <Lock className="w-4 h-4 text-slate-600" />
+            <span className="text-sm font-semibold text-slate-700 tracking-wide uppercase">Parental Monitoring System</span>
           </div>
           
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 rounded-full border border-blue-400/30 backdrop-blur-sm">
-              <Lock className="w-4 h-4" />
-              <span className="text-sm font-semibold">Parent Safety Portal</span>
-            </div>
-            
-            <h2 className="font-heading text-4xl md:text-5xl lg:text-7xl font-extrabold">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
-                Live CCTV Access
-              </span>
-            </h2>
-            
-            <p className="font-body text-lg lg:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-              Stay connected with your child's day through secure, real-time video streaming. 
-              Your peace of mind is our top priority.
-            </p>
-          </div>
+          <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
+            Live CCTV Surveillance Access
+          </h2>
+          
+          <p className="font-body text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+            Experience unparalleled transparency and peace of mind with our secure parent portal. 
+            Monitor your child's learning environment in real-time through our professionally 
+            managed surveillance system.
+          </p>
         </div>
 
-        {/* Feature cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={index}
-                className={`group relative bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 hover:border-slate-600 transition-all duration-500 hover:scale-105 hover:shadow-2xl ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                style={{ transitionDelay: `${index * 150}ms` }}
-              >
-                {/* Gradient overlay on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-10 rounded-3xl transition-opacity duration-500`}></div>
-                
-                {/* Content */}
-                <div className="relative z-10 space-y-4">
-                  <div className={`inline-flex items-center justify-center w-16 h-16 ${feature.bgColor} rounded-2xl group-hover:scale-110 transition-transform duration-500`}>
-                    <Icon className={`w-8 h-8 bg-clip-text text-transparent bg-gradient-to-br ${feature.color}`} style={{ fill: 'url(#gradient)' }} />
-                    <svg width="0" height="0">
-                      <defs>
-                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="rgb(96, 165, 250)" />
-                          <stop offset="100%" stopColor="rgb(147, 51, 234)" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  
-                  <h3 className="font-heading text-xl lg:text-2xl font-bold text-white">
-                    {feature.title}
-                  </h3>
-                  
-                  <p className="font-body text-sm lg:text-base text-slate-400 leading-relaxed">
-                    {feature.description}
-                  </p>
+        {/* Main feature showcase */}
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          {/* Visual representation */}
+          <div className={`relative transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
+            <div className="relative bg-slate-50 rounded-2xl p-8 lg:p-12 border-2 border-slate-200">
+              <div className="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl flex items-center justify-center relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10"></div>
+                <Eye className="w-20 h-20 text-white/80 relative z-10" />
+                <div className="absolute top-4 right-4 flex items-center gap-2 bg-red-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  LIVE
                 </div>
-
-                {/* Corner accent */}
-                <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${feature.color} opacity-5 rounded-bl-full`}></div>
               </div>
-            );
-          })}
+              <div className="mt-6 grid grid-cols-3 gap-4">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="aspect-video bg-slate-200 rounded-lg flex items-center justify-center">
+                    <Camera className="w-6 h-6 text-slate-400" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Features list */}
+          <div className={`space-y-8 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <div key={index} className="flex gap-6">
+                  <div className="flex-shrink-0">
+                    <div className="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center">
+                      <Icon className={`w-7 h-7 ${feature.color}`} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-heading text-xl font-bold text-slate-900">
+                      {feature.title}
+                    </h3>
+                    <p className="font-body text-slate-600 leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Bottom banner */}
-        <div className="relative">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 p-8 lg:p-10 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 backdrop-blur-sm rounded-3xl border border-slate-700/50">
-            <div className="flex items-center gap-3">
-              <Wifi className="w-6 h-6 text-green-400 animate-pulse" />
-              <span className="font-semibold text-lg">Always Online</span>
+        {/* Security certifications */}
+        <div className="bg-slate-50 rounded-2xl p-8 lg:p-12 border-2 border-slate-200">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                <Shield className="w-6 h-6 text-emerald-600" />
+              </div>
+              <div>
+                <h3 className="font-heading text-xl font-bold text-slate-900 mb-1">
+                  Enterprise-Grade Security
+                </h3>
+                <p className="text-slate-600 text-sm">
+                  Protecting your family's privacy with industry-leading standards
+                </p>
+              </div>
             </div>
-            <div className="hidden md:block w-px h-8 bg-slate-600"></div>
-            <div className="flex items-center gap-3">
-              <Shield className="w-6 h-6 text-blue-400" />
-              <span className="font-semibold text-lg">Bank-Level Security</span>
-            </div>
-            <div className="hidden md:block w-px h-8 bg-slate-600"></div>
-            <div className="flex items-center gap-3">
-              <Camera className="w-6 h-6 text-purple-400" />
-              <span className="font-semibold text-lg">HD Quality</span>
+            
+            <div className="flex flex-wrap justify-center gap-4">
+              {securityFeatures.map((item, index) => (
+                <div key={index} className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span className="text-sm font-semibold text-slate-700">{item}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* CTA text */}
+        {/* Stats/Benefits bar */}
+        <div className="grid sm:grid-cols-3 gap-6 lg:gap-8">
+          <div className="text-center p-6 bg-slate-50 rounded-xl border border-slate-200">
+            <div className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">99.9%</div>
+            <div className="text-sm text-slate-600">Uptime Guarantee</div>
+          </div>
+          <div className="text-center p-6 bg-slate-50 rounded-xl border border-slate-200">
+            <div className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">&lt;2s</div>
+            <div className="text-sm text-slate-600">Stream Latency</div>
+          </div>
+          <div className="text-center p-6 bg-slate-50 rounded-xl border border-slate-200">
+            <div className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">1080p</div>
+            <div className="text-sm text-slate-600">HD Quality</div>
+          </div>
+        </div>
+
+        {/* Footer note */}
         <div className="text-center">
-          <p className="text-slate-400 text-sm lg:text-base">
-            All footage is stored securely and accessible only to registered parents
+          <p className="text-sm text-slate-500">
+            All footage is encrypted in transit and at rest. Access credentials are never stored in plain text. 
+            Compliant with international data protection regulations.
           </p>
         </div>
       </div>
