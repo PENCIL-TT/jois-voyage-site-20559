@@ -124,52 +124,125 @@ export const ClosingSection = () => {
             })}
           </div>
 
-          {/* Footer */}
-          <div className="border-t border-slate-800 pt-12">
-            <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
-              {/* Logo & Copyright */}
-              <div className="text-center lg:text-left">
-                <h3 className="font-heading text-2xl font-bold mb-2">
-                  Junior Odyssey International School
-                </h3>
-                <p className="text-sm text-slate-400">
-                  © 2024 JOIS. All rights reserved. | Privacy Policy | Terms of Service
-                </p>
-              </div>
 
-              {/* Social Links */}
-              <div className="flex items-center gap-4">
+        </div>
+      </div>
+
+      {/* Comprehensive Footer */}
+      <div className="relative z-10 bg-slate-950 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-6 lg:px-16 py-12 lg:py-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+            {/* About Column */}
+            <div className="space-y-4">
+              <h4 className="font-heading text-xl font-bold mb-4">About JOIS</h4>
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Junior Odyssey International School is committed to nurturing young minds through innovative early years education that combines academic excellence with holistic development.
+              </p>
+              <div className="flex items-center gap-3 pt-2">
                 {socialLinks.map((social, index) => {
                   const Icon = social.icon;
                   return (
                     <button
                       key={index}
-                      className="w-10 h-10 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center transition-colors duration-300 group"
+                      className="w-9 h-9 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center transition-colors duration-300 group"
                       aria-label={social.label}
                     >
-                      <Icon className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
+                      <Icon className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
                     </button>
                   );
                 })}
               </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Accreditation badges */}
-      <div className="relative z-10 bg-slate-950 border-t border-slate-800 py-8">
-        <div className="max-w-7xl mx-auto px-6 lg:px-16">
-          <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-            <div className="text-sm text-slate-500">Accredited by:</div>
-            <div className="px-6 py-2 bg-slate-900 rounded-lg text-sm text-slate-400 border border-slate-800">
-              Ministry of Education
+            {/* Quick Links Column */}
+            <div className="space-y-4">
+              <h4 className="font-heading text-xl font-bold mb-4">Quick Links</h4>
+              <ul className="space-y-3">
+                {['About Us', 'Curriculum', 'Admissions', 'Faculty', 'Gallery', 'News & Events'].map((link, index) => (
+                  <li key={index}>
+                    <a href="#" className="text-sm text-slate-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group">
+                      <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all duration-300" />
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="px-6 py-2 bg-slate-900 rounded-lg text-sm text-slate-400 border border-slate-800">
-              International Schools Association
+
+            {/* Programs Column */}
+            <div className="space-y-4">
+              <h4 className="font-heading text-xl font-bold mb-4">Our Programs</h4>
+              <ul className="space-y-3">
+                {['Nursery (2-3 years)', 'Pre-KG (3-4 years)', 'LKG (4-5 years)', 'UKG (5-6 years)', 'Daycare Services', 'Summer Programs'].map((program, index) => (
+                  <li key={index}>
+                    <a href="#" className="text-sm text-slate-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group">
+                      <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -ml-5 group-hover:ml-0 transition-all duration-300" />
+                      {program}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="px-6 py-2 bg-slate-900 rounded-lg text-sm text-slate-400 border border-slate-800">
-              Early Years Foundation Stage
+
+            {/* Contact Column */}
+            <div className="space-y-4">
+              <h4 className="font-heading text-xl font-bold mb-4">Get in Touch</h4>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
+                  <div className="text-sm text-slate-400">
+                    <p>123 Learning Lane</p>
+                    <p>Education District</p>
+                    <p>Bengaluru, Karnataka 560001</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-blue-400 flex-shrink-0" />
+                  <a href="tel:+918012345678" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    +91 80 1234 5678
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-blue-400 flex-shrink-0" />
+                  <a href="mailto:admissions@jois.edu" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    admissions@jois.edu
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Accreditation Section */}
+          <div className="border-t border-slate-800 pt-8 pb-8">
+            <div className="flex flex-wrap justify-center items-center gap-6 mb-8">
+              <div className="text-sm text-slate-500 font-semibold">Accredited by:</div>
+              <div className="px-5 py-2.5 bg-slate-900 rounded-lg text-sm text-slate-400 border border-slate-800 hover:border-slate-700 transition-colors">
+                Ministry of Education
+              </div>
+              <div className="px-5 py-2.5 bg-slate-900 rounded-lg text-sm text-slate-400 border border-slate-800 hover:border-slate-700 transition-colors">
+                International Schools Association
+              </div>
+              <div className="px-5 py-2.5 bg-slate-900 rounded-lg text-sm text-slate-400 border border-slate-800 hover:border-slate-700 transition-colors">
+                Early Years Foundation Stage
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="border-t border-slate-800 pt-8">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              <p className="text-sm text-slate-500 text-center md:text-left">
+                © 2024 Junior Odyssey International School. All rights reserved.
+              </p>
+              <div className="flex flex-wrap justify-center gap-6 text-sm">
+                <a href="#" className="text-slate-500 hover:text-white transition-colors">Privacy Policy</a>
+                <span className="text-slate-700">|</span>
+                <a href="#" className="text-slate-500 hover:text-white transition-colors">Terms of Service</a>
+                <span className="text-slate-700">|</span>
+                <a href="#" className="text-slate-500 hover:text-white transition-colors">Cookie Policy</a>
+                <span className="text-slate-700">|</span>
+                <a href="#" className="text-slate-500 hover:text-white transition-colors">Sitemap</a>
+              </div>
             </div>
           </div>
         </div>
