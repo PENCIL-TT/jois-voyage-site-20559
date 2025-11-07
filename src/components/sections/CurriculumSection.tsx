@@ -32,16 +32,17 @@ export const CurriculumSection = () => {
     >
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 xl:px-10 py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* LEFT: Red content box */}
-          <div className="lg:col-span-8">
+          {/* LEFT SIDE — full height red box */}
+          <div className="lg:col-span-8 flex">
             <div
-              className={`relative overflow-hidden rounded-[18px] p-6 md:p-10 bg-gradient-to-br from-[#d1382f] via-[#d74437] to-[#e25a45] text-white shadow-xl transition-all duration-700 ${
+              className={`relative flex flex-col justify-between w-full rounded-[18px] p-6 md:p-10 bg-gradient-to-br from-[#d1382f] via-[#d74437] to-[#e25a45] text-white shadow-xl transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
+              style={{ minHeight: "100%" }}
             >
               {/* Header */}
-              <div className="relative z-10 mb-8 md:mb-10">
-                <div className="flex items-center gap-4 mb-4">
+              <div>
+                <div className="flex items-center gap-4 mb-6">
                   <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/15 ring-1 ring-white/20 shadow">
                     <span className="text-3xl md:text-4xl">🎓</span>
                   </div>
@@ -56,7 +57,7 @@ export const CurriculumSection = () => {
                 </div>
               </div>
 
-              {/* Cards */}
+              {/* Grid of cards */}
               <div
                 className={[
                   "relative z-10 grid gap-4 md:gap-5",
@@ -71,12 +72,14 @@ export const CurriculumSection = () => {
                     }`}
                     style={{ transitionDelay: `${index * 70}ms` }}
                   >
+                    {/* dotted corner */}
                     <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-30">
                       {Array.from({ length: 9 }).map((_, i) => (
                         <span key={i} className="h-[3px] w-[3px] rounded-full bg-slate-400/70" />
                       ))}
                     </div>
 
+                    {/* content */}
                     <div className="flex items-start gap-4">
                       <div className="relative shrink-0">
                         <div
@@ -102,10 +105,10 @@ export const CurriculumSection = () => {
             </div>
           </div>
 
-          {/* RIGHT: Full-height vertical image */}
-          <div className="lg:col-span-4">
+          {/* RIGHT SIDE — vertical image full height */}
+          <div className="lg:col-span-4 flex">
             <div
-              className={`relative h-full rounded-[18px] overflow-hidden shadow-xl transition-all duration-700 delay-150 ${
+              className={`relative w-full h-full rounded-[18px] overflow-hidden shadow-xl transition-all duration-700 delay-150 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
             >
@@ -115,7 +118,6 @@ export const CurriculumSection = () => {
                 className="w-full h-full object-cover"
                 onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
               />
-              {/* gradient overlay for readability */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
             </div>
           </div>
