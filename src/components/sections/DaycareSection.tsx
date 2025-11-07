@@ -1,179 +1,55 @@
+// src/components/sections/DaycareSection.tsx
 import React from "react";
+import { Sun, Moon, Heart, Shield, Clock, Users } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
-// Reusable, simple animal "shape" built with CSS + tiny SVG face
-type Animal =
-  | "panda"
-  | "cat"
-  | "mouse"
-  | "frog"
-  | "dog"
-  | "pandaDark";
-
-type Slot = { title: string; time: string; accent?: string };
-
-const faces: Record<Animal, React.ReactNode> = {
-  panda: (
-    <svg viewBox="0 0 120 80" className="w-24 h-16">
-      <circle cx="40" cy="28" r="10" fill="#2B2B2B" />
-      <circle cx="80" cy="28" r="10" fill="#2B2B2B" />
-      <circle cx="60" cy="48" r="26" fill="#fff" />
-      <circle cx="50" cy="42" r="6" fill="#222" />
-      <circle cx="70" cy="42" r="6" fill="#222" />
-      <circle cx="60" cy="54" r="5" fill="#ff6b7a" />
-    </svg>
-  ),
-  pandaDark: (
-    <svg viewBox="0 0 120 80" className="w-24 h-16">
-      <circle cx="40" cy="28" r="10" fill="#2B2B2B" />
-      <circle cx="80" cy="28" r="10" fill="#2B2B2B" />
-      <circle cx="60" cy="48" r="26" fill="#fff" />
-      <circle cx="50" cy="42" r="6" fill="#222" />
-      <circle cx="70" cy="42" r="6" fill="#222" />
-      <circle cx="60" cy="54" r="5" fill="#7aa7ff" />
-    </svg>
-  ),
-  cat: (
-    <svg viewBox="0 0 120 80" className="w-24 h-16">
-      <polygon points="25,18 40,2 55,18" fill="#ffd984" />
-      <polygon points="65,18 80,2 95,18" fill="#ffa24a" />
-      <ellipse cx="60" cy="50" rx="30" ry="24" fill="#ffe3a9" />
-      <circle cx="50" cy="46" r="5" fill="#222" />
-      <circle cx="70" cy="46" r="5" fill="#222" />
-      <circle cx="60" cy="54" r="3" fill="#222" />
-    </svg>
-  ),
-  mouse: (
-    <svg viewBox="0 0 120 80" className="w-24 h-16">
-      <circle cx="40" cy="20" r="14" fill="#f3d8ff" />
-      <circle cx="80" cy="20" r="14" fill="#f3d8ff" />
-      <ellipse cx="60" cy="48" rx="30" ry="24" fill="#e9ecf4" />
-      <circle cx="50" cy="44" r="5" fill="#222" />
-      <circle cx="70" cy="44" r="5" fill="#222" />
-      <rect x="57" y="50" width="6" height="6" rx="1.5" fill="#222" />
-    </svg>
-  ),
-  frog: (
-    <svg viewBox="0 0 120 80" className="w-24 h-16">
-      <circle cx="40" cy="22" r="12" fill="#7cecc1" />
-      <circle cx="80" cy="22" r="12" fill="#7cecc1" />
-      <ellipse cx="60" cy="50" rx="32" ry="24" fill="#55d8a8" />
-      <circle cx="40" cy="22" r="5" fill="#222" />
-      <circle cx="80" cy="22" r="5" fill="#222" />
-      <path d="M45 56 Q60 64 75 56" stroke="#222" strokeWidth="3" fill="none" />
-    </svg>
-  ),
-  dog: (
-    <svg viewBox="0 0 120 80" className="w-24 h-16">
-      <polygon points="30,22 18,10 38,8" fill="#b9805a" />
-      <polygon points="90,22 102,10 82,8" fill="#b9805a" />
-      <ellipse cx="60" cy="50" rx="30" ry="24" fill="#f0c7a0" />
-      <circle cx="50" cy="46" r="5" fill="#222" />
-      <circle cx="70" cy="46" r="5" fill="#222" />
-      <circle cx="60" cy="54" r="4" fill="#8b5e3c" />
-    </svg>
-  ),
-};
-
-const animalShell = (a: Animal) => {
-  // background & ring palette per animal
-  const map: Record<
-    Animal,
-    { body: string; ring: string; badge: string; dot: string }
-  > = {
+/** PRESENTATION-ONLY animal wrapper (pure style; does not change your text) */
+const AnimalShell: React.FC<
+  React.PropsWithChildren<{ variant: "panda" | "cat" }>
+> = ({ variant, children }) => {
+  const skins = {
     panda: {
       body: "from-[#e9f6ff] to-[#dff2ff]",
-      ring: "ring-white/70",
-      badge: "bg-white text-[#6e7df0]",
-      dot: "bg-[#6e7df0]",
-    },
-    pandaDark: {
-      body: "from-[#e9f6ff] to-[#dff2ff]",
-      ring: "ring-white/70",
-      badge: "bg-white text-[#6e7df0]",
-      dot: "bg-[#6e7df0]",
+      ear: "bg-neutral-800",
+      blush: "bg-rose-300",
+      badge: "text-[#6e7df0]",
     },
     cat: {
-      body: "from-[#fff1c8] to-[#ffe6b0]",
-      ring: "ring-white/70",
-      badge: "bg-white text-[#ff9c36]",
-      dot: "bg-[#ff9c36]",
+      body: "from-[#fff1c8] to-[#ffe3b0]",
+      ear: "bg-[#ffa24a]",
+      blush: "bg-rose-300",
+      badge: "text-[#ff9c36]",
     },
-    mouse: {
-      body: "from-[#f3f5fb] to-[#e8ecf8]",
-      ring: "ring-white/70",
-      badge: "bg-white text-[#7f86ff]",
-      dot: "bg-[#7f86ff]",
-    },
-    frog: {
-      body: "from-[#d5ffee] to-[#b9f6db]",
-      ring: "ring-white/70",
-      badge: "bg-white text-[#21b881]",
-      dot: "bg-[#21b881]",
-    },
-    dog: {
-      body: "from-[#ffe6cc] to-[#ffd9b0]",
-      ring: "ring-white/70",
-      badge: "bg-white text-[#e28a3a]",
-      dot: "bg-[#e28a3a]",
-    },
-  };
-  return map[a];
-};
+  }[variant];
 
-const AnimalCard: React.FC<{
-  animal: Animal;
-  day: string;
-  slots: Slot[];
-  delay?: number;
-}> = ({ animal, day, slots, delay = 0 }) => {
-  const skin = animalShell(animal);
   return (
-    <div
-      className="relative"
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      {/* ears / arms as simple blobs */}
-      <div className="absolute -left-3 top-10 h-10 w-6 rounded-full bg-black/10" />
-      <div className="absolute -right-3 top-10 h-10 w-6 rounded-full bg-black/10" />
+    <div className="relative w-full max-w-[320px]">
+      {/* ears */}
+      <span className={`absolute -top-3 left-8 h-10 w-10 rounded-full ${skins.ear}`} />
+      <span className={`absolute -top-4 right-8 h-12 w-12 rounded-full ${skins.ear}`} />
+      {/* arms */}
+      <span className="absolute left-0 top-24 h-10 w-6 rounded-full bg-black/10" />
+      <span className="absolute right-0 top-24 h-10 w-6 rounded-full bg-black/10" />
 
-      <div
-        className={[
-          "relative mx-auto flex w-full max-w-[280px] flex-col items-center rounded-[36px] p-4 sm:p-5",
-          "bg-gradient-to-b shadow-lg ring-8",
-          skin.body,
-          skin.ring,
-          "animate-[fadeInUp_700ms_ease_forwards] opacity-0 translate-y-6",
-        ].join(" ")}
-      >
-        {/* Face */}
-        <div className="mt-2">{faces[animal]}</div>
-
-        {/* Day badge */}
-        <div
-          className={[
-            "px-4 py-1 rounded-full font-semibold tracking-wide text-sm -mt-1 shadow",
-            skin.badge,
-          ].join(" ")}
-        >
-          {day}
+      <div className={`rounded-[36px] ring-8 ring-white/70 bg-gradient-to-b ${skins.body} shadow-lg p-5`}>
+        {/* simple face */}
+        <div className="flex items-center justify-center gap-3 mb-2">
+          <span className="h-3 w-3 rounded-full bg-neutral-900" />
+          <span className="h-2 w-5 rounded-full bg-neutral-900" />
+          <span className="h-3 w-3 rounded-full bg-neutral-900" />
         </div>
 
-        {/* Inner white card */}
-        <div className="mt-3 w-full rounded-2xl bg-white/90 p-4 text-center shadow-sm">
-          {slots.map((s, i) => (
-            <div key={i} className="mb-3 last:mb-0">
-              <div
-                className={[
-                  "text-sm font-extrabold",
-                  s.accent ?? "text-[#21b881]",
-                ].join(" ")}
-              >
-                {s.title}
-              </div>
-              <div className="text-xs text-neutral-600 mt-1">{s.time}</div>
-            </div>
-          ))}
+        {/* space where the day badge would be in the reference */}
+        <div className={`text-center font-semibold ${skins.badge} mb-3`} />
+
+        {/* inner white panel for your original content */}
+        <div className="rounded-2xl bg-white/90 p-4 shadow-sm">{children}</div>
+
+        {/* feet / blush */}
+        <div className="mt-3 flex justify-center gap-6">
+          <span className={`h-3 w-8 rounded-full ${skins.blush}`} />
+          <span className={`h-3 w-8 rounded-full ${skins.blush}`} />
         </div>
       </div>
     </div>
@@ -181,62 +57,119 @@ const AnimalCard: React.FC<{
 };
 
 export const DaycareSection: React.FC = () => {
-  const { ref, isVisible } = useScrollAnimation(0.15);
+  const { ref, isVisible } = useScrollAnimation(0.2);
 
-  // You can tweak titles/times per card here
-  const template: Slot[] = [
-    { title: "Painting", time: "07:30am - 08:30am", accent: "text-[#39b54a]" },
-    { title: "English", time: "07:30am - 08:30am", accent: "text-[#5a3dc8]" },
-    { title: "Power Fitness", time: "07:30am - 08:30am", accent: "text-[#e2362c]" },
+  // ✅ original content (unchanged)
+  const dayCareFeatures = [
+    "A safe and stimulating space for children after school",
+    "Engaging activities: art, music, storytelling, and free play",
+    "Nutritious snacks and rest time included",
+    "Caring staff who support homework help and social interaction"
   ];
 
-  const cards = [
-    { animal: "panda" as Animal, day: "Saturday", slots: template },
-    { animal: "cat" as Animal, day: "Tuesday", slots: template },
-    { animal: "mouse" as Animal, day: "Wednesday", slots: template },
-    { animal: "frog" as Animal, day: "Thursday", slots: template },
-    { animal: "dog" as Animal, day: "Friday", slots: template },
-    { animal: "pandaDark" as Animal, day: "Saturday", slots: template },
+  const extendedCareFeatures = [
+    "Gentle routines that support calmness and comfort",
+    "Cozy sleeping arrangements in a safe, supervised environment",
+    "Age-appropriate bedtime stories, quiet play, and relaxation activities",
+    "Professional caregivers ensuring children feel at home while parents attend to work, travel, or commitments"
+  ];
+
+  const benefits = [
+    { icon: Shield, text: "Safe, hygienic, and child-friendly spaces" },
+    { icon: Heart, text: "Loving and trained caregivers" },
+    { icon: Clock, text: "Balanced mix of play, learning, and rest" },
+    { icon: Users, text: "Peace of mind knowing children are in caring hands" }
   ];
 
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="daycare"
-      className="w-full min-h-screen scroll-mt-24 flex items-center justify-center bg-[#fcf3e7] p-6 lg:p-12"
+      className="w-full min-h-screen scroll-mt-24 flex items-center justify-center bg-[#fcf3e7] p-6 lg:p-16"
     >
-      <div
-        className={[
-          "max-w-7xl w-full",
-          isVisible ? "opacity-100" : "opacity-0 translate-y-6",
-          "transition-all duration-700",
-        ].join(" ")}
-      >
-        <h2 className="text-center font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-10">
-          Weekly Activities
-        </h2>
+      <div className={`max-w-7xl w-full transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+        {/* header (unchanged text) */}
+        <div className="text-center mb-12 lg:mb-16">
+          <div className="flex justify-center gap-4 mb-4">
+            <Sun className="w-12 h-12 lg:w-14 lg:h-14 text-jois-yellow animate-pulse" />
+            <Moon className="w-12 h-12 lg:w-14 lg:h-14 text-jois-blue animate-pulse" />
+          </div>
+          <h2 className="font-heading text-3xl md:text-4xl lg:text-6xl font-bold mb-3 lg:mb-4 text-neutral-900">
+            Day Care & Extended Care at JOIS
+          </h2>
+          <p className="font-body text-base lg:text-xl text-neutral-700 max-w-3xl mx-auto">
+            We understand that today's families need safe, nurturing, and flexible care options for their children
+          </p>
+        </div>
 
-        {/* Grid of animal day cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center">
-          {cards.map((c, i) => (
-            <AnimalCard
-              key={i}
-              animal={c.animal}
-              day={c.day}
-              slots={c.slots}
-              delay={i * 80}
-            />
-          ))}
+        {/* two animal-styled cards; your content inside */}
+        <div className="grid md:grid-cols-2 gap-10 mb-12 place-items-center">
+          {/* Day Care (cat shell) */}
+          <AnimalShell variant="cat">
+            <div className="flex items-center gap-3 mb-4">
+              <Sun className="w-8 h-8 text-jois-yellow" />
+              <h3 className="font-heading text-xl lg:text-2xl font-bold text-neutral-900">
+                Day Care
+              </h3>
+            </div>
+            <p className="font-body text-base text-neutral-800 mb-4 font-semibold">
+              Care Beyond School Hours
+            </p>
+            <ul className="space-y-3">
+              {dayCareFeatures.map((feature, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <span className="text-jois-pink text-xl mt-1">●</span>
+                  <span className="font-body text-sm lg:text-base text-neutral-700">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </AnimalShell>
+
+          {/* Extended Care (panda shell) */}
+          <AnimalShell variant="panda">
+            <div className="flex items-center gap-3 mb-4">
+              <Moon className="w-8 h-8 text-jois-blue" />
+              <h3 className="font-heading text-xl lg:text-2xl font-bold text-neutral-900">
+                Extended Care
+              </h3>
+            </div>
+            <p className="font-body text-base text-neutral-800 mb-4 font-semibold">
+              Peace of Mind for Parents
+            </p>
+            <ul className="space-y-3">
+              {extendedCareFeatures.map((feature, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <span className="text-jois-blue text-xl mt-1">●</span>
+                  <span className="font-body text-sm lg:text-base text-neutral-700">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </AnimalShell>
+        </div>
+
+        {/* why choose (same text, softer playful cards) */}
+        <div className={`text-center transition-all duration-700 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
+          <h3 className="font-heading text-2xl lg:text-4xl font-bold mb-8 text-neutral-900">
+            💫 Why Parents Choose JOIS Care
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {benefits.map((benefit, index) => (
+              <Card
+                key={index}
+                className="p-6 rounded-3xl bg-white/90 border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <benefit.icon className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-4 text-jois-green" />
+                <p className="font-body text-sm lg:text-base text-neutral-700 text-center">
+                  {benefit.text}
+                </p>
+              </Card>
+            ))}
+          </div>
+          <p className="font-body text-base lg:text-lg text-neutral-700 mt-8 max-w-3xl mx-auto">
+            At JOIS, both Day Care and Extended Care are about more than supervision—they are about creating a space where children feel happy, secure, and cared for while families balance their busy lives.
+          </p>
         </div>
       </div>
     </section>
   );
 };
-
-/* small fade-in keyframes (Tailwind doesn't include this one by default) */
-/* Add once in your global.css if not already present:
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(1.5rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-*/
