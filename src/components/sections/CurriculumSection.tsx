@@ -112,7 +112,7 @@ export const CurriculumSection = () => {
               }`}
             >
               <img
-                src="/assets/facilities-vertical.jpg"
+                src="/teacher.jpg"
                 alt="Facilities"
                 className="w-full h-full object-cover"
                 onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
