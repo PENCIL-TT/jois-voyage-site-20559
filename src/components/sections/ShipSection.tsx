@@ -20,7 +20,7 @@ const ITEMS: Item[] = [
     text:
       "Every child's unique journey is honored and celebrated through personalized learning experiences.",
     icon: <Users className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/assets/tiles/student.jpg",
+    img: "/1.jpg",
   },
   {
     num: "02",
@@ -28,7 +28,7 @@ const ITEMS: Item[] = [
     text:
       "We nurture the whole child—mind, body, and spirit—through comprehensive developmental support.",
     icon: <Anchor className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/assets/tiles/holistic.jpg",
+    img: "/2.png",
   },
   {
     num: "03",
@@ -36,7 +36,7 @@ const ITEMS: Item[] = [
     text:
       "Curiosity drives learning as children explore, question, and discover through guided investigation.",
     icon: <BookOpen className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/assets/tiles/inquiry.jpg",
+    img: "/3.png",
   },
   {
     num: "04",
