@@ -31,14 +31,13 @@ export const CurriculumSection = () => {
       className="relative w-full scroll-mt-24 bg-[#fbf4ea] dark:bg-slate-900"
     >
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 xl:px-10 py-10 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* LEFT SIDE — Pink box */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
+          {/* LEFT: Pink Content Box */}
           <div className="lg:col-span-9 flex">
             <div
-              className={`relative flex flex-col justify-between w-full rounded-[18px] p-6 md:p-10 bg-gradient-to-br from-[#f7a1c4] via-[#f17bbd] to-[#ec5ca8] text-white shadow-xl transition-all duration-700 ${
+              className={`relative flex flex-col justify-between w-full p-6 md:p-10 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
-              style={{ minHeight: "100%" }}
             >
               {/* Header */}
               <div>
@@ -57,7 +56,7 @@ export const CurriculumSection = () => {
                 </div>
               </div>
 
-              {/* Cards grid */}
+              {/* Grid of cards */}
               <div
                 className={[
                   "relative z-10 grid gap-4 md:gap-5",
@@ -105,10 +104,10 @@ export const CurriculumSection = () => {
             </div>
           </div>
 
-          {/* RIGHT SIDE — Vertical image */}
+          {/* RIGHT: Vertical Image */}
           <div className="lg:col-span-3 flex">
             <div
-              className={`relative w-full h-full rounded-[18px] overflow-hidden shadow-xl transition-all duration-700 delay-150 ${
+              className={`relative w-full h-full overflow-hidden transition-all duration-700 delay-150 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
             >
