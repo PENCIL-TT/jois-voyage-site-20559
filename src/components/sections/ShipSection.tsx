@@ -1,121 +1,71 @@
-// src/components/sections/ShipSection.tsx
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { Users, Anchor, BookOpen, Palette } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { FloatingObjects } from "./FloatingObjects";
 
-type Item = {
-  num: string;
-  title: string;
-  text: string;
-  icon: React.ReactNode;
-  img: string;
-};
-
-const ITEMS: Item[] = [
+const ITEMS = [
   {
     num: "01",
     title: "Student-Centric",
     text:
       "Every child's unique journey is honored and celebrated through personalized learning experiences.",
-    icon: <Users className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/1.jpg",
+    icon: <Users className="w-10 h-10 text-[#ff4d30]" />,
   },
   {
     num: "02",
     title: "Holistic",
     text:
       "We nurture the whole child—mind, body, and spirit—through comprehensive developmental support.",
-    icon: <Anchor className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/2.png",
+    icon: <Anchor className="w-10 h-10 text-[#ff4d30]" />,
   },
   {
     num: "03",
     title: "Inquiry-Based",
     text:
       "Curiosity drives learning as children explore, question, and discover through guided investigation.",
-    icon: <BookOpen className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/3.png",
+    icon: <BookOpen className="w-10 h-10 text-[#ff4d30]" />,
   },
   {
     num: "04",
     title: "Play-Based",
     text:
       "Learning through play fosters creativity, problem-solving, and social-emotional development.",
-    icon: <Palette className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/assets/tiles/play.jpg",
+    icon: <Palette className="w-10 h-10 text-[#ff4d30]" />,
   },
 ];
 
-export const ShipSection: React.FC = () => {
+export const ServicesSection: React.FC = () => {
   const { ref, isVisible } = useScrollAnimation(0.15);
 
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
-      id="ship"
-      className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
+      id="services"
+      className="relative z-10 -mt-14 lg:-mt-24 bg-white rounded-t-[2rem] shadow-[0_-10px_40px_rgba(0,0,0,0.15)]"
     >
-      <FloatingObjects />
-      <div className="relative z-10 mx-auto max-w-[1400px]">
-        {/* Walker-style layout */}
-        <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-14 pb-20">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ITEMS.map((item, idx) => (
-            <Tile key={item.title} item={item} idx={idx} visible={isVisible} />
+            <Card
+              key={item.title}
+              className={`rounded-2xl bg-[#f5f7fb] border-0 p-7 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${
+                isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
+              }`}
+              style={{ transitionDelay: `${idx * 80}ms` }}
+            >
+              <div className="relative w-14 h-14 rounded-full bg-white shadow flex items-center justify-center mb-4 ring-1 ring-black/5">
+                <div className="absolute inset-0 rounded-full ring-4 ring-[#ff4d30]/20" />
+                <div className="text-[#ff4d30]">{item.icon}</div>
+              </div>
+              <div className="text-xs font-bold text-gray-400 mb-2">#{item.num}</div>
+              <h3 className="text-[17px] font-extrabold text-gray-900 mb-2">
+                {item.title}
+              </h3>
+              <p className="text-sm text-gray-600">{item.text}</p>
+            </Card>
           ))}
-        </div>
-
-        {/* ✅ Single common statement at bottom */}
-        <div className="mt-10 text-center max-w-3xl mx-auto">
-          <p className="text-[16px] md:text-lg text-foreground/80 italic leading-relaxed">
-            We believe children learn best when they feel supported, heard, and free to explore.
-          </p>
         </div>
       </div>
     </section>
   );
 };
-
-function Tile({ item, idx, visible }: { item: Item; idx: number; visible: boolean }) {
-  return (
-    <article className="relative group">
-      {/* Number */}
-      <div className="mb-3 select-none font-heading text-[44px] md:text-[52px] font-extrabold tracking-tight text-[#6f2324]">
-        {item.num}
-      </div>
-
-      {/* Image with hover zoom */}
-      <Card
-        className={[
-          "overflow-hidden rounded-md shadow-sm",
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-          "transition duration-300",
-        ].join(" ")}
-      >
-        <div className="relative aspect-[16/10] w-full overflow-hidden">
-          <img
-            src={item.img}
-            alt={item.title}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            loading={idx > 1 ? "lazy" : "eager"}
-          />
-          {/* Icon overlay on hover */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
-            {item.icon}
-          </div>
-        </div>
-      </Card>
-
-      {/* Text */}
-      <div className="mt-5 space-y-2">
-        <h3 className="font-heading text-2xl md:text-[26px] font-extrabold tracking-tight text-foreground">
-          {item.title}
-        </h3>
-        <p className="text-[15px] md:text-base text-foreground/80">{item.text}</p>
-      </div>
-    </article>
-  );
-}
-
-export default ShipSection;
