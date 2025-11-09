@@ -9,8 +9,22 @@ export const HeroSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="home"
-      className="w-full min-h-screen scroll-mt-24 flex flex-col lg:flex-row items-center justify-center relative overflow-hidden p-6 lg:p-12 bg-gradient-to-br from-[#fdeee6] via-[#fff5f0] to-[#ffe8dc]"
+      className="relative w-full min-h-screen scroll-mt-24 flex flex-col lg:flex-row items-center justify-center overflow-hidden p-6 lg:p-12"
     >
+      {/* Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/hero-bg.mp4" type="video/mp4" />
+      </video>
+
+      {/* Overlay for readability */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fdeee6]/70 via-[#fff5f0]/70 to-[#ffe8dc]/70 backdrop-blur-sm"></div>
+
       {/* Decorative pastel rings */}
       <div className="pointer-events-none absolute -left-6 top-10 w-16 h-16 lg:w-24 lg:h-24 border-4 lg:border-8 border-rose-400 rounded-full opacity-40" />
       <div className="pointer-events-none absolute left-8 lg:left-16 top-20 lg:top-24 w-8 h-8 lg:w-12 lg:h-12 border-4 lg:border-6 border-rose-400 rounded-full opacity-30" />
@@ -23,7 +37,7 @@ export const HeroSection = () => {
           isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-20"
         }`}
       >
-        <div className="relative p-3 lg:p-4 rounded-3xl lg:rounded-[3rem] border-4 lg:border-[6px] border-[#ffb84c] bg-[#fffaf6] shadow-lg">
+        <div className="relative p-3 lg:p-4 rounded-3xl lg:rounded-[3rem] border-4 lg:border-[6px] border-[#ffb84c] bg-[#fffaf6]/80 shadow-lg backdrop-blur-md">
           <img
             src="/child-left.jpg"
             alt="Child with books"
@@ -41,11 +55,11 @@ export const HeroSection = () => {
           isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
         }`}
       >
-        <p className="inline-block rounded-full px-3 lg:px-4 py-1 text-xs lg:text-sm font-medium bg-black/5 text-gray-700 ring-1 ring-black/5 mb-3 lg:mb-4">
+        <p className="inline-block rounded-full px-3 lg:px-4 py-1 text-xs lg:text-sm font-medium bg-black/10 text-gray-800 ring-1 ring-black/5 mb-3 lg:mb-4">
           "Sailing into Learning"
         </p>
 
-        <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
+        <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900 drop-shadow-md">
           Welcome to
           <br />
           <span className="mt-2 block">
@@ -57,7 +71,7 @@ export const HeroSection = () => {
           </span>
         </h1>
 
-        <p className="mt-4 lg:mt-5 text-sm sm:text-base lg:text-xl text-gray-600 max-w-xl mx-auto">
+        <p className="mt-4 lg:mt-5 text-sm sm:text-base lg:text-xl text-gray-700 max-w-xl mx-auto">
           Where every child's journey begins with{" "}
           <span className="text-[#ff3366] font-semibold">joy</span>,{" "}
           <span className="text-[#47b27d] font-semibold">curiosity</span>, and{" "}
@@ -85,7 +99,7 @@ export const HeroSection = () => {
           isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-20"
         }`}
       >
-        <div className="relative p-3 lg:p-4 rounded-3xl lg:rounded-[3rem] border-4 lg:border-[6px] border-[#47b27d] bg-[#fffaf6] shadow-lg">
+        <div className="relative p-3 lg:p-4 rounded-3xl lg:rounded-[3rem] border-4 lg:border-[6px] border-[#47b27d] bg-[#fffaf6]/80 shadow-lg backdrop-blur-md">
           <img
             src="/child-right.jpg"
             alt="Excited student"
