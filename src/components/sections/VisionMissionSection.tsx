@@ -1,127 +1,74 @@
-import { Card } from "@/components/ui/card";
-import { useState, useEffect, useRef } from "react";
+// src/components/sections/VisionMissionSection.tsx
+import React from "react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
-export const CurriculumSection = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && setIsVisible(true),
-      { threshold: 0.2 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => ref.current && observer.unobserve(ref.current);
-  }, []);
-
-  const highlights = [
-    { title: "Language & Communication", color: "from-pink-400 to-rose-500", icon: "💬", emoji: "🗣️", description: "Express, listen, and connect" },
-    { title: "Physical Development", color: "from-amber-400 to-orange-500", icon: "⚽", emoji: "🤸", description: "Move, play, and grow strong" },
-    { title: "Literacy & Reading", color: "from-emerald-400 to-teal-500", icon: "📚", emoji: "📖", description: "Discover stories and words" },
-    { title: "Mathematical Thinking", color: "from-blue-400 to-indigo-500", icon: "🔢", emoji: "🧮", description: "Count, solve, and explore" },
-    { title: "Understanding the World", color: "from-purple-400 to-pink-500", icon: "🌍", emoji: "🔬", description: "Question, discover, wonder" },
-    { title: "Creative Arts", color: "from-yellow-400 to-amber-500", icon: "🎨", emoji: "🖌️", description: "Imagine, create, express" },
-    { title: "Social-Emotional Growth", color: "from-rose-400 to-red-500", icon: "❤️", emoji: "🤗", description: "Feel, share, and care" },
-  ];
+export const VisionMissionSection: React.FC = () => {
+  const { ref, isVisible } = useScrollAnimation(0.12);
 
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
-      id="curriculum"
-      className="relative w-full scroll-mt-24 bg-white"
+      id="vision-mission"
+      className="relative w-full px-6 lg:px-16 py-16 lg:py-20 bg-[#FFE94D] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1400px] px-4 md:px-6 xl:px-10 py-20 md:py-28"> {/* 🔥 increased height */}
-        <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl min-h-[700px] lg:min-h-[850px]"> {/* 🔥 taller box */}
-          
-          {/* LEFT: Pink Box */}
-          <div className="flex">
-            <div
-              className={`relative flex flex-col justify-between w-full p-8 md:p-12 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-              }`}
-            >
-              {/* Header */}
-              <div>
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/15 ring-1 ring-white/20 shadow">
-                    <span className="text-3xl md:text-4xl">🎓</span>
-                  </div>
-                  <div>
-                    <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight">
-                      Our Curriculum
-                    </h2>
-                    <p className="font-body text-sm md:text-base text-white/85 mt-1 max-w-lg">
-                      Seven essential areas of learning designed to nurture confident, curious, and capable young minds
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Cards */}
-              <div
-                className={[
-                  "relative z-10 grid gap-4 md:gap-5",
-                  "[grid-template-columns:repeat(auto-fit,minmax(230px,1fr))]",
-                ].join(" ")}
-              >
-                {highlights.map((item, index) => (
-                  <Card
-                    key={index}
-                    className={`relative bg-white text-slate-900 rounded-xl md:rounded-2xl p-4 md:p-5 shadow-md hover:shadow-xl border-0 transition-all duration-300 hover:-translate-y-1 ${
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                    }`}
-                    style={{ transitionDelay: `${index * 70}ms` }}
-                  >
-                    {/* dotted corner */}
-                    <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-30">
-                      {Array.from({ length: 9 }).map((_, i) => (
-                        <span key={i} className="h-[3px] w-[3px] rounded-full bg-slate-400/70" />
-                      ))}
-                    </div>
-
-                    {/* content */}
-                    <div className="flex items-start gap-4">
-                      <div className="relative shrink-0">
-                        <div
-                          className={`h-14 w-14 md:h-16 md:w-16 rounded-full bg-gradient-to-br ${item.color} flex items-center justify-center shadow`}
-                        >
-                          <span className="text-2xl md:text-3xl">{item.icon}</span>
-                        </div>
-                        <span className="absolute -top-2 -right-2 text-lg md:text-xl">{item.emoji}</span>
-                      </div>
-
-                      <div className="min-w-0">
-                        <h3 className="font-heading text-base md:text-lg font-bold leading-snug whitespace-normal break-words">
-                          {item.title}
-                        </h3>
-                        <p className="text-xs md:text-sm text-slate-600 mt-1 whitespace-normal break-words">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </div>
+      <div
+        className={`max-w-7xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center transition-all duration-700 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+        }`}
+      >
+        {/* LEFT: Vision & Mission Text */}
+        <div className="space-y-10 text-left">
+          <div>
+            <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">
+              VISION
+            </h3>
+            <p className="text-base md:text-lg leading-relaxed text-slate-900/90 max-w-md">
+              “To be a guiding light in every child’s odyssey of discovery,
+              inspiring lifelong learning and holistic growth.”
+            </p>
           </div>
 
-          {/* RIGHT: Vertical Image */}
-          <div className="flex">
-            <div
-              className={`relative w-full h-full overflow-hidden transition-all duration-700 delay-150 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-              }`}
-            >
-              <img
-                src="/teacher.jpg"
-                alt="Teacher with students"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
-            </div>
+          <div>
+            <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">
+              MISSION
+            </h3>
+            <p className="text-base md:text-lg leading-relaxed text-slate-900/90 max-w-md">
+              “At JOIS, we craft joyful, child-first experiences that ignite
+              imagination, nurture character, and prepare young minds to soar —
+              ready for both academic success and life’s grand adventures with
+              confidence and freedom.”
+            </p>
           </div>
         </div>
+
+        {/* RIGHT: Animated Vision-Mission Image */}
+        <div className="flex justify-center md:justify-end relative">
+          <img
+            src={`${import.meta.env.BASE_URL}vision-mission.png`}
+            alt="Vision Mission Illustration"
+            className={`w-[320px] sm:w-[400px] lg:w-[500px] h-auto transition-all duration-700 ${
+              isVisible
+                ? "opacity-100 translate-y-0 translate-x-[-20px] animate-floating"
+                : "opacity-0 translate-y-4"
+            }`}
+          />
+        </div>
       </div>
+
+      {/* Floating Animation */}
+      <style>{`
+        @keyframes floating {
+          0% { transform: translateY(0) translateX(-20px); }
+          50% { transform: translateY(-10px) translateX(-20px); }
+          100% { transform: translateY(0) translateX(-20px); }
+        }
+        .animate-floating {
+          animation: floating 4s ease-in-out infinite;
+        }
+      `}</style>
     </section>
   );
 };
+
+// ✅ Provide default export as well so either import style works
+export default VisionMissionSection;
