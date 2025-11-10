@@ -32,31 +32,32 @@ export const CurriculumSection = () => {
     >
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 xl:px-10 py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
-          {/* LEFT: White Content Box */}
+          
+          {/* LEFT: Pink Box with Curriculum Content */}
           <div className="lg:col-span-9 flex">
             <div
-              className={`relative flex flex-col justify-between w-full p-6 md:p-10 bg-white text-slate-900 transition-all duration-700 ${
+              className={`relative flex flex-col justify-between w-full p-6 md:p-10 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
             >
               {/* Header */}
               <div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-500 text-white shadow">
+                  <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/15 ring-1 ring-white/20 shadow">
                     <span className="text-3xl md:text-4xl">🎓</span>
                   </div>
                   <div>
                     <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight">
                       Our Curriculum
                     </h2>
-                    <p className="font-body text-sm md:text-base text-slate-600 mt-1 max-w-lg">
+                    <p className="font-body text-sm md:text-base text-white/85 mt-1 max-w-lg">
                       Seven essential areas of learning designed to nurture confident, curious, and capable young minds
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Grid of cards */}
+              {/* Cards Grid */}
               <div
                 className={[
                   "relative z-10 grid gap-4 md:gap-5",
@@ -66,7 +67,7 @@ export const CurriculumSection = () => {
                 {highlights.map((item, index) => (
                   <Card
                     key={index}
-                    className={`relative bg-white text-slate-900 rounded-xl md:rounded-2xl p-4 md:p-5 shadow-md hover:shadow-xl border border-slate-200 transition-all duration-300 hover:-translate-y-1 ${
+                    className={`relative bg-white text-slate-900 rounded-xl md:rounded-2xl p-4 md:p-5 shadow-md hover:shadow-xl border-0 transition-all duration-300 hover:-translate-y-1 ${
                       isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                     }`}
                     style={{ transitionDelay: `${index * 70}ms` }}
@@ -104,7 +105,7 @@ export const CurriculumSection = () => {
             </div>
           </div>
 
-          {/* RIGHT: Vertical Image */}
+          {/* RIGHT: Image */}
           <div className="lg:col-span-3 flex">
             <div
               className={`relative w-full h-full overflow-hidden transition-all duration-700 delay-150 ${
@@ -117,6 +118,7 @@ export const CurriculumSection = () => {
                 className="w-full h-full object-cover"
                 onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
             </div>
           </div>
         </div>
