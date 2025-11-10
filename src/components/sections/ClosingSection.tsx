@@ -1,5 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import { MapPin, Phone, Mail, ArrowRight, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ArrowRight,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Twitter,
+} from "lucide-react";
 
 export const ClosingSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -15,16 +24,16 @@ export const ClosingSection = () => {
   }, []);
 
   const contactInfo = [
-    { icon: MapPin, label: "Pudupakkam Chennai " },
+    { icon: MapPin, label: "Pudupakkam, Chennai" },
     { icon: Phone, label: "+91 80 1234 5678", href: "tel:+918012345678" },
-    { icon: Mail, label: "admissions@jois.edu", href: "mailto:admissions@jois.edu" }
+    { icon: Mail, label: "admissions@jois.edu", href: "mailto:admissions@jois.edu" },
   ];
 
   const socialLinks = [
     { icon: Facebook, label: "Facebook" },
     { icon: Instagram, label: "Instagram" },
     { icon: Linkedin, label: "LinkedIn" },
-    { icon: Twitter, label: "Twitter" }
+    { icon: Twitter, label: "Twitter" },
   ];
 
   return (
@@ -32,21 +41,22 @@ export const ClosingSection = () => {
       ref={ref}
       className="relative w-full bg-slate-900 text-white overflow-hidden"
     >
-      {/* Subtle background pattern */}
+      {/* Background pattern */}
       <div className="absolute inset-0 opacity-[0.06]">
         <div
           className="absolute inset-0"
           style={{
             backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
-            backgroundSize: "28px 28px"
+            backgroundSize: "28px 28px",
           }}
         />
       </div>
 
       {/* CTA */}
       <div
-        className={`relative z-10 px-6 lg:px-12 py-14 lg:py-16 transition-all duration-700
-        ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+        className={`relative z-10 px-6 lg:px-12 py-14 lg:py-16 transition-all duration-700 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+        }`}
       >
         <div className="max-w-5xl mx-auto text-center space-y-5">
           <div className="inline-block px-4 py-1.5 bg-blue-500/15 rounded-full border border-blue-400/20">
@@ -78,7 +88,7 @@ export const ClosingSection = () => {
         </div>
       </div>
 
-      {/* Contact strip (single, concise — no repeats elsewhere) */}
+      {/* Contact strip */}
       <div className="relative z-10 border-t border-slate-800/80">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-8">
           <div className="grid gap-4 md:grid-cols-3">
@@ -104,7 +114,7 @@ export const ClosingSection = () => {
         </div>
       </div>
 
-      {/* Slim footer (no contact/programs duplication) */}
+      {/* Slim footer */}
       <div className="relative z-10 bg-slate-950 border-t border-slate-800/80">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-10">
           <div className="grid gap-8 md:grid-cols-3">
@@ -147,30 +157,51 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* Accreditation (condensed) */}
+            {/* Contact Info (Replaced Accreditation) */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3">Accreditations</h4>
-              <div className="flex flex-wrap gap-2">
-                {["Ministry of Education", "International Schools Association", "EYFS"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1.5 bg-slate-900 rounded-md text-xs text-slate-400 border border-slate-800"
+              <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
+              <ul className="space-y-3 text-slate-400 text-sm">
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5 text-blue-300" />
+                  Pudupakkam, Chennai – 603103
+                </li>
+                <li className="flex items-start gap-2">
+                  <Phone className="w-4 h-4 mt-0.5 text-blue-300" />
+                  <a href="tel:+918012345678" className="hover:text-white transition-colors">
+                    +91 80 1234 5678
+                  </a>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Mail className="w-4 h-4 mt-0.5 text-blue-300" />
+                  <a
+                    href="mailto:admissions@jois.edu"
+                    className="hover:text-white transition-colors"
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                    admissions@jois.edu
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
           {/* Bottom bar */}
           <div className="border-t border-slate-800 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-slate-500">© 2024 Junior Odyssey International School. All rights reserved.</p>
+            <p className="text-xs text-slate-500">
+              © 2024 Junior Odyssey International School. All rights reserved.
+            </p>
             <div className="flex flex-wrap gap-4 text-xs">
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">Terms</a>
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">Cookies</a>
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">Sitemap</a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Privacy
+              </a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Terms
+              </a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Cookies
+              </a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Sitemap
+              </a>
             </div>
           </div>
         </div>
