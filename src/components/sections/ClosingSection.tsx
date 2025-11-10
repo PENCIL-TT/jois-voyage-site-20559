@@ -25,7 +25,7 @@ export const ClosingSection = () => {
 
   const contactInfo = [
     { icon: MapPin, label: "Pudupakkam, Chennai" },
-    { icon: Phone, label: "+91 80 1234 5678", href: "tel:+918012345678" },
+    { icon: Phone, label: "+91 801234 5678", href: "tel:+918012345678" },
     { icon: Mail, label: "admissions@jois.edu", href: "mailto:admissions@jois.edu" },
   ];
 
