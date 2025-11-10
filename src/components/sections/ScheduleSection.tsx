@@ -17,7 +17,11 @@ export const ScheduleSection = () => {
     {
       time: "10:45 - 11:10 AM",
       title: "Quick Bites Break",
+      <span>
+       <span>
       description: "Light snacks to recharge little learners",
+    <\span>
+       <\span>
       character: "🐭",
       characterName: "Jerry Mouse",
       bgGradient: "from-amber-300 via-amber-400 to-orange-400",
