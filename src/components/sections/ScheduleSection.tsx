@@ -12,7 +12,6 @@ export const ScheduleSection = () => {
         "Circle time, greetings, settling in with morning songs and activities",
       character: "🟡",
       characterName: "Sunny Minion",
-      // theme
       tone: {
         bg: "bg-yellow-100",
         ribbon: "bg-[#ffd54f]",
@@ -50,7 +49,7 @@ export const ScheduleSection = () => {
         bubble: "bg-blue-200",
         shadow: "shadow-blue-200/60",
       },
-      img: "004.png",
+      img: "/004.png",
     },
     {
       time: "12:30 PM",
@@ -66,7 +65,7 @@ export const ScheduleSection = () => {
         bubble: "bg-green-200",
         shadow: "shadow-green-200/60",
       },
-      img: "003.png",
+      img: "/003.png",
     },
     {
       time: "2:00 PM",
@@ -82,7 +81,7 @@ export const ScheduleSection = () => {
         bubble: "bg-pink-200",
         shadow: "shadow-pink-200/60",
       },
-      img: "004.png",
+      img: "/004.png",
     },
   ];
 
@@ -103,28 +102,37 @@ export const ScheduleSection = () => {
         </p>
       </div>
 
-      {/* Cards — reference style (2 columns, big soft cards) */}
+      {/* Big image cards */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
         {scheduleItems.map((item, idx) => (
           <div
             key={idx}
-            className={`relative rounded-3xl ${item.tone.bg} ${item.tone.text} shadow-xl ${item.tone.shadow} overflow-hidden`}
+            className={`relative rounded-3xl overflow-hidden shadow-xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow}`}
           >
-            {/* Inner padding wrapper */}
+            {/* Image Background */}
+            <div className="absolute inset-0">
+              <img
+                src={item.img}
+                alt=""
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/80 to-transparent" />
+            </div>
+
+            {/* Text Content */}
             <div
-              className={`relative p-6 sm:p-8 transition-all duration-500 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+              className={`relative p-8 flex flex-col justify-between h-full transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
-              style={{ transitionDelay: `${idx * 90}ms` }}
+              style={{ transitionDelay: `${idx * 100}ms` }}
             >
-              {/* Ribbon Title (like the screenshot) */}
-              <div className="relative inline-block">
+              {/* Title ribbon */}
+              <div className="inline-block">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl sm:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-8 py-2 leading-none`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-lg md:text-xl rounded-l-2xl rounded-r-md pl-5 pr-8 py-2`}
                 >
-                  {/* the label text */}
                   {item.title}
-                  {/* ribbon notch (triangle) */}
                   <span
                     className="absolute top-0 right-[-16px] w-0 h-0"
                     style={{
@@ -137,35 +145,22 @@ export const ScheduleSection = () => {
                 </div>
               </div>
 
-              {/* Badges row (character + name) */}
-              <div className="mt-4 flex items-center gap-3">
-                <span className={`inline-flex items-center justify-center h-9 px-3 rounded-full ${item.tone.bubble} text-gray-900 text-sm font-semibold`}>
-                  <span className="text-lg mr-1.5">{item.character}</span>
-                  {item.time}
-                </span>
-                <span className="inline-flex items-center justify-center h-9 px-3 rounded-full bg-white/80 backdrop-blur text-gray-800 text-[12px] font-bold">
-                  {item.characterName}
-                </span>
-              </div>
-
-              {/* Content + Image row */}
-              <div className="mt-5 grid grid-cols-[1fr_auto] gap-6 items-end">
-                {/* Left copy — keep your content unchanged */}
-                <div className="text-gray-800">
-                  <p className="font-body text-[15px] leading-relaxed">
-                    {item.description}
-                  </p>
+              {/* Info */}
+              <div className="mt-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <span
+                    className={`inline-flex items-center justify-center h-9 px-3 rounded-full ${item.tone.bubble} text-gray-900 text-sm font-semibold`}
+                  >
+                    <span className="text-lg mr-1.5">{item.character}</span>
+                    {item.time}
+                  </span>
+                  <span className="inline-flex items-center justify-center h-9 px-3 rounded-full bg-white/80 backdrop-blur text-gray-800 text-[12px] font-bold">
+                    {item.characterName}
+                  </span>
                 </div>
-
-                {/* Right image (soft rounded, inside the card) */}
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-lg">
-                  <img
-                    src={item.img}
-                    alt=""
-                    className="w-full h-full object-cover object-center"
-                    loading="lazy"
-                  />
-                </div>
+                <p className="text-sm md:text-base font-body leading-relaxed text-gray-800 max-w-[80%]">
+                  {item.description}
+                </p>
               </div>
             </div>
           </div>
