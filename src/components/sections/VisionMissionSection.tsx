@@ -11,13 +11,12 @@ export const VisionMissionSection: React.FC = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="vision-mission"
-      className="relative w-full px-6 lg:px-16 py-20 bg-[rgba(243,229,211,0.4)] overflow-hidden"
+      className="relative w-full px-6 lg:px-16 py-20 bg-[rgba(243,229,211,0.4)] overflow-visible" // allow overlap outside
     >
       {/* Main content */}
-      <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2 items-stretch relative z-10">
+      <div className="relative z-10 max-w-6xl mx-auto grid gap-10 md:grid-cols-2 items-stretch">
         {/* VISION */}
         <div className="relative flex flex-col">
-          {/* top icon */}
           <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-20">
             <div className="h-16 w-16 rounded-full bg-white/30 ring-4 ring-white/60 shadow-lg backdrop-blur flex items-center justify-center">
               <Telescope className="h-8 w-8 text-white drop-shadow-md" />
@@ -44,7 +43,6 @@ export const VisionMissionSection: React.FC = () => {
             </div>
           </Card>
 
-          {/* soft glow */}
           <div className="mx-10 mt-3 h-6 rounded-full bg-jois-blue/30 blur-2xl" />
         </div>
 
@@ -81,31 +79,28 @@ export const VisionMissionSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Animated image at bottom (center-right) */}
+      {/* Image ON TOP of the cards with fade-in */}
       <div
-        className={`absolute bottom-0 right-6 lg:right-16 transition-all duration-700 ${
-          isVisible
-            ? "opacity-100 translate-y-0 animate-floating"
-            : "opacity-0 translate-y-10"
-        }`}
+        className={`pointer-events-none absolute bottom-4 right-4 lg:bottom-6 lg:right-10 z-30
+          transition-all duration-700
+          ${isVisible ? "opacity-100 translate-y-0 animate-floating" : "opacity-0 translate-y-6"}
+        `}
       >
         <img
           src="/two-child.webp"
-          alt="Children smiling"
-          className="w-64 sm:w-72 lg:w-80 h-auto object-contain drop-shadow-2xl rounded-2xl"
+          alt="Happy kids illustration"
+          className="w-56 sm:w-64 lg:w-72 h-auto object-contain drop-shadow-2xl rounded-2xl"
         />
       </div>
 
-      {/* Floating animation keyframes */}
+      {/* Animations */}
       <style>{`
         @keyframes floating {
-          0% { transform: translateY(0px); }
+          0% { transform: translateY(0); }
           50% { transform: translateY(-8px); }
-          100% { transform: translateY(0px); }
+          100% { transform: translateY(0); }
         }
-        .animate-floating {
-          animation: floating 4s ease-in-out infinite;
-        }
+        .animate-floating { animation: floating 4.5s ease-in-out infinite; }
       `}</style>
     </section>
   );
