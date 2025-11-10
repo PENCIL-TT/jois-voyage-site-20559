@@ -30,20 +30,21 @@ export const CurriculumSection = () => {
       id="curriculum"
       className="relative w-full scroll-mt-24 bg-white"
     >
-      <div className="mx-auto max-w-[1400px] px-4 md:px-6 xl:px-10 py-10 md:py-16">
-        {/* ✅ 60/40 grid layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
+      {/* remove horizontal padding at lg+ so pink hugs the left side */}
+      <div className="mx-auto max-w-[1400px] px-4 md:px-6 lg:px-0 xl:px-0 py-20 md:py-28">
+        {/* widen pink column: 70 / 30 and keep taller height */}
+        <div className="grid grid-cols-1 lg:grid-cols-[70%_30%] gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl min-h-[700px] lg:min-h-[850px]">
           
           {/* LEFT: Pink Box */}
           <div className="flex">
             <div
-              className={`relative flex flex-col justify-between w-full p-6 md:p-10 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
+              className={`relative flex flex-col justify-between w-full p-8 md:p-12 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
             >
               {/* Header */}
               <div>
-                <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-4 mb-8">
                   <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/15 ring-1 ring-white/20 shadow">
                     <span className="text-3xl md:text-4xl">🎓</span>
                   </div>
@@ -117,10 +118,12 @@ export const CurriculumSection = () => {
                 src="/teacher.jpg"
                 alt="Teacher with students"
                 className="w-full h-full object-cover"
+                onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
             </div>
           </div>
+
         </div>
       </div>
     </section>
