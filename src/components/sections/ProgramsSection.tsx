@@ -55,7 +55,7 @@ export const ProgramsSection = () => {
     },
   ];
 
-  // ✅ Correct public path handling (works with Vite + deployments)
+  // ✅ Works with Vite, CRA, and production builds
   const bgUrl = `${import.meta.env.BASE_URL}teacher-bg.jpg`;
 
   return (
@@ -63,14 +63,14 @@ export const ProgramsSection = () => {
       id="programs"
       className="relative w-full min-h-screen scroll-mt-24 flex items-center justify-center p-6 lg:p-16 pt-20 lg:pt-24 overflow-hidden"
     >
-      {/* ✅ Reliable background image */}
+      {/* ✅ Background image without blur */}
       <div className="absolute inset-0 -z-10">
         <div
           className="absolute inset-0 bg-center bg-cover"
           style={{ backgroundImage: `url(${bgUrl})` }}
         />
-        {/* Soft overlay for readability */}
-        <div className="absolute inset-0 bg-white/60 backdrop-blur-sm" />
+        {/* Simple translucent white overlay (no blur) */}
+        <div className="absolute inset-0 bg-white/40" />
       </div>
 
       <FloatingObjects />
@@ -108,7 +108,7 @@ export const ProgramsSection = () => {
               `}
             >
               {/* Badge */}
-              <div className="absolute top-3 right-3 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold">
+              <div className="absolute top-3 right-3 bg-white/20 px-3 py-1 rounded-full text-xs font-bold">
                 {program.badge}
               </div>
 
@@ -141,7 +141,7 @@ export const ProgramsSection = () => {
                   {program.features.map((feature, idx) => (
                     <span
                       key={idx}
-                      className="bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium"
+                      className="bg-white/25 px-3 py-1 rounded-full text-xs font-medium"
                     >
                       {feature}
                     </span>
@@ -154,7 +154,7 @@ export const ProgramsSection = () => {
                     e.stopPropagation();
                     navigate(program.route);
                   }}
-                  className="bg-white/90 text-gray-800 hover:bg-white hover:scale-105 transition-all duration-300 w-full font-bold backdrop-blur-sm"
+                  className="bg-white/90 text-gray-800 hover:bg-white hover:scale-105 transition-all duration-300 w-full font-bold"
                 >
                   Read More
                 </Button>
@@ -169,7 +169,7 @@ export const ProgramsSection = () => {
 
         {/* Closing Tagline */}
         <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-2 text-xl lg:text-2xl font-body text-foreground/70 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg">
+          <div className="inline-flex items-center gap-2 text-xl lg:text-2xl font-body text-foreground/70 bg-white/80 px-6 py-3 rounded-full shadow-lg">
             <span className="animate-pulse">🌈</span>
             <span className="font-semibold">
               Every stage, every child, every moment matters
