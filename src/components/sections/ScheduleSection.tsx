@@ -16,8 +16,7 @@ export const ScheduleSection = () => {
         bg: "bg-yellow-100",
         ribbon: "bg-[#ffd54f]",
         text: "text-yellow-900",
-        bubble: "bg-yellow-200",
-        shadow: "shadow-yellow-200/60",
+        shadow: "shadow-yellow-300/50",
       },
       img: "/001.png",
     },
@@ -31,8 +30,7 @@ export const ScheduleSection = () => {
         bg: "bg-rose-100",
         ribbon: "bg-[#ffb3c1]",
         text: "text-rose-900",
-        bubble: "bg-rose-200",
-        shadow: "shadow-rose-200/60",
+        shadow: "shadow-rose-300/50",
       },
       img: "/002.png",
     },
@@ -46,8 +44,7 @@ export const ScheduleSection = () => {
         bg: "bg-blue-100",
         ribbon: "bg-[#90caf9]",
         text: "text-blue-900",
-        bubble: "bg-blue-200",
-        shadow: "shadow-blue-200/60",
+        shadow: "shadow-blue-300/50",
       },
       img: "/004.png",
     },
@@ -62,8 +59,7 @@ export const ScheduleSection = () => {
         bg: "bg-green-100",
         ribbon: "bg-[#a5d6a7]",
         text: "text-green-900",
-        bubble: "bg-green-200",
-        shadow: "shadow-green-200/60",
+        shadow: "shadow-green-300/50",
       },
       img: "/003.png",
     },
@@ -78,8 +74,7 @@ export const ScheduleSection = () => {
         bg: "bg-pink-100",
         ribbon: "bg-[#f48fb1]",
         text: "text-pink-900",
-        bubble: "bg-pink-200",
-        shadow: "shadow-pink-200/60",
+        shadow: "shadow-pink-300/50",
       },
       img: "/004.png",
     },
@@ -89,79 +84,79 @@ export const ScheduleSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="schedule"
-      className="w-full bg-gradient-to-br from-background via-muted/30 to-background px-6 lg:px-16 py-12 lg:py-16"
+      className="w-full bg-gradient-to-br from-background via-muted/30 to-background px-6 lg:px-20 py-20"
     >
       {/* Header */}
-      <div className="text-center mb-10">
-        <Clock className="w-10 h-10 lg:w-12 lg:h-12 mx-auto mb-3 text-jois-pink" />
-        <h2 className="font-heading text-2xl md:text-4xl lg:text-5xl font-bold mb-2 text-gray-900">
+      <div className="text-center mb-14">
+        <Clock className="w-12 h-12 mx-auto mb-4 text-jois-pink" />
+        <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-3 text-gray-900">
           A Day at JOIS Preschool
         </h2>
-        <p className="font-body text-sm md:text-base lg:text-lg text-gray-600">
+        <p className="font-body text-base lg:text-lg text-gray-600 max-w-2xl mx-auto">
           Every day is filled with joy, learning, and discovery
         </p>
       </div>
 
-      {/* Big image cards */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      {/* Bigger Cards */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
         {scheduleItems.map((item, idx) => (
           <div
             key={idx}
-            className={`relative rounded-3xl overflow-hidden shadow-xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow}`}
+            className={`relative flex flex-col justify-between overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
+            style={{
+              minHeight: "260px",
+            }}
           >
-            {/* Image Background */}
+            {/* Background Image */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
-                className="w-full h-full object-cover object-center"
-                loading="lazy"
+                className="w-full h-full object-cover object-center opacity-60"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/80 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent" />
             </div>
 
-            {/* Text Content */}
+            {/* Content */}
             <div
-              className={`relative p-8 flex flex-col justify-between h-full transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              className={`relative p-8 lg:p-10 transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
-              style={{ transitionDelay: `${idx * 100}ms` }}
+              style={{ transitionDelay: `${idx * 120}ms` }}
             >
-              {/* Title ribbon */}
-              <div className="inline-block">
+              {/* Title Ribbon */}
+              <div className="inline-block mb-4">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-lg md:text-xl rounded-l-2xl rounded-r-md pl-5 pr-8 py-2`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3`}
                 >
                   {item.title}
                   <span
-                    className="absolute top-0 right-[-16px] w-0 h-0"
+                    className="absolute top-0 right-[-20px] w-0 h-0"
                     style={{
-                      borderTop: "16px solid transparent",
-                      borderBottom: "16px solid transparent",
-                      borderLeft: `16px solid`,
+                      borderTop: "22px solid transparent",
+                      borderBottom: "22px solid transparent",
+                      borderLeft: "22px solid",
                       borderLeftColor: "inherit",
                     }}
                   />
                 </div>
               </div>
 
-              {/* Info */}
-              <div className="mt-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <span
-                    className={`inline-flex items-center justify-center h-9 px-3 rounded-full ${item.tone.bubble} text-gray-900 text-sm font-semibold`}
-                  >
-                    <span className="text-lg mr-1.5">{item.character}</span>
-                    {item.time}
-                  </span>
-                  <span className="inline-flex items-center justify-center h-9 px-3 rounded-full bg-white/80 backdrop-blur text-gray-800 text-[12px] font-bold">
-                    {item.characterName}
-                  </span>
-                </div>
-                <p className="text-sm md:text-base font-body leading-relaxed text-gray-800 max-w-[80%]">
-                  {item.description}
-                </p>
+              {/* Info Row */}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 backdrop-blur text-gray-900 text-sm font-semibold shadow-sm">
+                  <span className="text-lg mr-1.5">{item.character}</span>
+                  {item.time}
+                </span>
+                <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 backdrop-blur text-gray-800 text-xs lg:text-sm font-bold">
+                  {item.characterName}
+                </span>
               </div>
+
+              {/* Description */}
+              <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 max-w-[85%]">
+                {item.description}
+              </p>
             </div>
           </div>
         ))}
