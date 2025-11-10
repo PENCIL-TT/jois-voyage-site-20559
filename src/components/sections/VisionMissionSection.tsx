@@ -11,25 +11,10 @@ export const VisionMissionSection: React.FC = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="vision-mission"
-      className="relative w-full px-6 lg:px-16 py-24 bg-[rgba(243,229,211,0.4)] overflow-hidden"
+      className="relative w-full px-6 lg:px-16 py-20 bg-[rgba(243,229,211,0.4)] overflow-hidden"
     >
-      {/* Animated image ABOVE the component */}
-      <div
-        className={`absolute right-6 top-0 lg:right-16 lg:-top-10 transition-all duration-700 ${
-          isVisible
-            ? "opacity-100 translate-y-0 animate-floating"
-            : "opacity-0 -translate-y-10"
-        }`}
-      >
-        <img
-          src="/two-child.webp"
-          alt="Children smiling"
-          className="w-56 sm:w-72 lg:w-80 h-auto object-contain drop-shadow-2xl rounded-2xl"
-        />
-      </div>
-
       {/* Main content */}
-      <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2 items-stretch relative z-10 mt-40 md:mt-52">
+      <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-2 items-stretch relative z-10">
         {/* VISION */}
         <div className="relative flex flex-col">
           {/* top icon */}
@@ -59,6 +44,7 @@ export const VisionMissionSection: React.FC = () => {
             </div>
           </Card>
 
+          {/* soft glow */}
           <div className="mx-10 mt-3 h-6 rounded-full bg-jois-blue/30 blur-2xl" />
         </div>
 
@@ -95,11 +81,26 @@ export const VisionMissionSection: React.FC = () => {
         </div>
       </div>
 
+      {/* Animated image at bottom (center-right) */}
+      <div
+        className={`absolute bottom-0 right-6 lg:right-16 transition-all duration-700 ${
+          isVisible
+            ? "opacity-100 translate-y-0 animate-floating"
+            : "opacity-0 translate-y-10"
+        }`}
+      >
+        <img
+          src="/two-child.webp"
+          alt="Children smiling"
+          className="w-64 sm:w-72 lg:w-80 h-auto object-contain drop-shadow-2xl rounded-2xl"
+        />
+      </div>
+
       {/* Floating animation keyframes */}
       <style>{`
         @keyframes floating {
           0% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
+          50% { transform: translateY(-8px); }
           100% { transform: translateY(0px); }
         }
         .animate-floating {
