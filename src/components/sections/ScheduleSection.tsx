@@ -20,7 +20,7 @@ export const ScheduleSection = () => {
         bubble: "bg-yellow-200",
         shadow: "shadow-yellow-200/60",
       },
-      img: "https://images.unsplash.com/photo-1529158062015-cad636e2059b?q=80&w=800&auto=format&fit=crop",
+      img: "/001.png",
     },
     {
       time: "10:45 - 11:10 AM",
@@ -35,7 +35,7 @@ export const ScheduleSection = () => {
         bubble: "bg-rose-200",
         shadow: "shadow-rose-200/60",
       },
-      img: "https://images.unsplash.com/photo-1542691457-cbe4df041eb2?q=80&w=800&auto=format&fit=crop",
+      img: "/002.png",
     },
     {
       time: "12:30 PM",
@@ -50,7 +50,7 @@ export const ScheduleSection = () => {
         bubble: "bg-blue-200",
         shadow: "shadow-blue-200/60",
       },
-      img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop",
+      img: "004.png",
     },
     {
       time: "12:30 PM",
@@ -66,7 +66,7 @@ export const ScheduleSection = () => {
         bubble: "bg-green-200",
         shadow: "shadow-green-200/60",
       },
-      img: "https://images.unsplash.com/photo-1524594227084-5e4c59ef2a06?q=80&w=800&auto=format&fit=crop",
+      img: "003.png",
     },
     {
       time: "2:00 PM",
@@ -82,7 +82,7 @@ export const ScheduleSection = () => {
         bubble: "bg-pink-200",
         shadow: "shadow-pink-200/60",
       },
-      img: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop",
+      img: "004.png",
     },
   ];
 
