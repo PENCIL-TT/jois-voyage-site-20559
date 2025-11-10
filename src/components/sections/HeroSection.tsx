@@ -24,43 +24,35 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      {/* Bottom gradient wash for readability (like the reference) */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+      {/* Gradient overlay for text readability */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-      {/* Overlay content on video */}
-      <div
-        className={`absolute inset-0 z-10 flex items-end md:items-end ${
-          /* bottom-left on md+, centered on mobile */
-          "justify-center md:justify-start"
-        }`}
-      >
+      {/* Overlay content */}
+      <div className="absolute inset-0 z-10 flex items-center md:items-end justify-center md:justify-start">
         <div
-          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-10 sm:pb-14 md:pb-20 transition-all duration-700 ${
+          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-36 sm:pb-40 md:pb-48 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* Small pill tagline */}
+          {/* Tagline */}
           <p className="inline-block rounded-full px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 text-white/90 ring-1 ring-white/30 backdrop-blur-[2px] mb-3 sm:mb-4">
             “Sailing into Learning”
           </p>
 
-          {/* Main heading (big, over video) */}
-          <h1 className="text-white font-heading font-extrabold leading-[0.95] drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
-            <span className="block text-3xl sm:text-5xl md:text-6xl">Welcome to</span>
-            <span className="mt-2 block">
-              <span className="text-[#ff9bb3] sm:text-6xl md:text-7xl lg:text-8xl">
-                Junior
-              </span>{" "}
-              <span className="text-[#9ef0c3] sm:text-6xl md:text-7xl lg:text-8xl">
-                Odyssey
-              </span>
-            </span>
+          {/* Main heading (smaller now) */}
+          <h1 className="text-white font-heading font-extrabold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
             <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl">
+              Welcome to
+            </span>
+            <span className="block mt-1 text-[#ff9bb3] text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+              Junior Odyssey
+            </span>
+            <span className="block mt-1 text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
               International School
             </span>
           </h1>
 
-          {/* Supporting copy */}
+          {/* Supporting text */}
           <p className="mt-3 sm:mt-4 text-white/90 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
             Where every child's journey begins with{" "}
             <span className="font-semibold text-white">joy</span>,{" "}
@@ -85,7 +77,7 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Respect users who prefer reduced motion */}
+      {/* Respect prefers-reduced-motion */}
       <style>{`
         @media (prefers-reduced-motion: reduce) {
           #home video { display: none; }
