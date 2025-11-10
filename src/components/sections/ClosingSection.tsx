@@ -114,24 +114,14 @@ export const ClosingSection = () => {
         </div>
       </div>
 
-      {/* Slim footer with background image */}
-      <div className="relative z-10 border-t border-slate-800/80">
-        {/* Background image with gradient */}
-        <div className="absolute inset-0">
-          <img
-            src="/footer.jpg"
-            alt="Footer background"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/40 to-transparent" />
-        </div>
-
-        <div className="relative max-w-6xl mx-auto px-6 lg:px-12 py-10 z-10">
+      {/* Slim footer */}
+      <div className="relative z-10 bg-slate-950 border-t border-slate-800/80">
+        <div className="max-w-6xl mx-auto px-6 lg:px-12 py-10">
           <div className="grid gap-8 md:grid-cols-3">
             {/* About */}
             <div className="space-y-3">
               <h4 className="font-heading text-lg font-bold">About JOIS</h4>
-              <p className="text-sm text-slate-200">
+              <p className="text-sm text-slate-400">
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
               </p>
               <div className="flex items-center gap-2 pt-1.5">
@@ -140,10 +130,10 @@ export const ClosingSection = () => {
                   return (
                     <button
                       key={i}
-                      className="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-md flex items-center justify-center transition-colors group"
+                      className="w-8 h-8 bg-slate-900 hover:bg-slate-800 rounded-md flex items-center justify-center transition-colors group"
                       aria-label={s.label}
                     >
-                      <Icon className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
+                      <Icon className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
                     </button>
                   );
                 })}
@@ -158,7 +148,7 @@ export const ClosingSection = () => {
                   <li key={link}>
                     <a
                       href="#"
-                      className="text-sm text-white/80 hover:text-white transition-colors"
+                      className="text-sm text-slate-400 hover:text-white transition-colors"
                     >
                       {link}
                     </a>
@@ -167,10 +157,10 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* Contact Info */}
+            {/* Contact Info (Replaced Accreditation) */}
             <div>
               <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
-              <ul className="space-y-3 text-white/80 text-sm">
+              <ul className="space-y-3 text-slate-400 text-sm">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-blue-300" />
                   Pudupakkam, Chennai – 603103
@@ -195,13 +185,23 @@ export const ClosingSection = () => {
           </div>
 
           {/* Bottom bar */}
-          <div className="border-t border-white/10 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-white/80 text-xs">
-            <p>© 2024 Junior Odyssey International School. All rights reserved.</p>
-            <div className="flex flex-wrap gap-4">
-              <a href="#" className="hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms</a>
-              <a href="#" className="hover:text-white transition-colors">Cookies</a>
-              <a href="#" className="hover:text-white transition-colors">Sitemap</a>
+          <div className="border-t border-slate-800 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p className="text-xs text-slate-500">
+              © 2024 Junior Odyssey International School. All rights reserved.
+            </p>
+            <div className="flex flex-wrap gap-4 text-xs">
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Privacy
+              </a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Terms
+              </a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Cookies
+              </a>
+              <a href="#" className="text-slate-500 hover:text-white transition-colors">
+                Sitemap
+              </a>
             </div>
           </div>
         </div>
