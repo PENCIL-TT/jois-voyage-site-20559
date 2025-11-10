@@ -9,7 +9,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🌱",
       title: "Little Seeds",
-      age: "18 months - 2.5 years",
+      age: "2 - 3 years",
       description: "Gentle introduction to learning through sensory play and exploration.",
       color: "from-pink-400 to-pink-500",
       badge: "Toddlers",
@@ -18,7 +18,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🦊",
       title: "Curiosity Cubs",
-      age: "2.5 - 3.5 years",
+      age: "3 - 4 years",
       description: "Building independence and social skills through structured play.",
       color: "from-yellow-400 to-yellow-500",
       badge: "Pre-KG",
@@ -27,7 +27,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🦉",
       title: "Odyssey Owls",
-      age: "3.5 - 4.5 years",
+      age: "4 - 5 years",
       description: "Developing literacy, numeracy, and critical thinking foundations.",
       color: "from-green-400 to-green-500",
       badge: "KG 1",
@@ -36,7 +36,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🚀",
       title: "Future Makers",
-      age: "4.5 - 6 years",
+      age: "5 - 6 years",
       description: "School readiness with advanced inquiry and project-based learning.",
       color: "from-blue-400 to-blue-500",
       badge: "KG 2",
