@@ -31,10 +31,11 @@ export const CurriculumSection = () => {
       className="relative w-full scroll-mt-24 bg-white"
     >
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 xl:px-10 py-10 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
+        {/* ✅ 60/40 grid layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
           
-          {/* LEFT: Pink Box with Curriculum Content */}
-          <div className="lg:col-span-9 flex">
+          {/* LEFT: Pink Box */}
+          <div className="flex">
             <div
               className={`relative flex flex-col justify-between w-full p-6 md:p-10 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -105,8 +106,8 @@ export const CurriculumSection = () => {
             </div>
           </div>
 
-          {/* RIGHT: Image */}
-          <div className="lg:col-span-3 flex">
+          {/* RIGHT: Vertical Image */}
+          <div className="flex">
             <div
               className={`relative w-full h-full overflow-hidden transition-all duration-700 delay-150 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -114,9 +115,8 @@ export const CurriculumSection = () => {
             >
               <img
                 src="/teacher.jpg"
-                alt="Facilities"
+                alt="Teacher with students"
                 className="w-full h-full object-cover"
-                onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
             </div>
