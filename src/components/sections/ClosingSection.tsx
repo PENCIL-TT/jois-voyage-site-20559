@@ -39,16 +39,17 @@ export const ClosingSection = () => {
   return (
     <section
       ref={ref}
-      className="relative w-full bg-slate-900 text-white overflow-hidden"
+      className="relative w-full text-white overflow-hidden"
     >
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-[0.06]">
+      {/* Background image with gradient overlay */}
+      <div className="absolute inset-0 z-0">
         <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
+          className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/40 to-transparent z-[1]"
+        />
+        <img
+          src="/footer.jpg"
+          alt="Footer background"
+          className="absolute inset-0 w-full h-full object-cover z-0"
         />
       </div>
 
@@ -72,7 +73,7 @@ export const ClosingSection = () => {
             </span>
           </h2>
 
-          <p className="font-body text-base md:text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="font-body text-base md:text-lg text-slate-200 max-w-2xl mx-auto">
             A joyful, inquiry-led early years experience that nurtures confidence, curiosity, and character.
           </p>
 
@@ -81,7 +82,7 @@ export const ClosingSection = () => {
               Schedule a Campus Tour
               <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-0.5 transition-transform" />
             </button>
-            <button className="px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg font-semibold text-sm md:text-base transition-all w-full sm:w-auto">
+            <button className="px-6 py-3 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 rounded-lg font-semibold text-sm md:text-base transition-all w-full sm:w-auto">
               Download Prospectus
             </button>
           </div>
@@ -89,17 +90,17 @@ export const ClosingSection = () => {
       </div>
 
       {/* Contact strip */}
-      <div className="relative z-10 border-t border-slate-800/80">
+      <div className="relative z-10 border-t border-white/10 backdrop-blur-sm bg-black/40">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-8">
           <div className="grid gap-4 md:grid-cols-3">
             {contactInfo.map((c, i) => {
               const Icon = c.icon;
               const content = (
-                <div className="flex items-center gap-3 bg-slate-800/60 hover:bg-slate-800 rounded-lg px-4 py-3 transition-colors">
-                  <span className="inline-flex w-9 h-9 items-center justify-center bg-slate-900 rounded-md">
+                <div className="flex items-center gap-3 bg-white/10 hover:bg-white/15 rounded-lg px-4 py-3 transition-colors backdrop-blur-sm">
+                  <span className="inline-flex w-9 h-9 items-center justify-center bg-black/40 rounded-md">
                     <Icon className="w-4 h-4 text-blue-300" />
                   </span>
-                  <span className="text-sm text-slate-300 leading-snug">{c.label}</span>
+                  <span className="text-sm text-white/90 leading-snug">{c.label}</span>
                 </div>
               );
               return c.href ? (
@@ -115,13 +116,13 @@ export const ClosingSection = () => {
       </div>
 
       {/* Slim footer */}
-      <div className="relative z-10 bg-slate-950 border-t border-slate-800/80">
+      <div className="relative z-10 bg-black/60 border-t border-white/10 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-10">
           <div className="grid gap-8 md:grid-cols-3">
             {/* About */}
             <div className="space-y-3">
-              <h4 className="font-heading text-lg font-bold">About JOIS</h4>
-              <p className="text-sm text-slate-400">
+              <h4 className="font-heading text-lg font-bold text-white">About JOIS</h4>
+              <p className="text-sm text-white/80">
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
               </p>
               <div className="flex items-center gap-2 pt-1.5">
@@ -130,10 +131,10 @@ export const ClosingSection = () => {
                   return (
                     <button
                       key={i}
-                      className="w-8 h-8 bg-slate-900 hover:bg-slate-800 rounded-md flex items-center justify-center transition-colors group"
+                      className="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-md flex items-center justify-center transition-colors group"
                       aria-label={s.label}
                     >
-                      <Icon className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
+                      <Icon className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
                     </button>
                   );
                 })}
@@ -142,13 +143,13 @@ export const ClosingSection = () => {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3">Quick Links</h4>
+              <h4 className="font-heading text-lg font-bold mb-3 text-white">Quick Links</h4>
               <ul className="space-y-2">
                 {["About Us", "Curriculum", "Admissions", "News & Events"].map((link) => (
                   <li key={link}>
                     <a
                       href="#"
-                      className="text-sm text-slate-400 hover:text-white transition-colors"
+                      className="text-sm text-white/80 hover:text-white transition-colors"
                     >
                       {link}
                     </a>
@@ -157,10 +158,10 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* Contact Info (Replaced Accreditation) */}
+            {/* Contact Info */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
-              <ul className="space-y-3 text-slate-400 text-sm">
+              <h4 className="font-heading text-lg font-bold mb-3 text-white">Contact Us</h4>
+              <ul className="space-y-3 text-white/80 text-sm">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-blue-300" />
                   Pudupakkam, Chennai – 603103
@@ -185,23 +186,13 @@ export const ClosingSection = () => {
           </div>
 
           {/* Bottom bar */}
-          <div className="border-t border-slate-800 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-slate-500">
-              © 2024 Junior Odyssey International School. All rights reserved.
-            </p>
-            <div className="flex flex-wrap gap-4 text-xs">
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                Privacy
-              </a>
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                Terms
-              </a>
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                Cookies
-              </a>
-              <a href="#" className="text-slate-500 hover:text-white transition-colors">
-                Sitemap
-              </a>
+          <div className="border-t border-white/10 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-white/70 text-xs">
+            <p>© 2024 Junior Odyssey International School. All rights reserved.</p>
+            <div className="flex flex-wrap gap-4">
+              <a href="#" className="hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms</a>
+              <a href="#" className="hover:text-white transition-colors">Cookies</a>
+              <a href="#" className="hover:text-white transition-colors">Sitemap</a>
             </div>
           </div>
         </div>
