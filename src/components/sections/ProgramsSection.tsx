@@ -1,8 +1,10 @@
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import { FloatingObjects } from "./FloatingObjects";
+import { useNavigate } from "react-router-dom";
 
 export const ProgramsSection = () => {
+  const navigate = useNavigate();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const programs = [
@@ -14,6 +16,7 @@ export const ProgramsSection = () => {
       color: "from-pink-400 to-pink-500",
       badge: "Toddlers",
       features: ["Sensory Play", "Music & Movement", "Safe Exploration"],
+      route: "/little-seeds",
     },
     {
       emoji: "🦊",
@@ -23,6 +26,7 @@ export const ProgramsSection = () => {
       color: "from-yellow-400 to-yellow-500",
       badge: "Pre-KG",
       features: ["Creative Arts", "Early Language", "Social Skills"],
+      route: "/curiosity-cubs",
     },
     {
       emoji: "🦉",
@@ -32,6 +36,7 @@ export const ProgramsSection = () => {
       color: "from-green-400 to-green-500",
       badge: "KG 1",
       features: ["Early Literacy", "Problem Solving", "Teamwork"],
+      route: "/odyssey-owls",
     },
     {
       emoji: "🚀",
@@ -41,6 +46,7 @@ export const ProgramsSection = () => {
       color: "from-blue-400 to-blue-500",
       badge: "KG 2",
       features: ["School Readiness", "Leadership", "Project-Based Learning"],
+      route: "/future-makers",
     },
   ];
 
@@ -76,12 +82,13 @@ export const ProgramsSection = () => {
           {programs.map((program, index) => (
             <Card
               key={index}
+              onClick={() => navigate(program.route)}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
               className={`
                 relative overflow-hidden p-6 lg:p-8 text-white rounded-2xl lg:rounded-3xl shadow-2xl
                 bg-gradient-to-br ${program.color}
-                transition-all duration-500 ease-springy
+                transition-all duration-500 ease-springy cursor-pointer
                 ${hoveredIndex === index ? "scale-110 z-20 shadow-[0_20px_50px_rgba(0,0,0,0.3)]" : "scale-100 z-10"}
               `}
             >
