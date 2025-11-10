@@ -42,6 +42,15 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           <a href="#curriculum" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
             Curriculum
           </a>
+          <a href="#schedule" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+            Schedule
+          </a>
+          <a href="#activities" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+            Activities
+          </a>
+          <a href="#safety" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+            Safety
+          </a>
         </nav>
 
         <Button className="bg-gradient-to-r from-jois-pink to-jois-green hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white">

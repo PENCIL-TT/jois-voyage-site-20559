@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FloatingObjects } from "./FloatingObjects";
 import { useNavigate } from "react-router-dom";
@@ -105,18 +106,29 @@ export const ProgramsSection = () => {
                   {program.title}
                 </h3>
                 <p className="font-body text-xs lg:text-sm opacity-90 font-semibold">{program.age}</p>
-                <p className="font-body text-sm lg:text-base opacity-95 leading-relaxed">
+                <p className="font-body text-sm lg:text-base opacity-95 leading-relaxed mb-4">
                   {program.description}
                 </p>
 
                 {/* Feature pills - visible on hover */}
-                <div className={`flex flex-wrap gap-2 justify-center transition-all duration-300 ${hoveredIndex === index ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                <div className={`flex flex-wrap gap-2 justify-center transition-all duration-300 mb-4 ${hoveredIndex === index ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                   {program.features.map((feature, idx) => (
                     <span key={idx} className="bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
                       {feature}
                     </span>
                   ))}
                 </div>
+
+                {/* Read More Button */}
+                <Button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(program.route);
+                  }}
+                  className="bg-white/90 text-gray-800 hover:bg-white hover:scale-105 transition-all duration-300 w-full font-bold backdrop-blur-sm"
+                >
+                  Read More
+                </Button>
               </div>
 
               {/* Decorative shapes */}
