@@ -55,22 +55,23 @@ export const ProgramsSection = () => {
     <section
       id="programs"
       className="relative w-full min-h-screen scroll-mt-24 flex items-center justify-center p-6 lg:p-16 pt-20 lg:pt-24 overflow-hidden"
-      style={{
-        backgroundImage: `url('/BG01.jpg')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
     >
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-white/60 backdrop-blur-sm"></div>
-      
+      {/* ✅ Background image with gradient overlay */}
+      <div className="absolute inset-0">
+        <img
+          src="/teacher-bg.jpg"
+          alt="Teacher background"
+          className="w-full h-full object-cover"
+        />
+        {/* Subtle white overlay for readability */}
+        <div className="absolute inset-0 bg-white/60 backdrop-blur-sm" />
+      </div>
+
       <FloatingObjects />
 
       <div className="relative z-10 max-w-7xl w-full">
         <div className="text-center mb-12 lg:mb-16">
-          <div className="inline-block mb-4 text-6xl lg:text-8xl animate-float">
-            🎒
-          </div>
+          <div className="inline-block mb-4 text-6xl lg:text-8xl animate-float">🎒</div>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-6xl font-bold mb-3 lg:mb-4 text-foreground drop-shadow-lg">
             Programs Offered
           </h2>
@@ -79,6 +80,7 @@ export const ProgramsSection = () => {
           </p>
         </div>
 
+        {/* Program cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
           {programs.map((program, index) => (
             <Card
@@ -93,13 +95,16 @@ export const ProgramsSection = () => {
                 ${hoveredIndex === index ? "scale-110 z-20 shadow-[0_20px_50px_rgba(0,0,0,0.3)]" : "scale-100 z-10"}
               `}
             >
-              {/* Decorative corner badge */}
               <div className="absolute top-3 right-3 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold">
                 {program.badge}
               </div>
 
               <div className="text-center space-y-3 lg:space-y-4">
-                <div className={`text-6xl lg:text-7xl transition-transform duration-500 ${hoveredIndex === index ? 'scale-125 rotate-12' : ''}`}>
+                <div
+                  className={`text-6xl lg:text-7xl transition-transform duration-500 ${
+                    hoveredIndex === index ? "scale-125 rotate-12" : ""
+                  }`}
+                >
                   {program.emoji}
                 </div>
                 <h3 className="font-heading text-xl lg:text-2xl font-bold drop-shadow-md">
@@ -110,17 +115,24 @@ export const ProgramsSection = () => {
                   {program.description}
                 </p>
 
-                {/* Feature pills - visible on hover */}
-                <div className={`flex flex-wrap gap-2 justify-center transition-all duration-300 mb-4 ${hoveredIndex === index ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                {/* Feature pills */}
+                <div
+                  className={`flex flex-wrap gap-2 justify-center transition-all duration-300 mb-4 ${
+                    hoveredIndex === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                  }`}
+                >
                   {program.features.map((feature, idx) => (
-                    <span key={idx} className="bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
+                    <span
+                      key={idx}
+                      className="bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium"
+                    >
                       {feature}
                     </span>
                   ))}
                 </div>
 
                 {/* Read More Button */}
-                <Button 
+                <Button
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(program.route);
@@ -131,13 +143,14 @@ export const ProgramsSection = () => {
                 </Button>
               </div>
 
-              {/* Decorative shapes */}
+              {/* Decorative light orbs */}
               <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
               <div className="absolute -top-4 -right-4 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
             </Card>
           ))}
         </div>
 
+        {/* Closing tagline */}
         <div className="mt-12 text-center">
           <div className="inline-flex items-center gap-2 text-xl lg:text-2xl font-body text-foreground/70 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg">
             <span className="animate-pulse">🌈</span>
