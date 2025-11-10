@@ -42,12 +42,14 @@ export const VisionMissionSection: React.FC = () => {
         </div>
 
         {/* RIGHT: Vision-Mission Image */}
-        <div className="flex justify-center md:justify-end">
+        <div className="flex justify-center md:justify-end relative">
           <img
             src={`${import.meta.env.BASE_URL}vision-mission.png`}
             alt="Vision Mission Illustration"
             className={`w-[320px] sm:w-[400px] lg:w-[500px] h-auto transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              isVisible
+                ? "opacity-100 translate-y-0 translate-x-[-20px]" // 👈 moved slightly left
+                : "opacity-0 translate-y-4"
             }`}
           />
         </div>
