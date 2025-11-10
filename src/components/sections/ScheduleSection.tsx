@@ -13,16 +13,16 @@ export const ScheduleSection = () => {
       character: "🟡",
       characterName: "Sunny Minion",
       bgGradient: "from-yellow-300 via-yellow-400 to-yellow-500",
+      img: "https://images.unsplash.com/photo-1529158062015-cad636e2059b?q=80&w=800&auto=format&fit=crop", // happy kids morning
     },
     {
       time: "10:45 - 11:10 AM",
       title: "Quick Bites Break",
-      
       description: "Light snacks to recharge little learners",
-    
       character: "🐭",
       characterName: "Jerry Mouse",
       bgGradient: "from-amber-300 via-amber-400 to-orange-400",
+      img: "https://images.unsplash.com/photo-1542691457-cbe4df041eb2?q=80&w=800&auto=format&fit=crop", // snack time
     },
     {
       time: "12:30 PM",
@@ -31,6 +31,7 @@ export const ScheduleSection = () => {
       character: "🐱",
       characterName: "Tom Cat",
       bgGradient: "from-blue-300 via-blue-400 to-blue-500",
+      img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop", // storytime
     },
     {
       time: "12:30 PM",
@@ -40,6 +41,7 @@ export const ScheduleSection = () => {
       character: "🐸",
       characterName: "Kermit Frog",
       bgGradient: "from-green-300 via-green-400 to-green-500",
+      img: "https://images.unsplash.com/photo-1524594227084-5e4c59ef2a06?q=80&w=800&auto=format&fit=crop", // kids lunch
     },
     {
       time: "2:00 PM",
@@ -49,6 +51,7 @@ export const ScheduleSection = () => {
       character: "🐶",
       characterName: "Snoopy Dog",
       bgGradient: "from-pink-300 via-pink-400 to-pink-500",
+      img: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop", // goodbye/after school
     },
   ];
 
@@ -82,7 +85,7 @@ export const ScheduleSection = () => {
             <div
               className={`relative flex flex-col justify-between h-full rounded-3xl p-6 bg-gradient-to-br ${item.bgGradient} shadow-xl overflow-hidden`}
             >
-              {/* Character and Badge */}
+              {/* Character + Badge */}
               <div className="flex items-start justify-between mb-3">
                 <span className="text-6xl leading-none">{item.character}</span>
                 <span className="bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-[11px] font-bold text-gray-700">
@@ -90,8 +93,8 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Info Section */}
-              <div className="text-gray-900 flex flex-col flex-1 justify-start mt-1">
+              {/* Info */}
+              <div className="text-gray-900 flex flex-col flex-1 justify-start mt-1 pr-2">
                 <div className="font-heading text-xl md:text-2xl font-bold mb-1">
                   {item.time}
                 </div>
@@ -101,6 +104,19 @@ export const ScheduleSection = () => {
                 <p className="font-body text-sm leading-relaxed text-gray-800">
                   {item.description}
                 </p>
+              </div>
+
+              {/* Stock Image (styled like reference; does not change content) */}
+              <div
+                className="pointer-events-none absolute bottom-4 right-4 w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-2xl overflow-hidden shadow-2xl"
+                aria-hidden="true"
+              >
+                <img
+                  src={item.img}
+                  alt=""
+                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                />
               </div>
 
               {/* Decorative bubbles */}
