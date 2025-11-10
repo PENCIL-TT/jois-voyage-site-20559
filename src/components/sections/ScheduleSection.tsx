@@ -1,168 +1,131 @@
-import { Clock } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { Users, Baby } from "lucide-react";
 
-export const ScheduleSection = () => {
-  const { ref, isVisible } = useScrollAnimation(0.2);
-
-  const scheduleItems = [
+export const ProgramsSection = () => {
+  const programs = [
     {
-      time: "9:00 AM",
-      title: "Starting the Day with Smiles",
+      title: "Preschool",
+      bgColor: "bg-yellow-50",
+      titleColor: "text-red-500",
+      age: "1.6 - 6 Years",
+      ratio: "Ratio - 1:10",
+      iconBg: "bg-red-100",
+      iconColor: "text-red-500",
       description:
-        "Circle time, greetings, settling in with morning songs and activities",
-      character: "🟡",
-      characterName: "Sunny Minion",
-      // theme
-      tone: {
-        bg: "bg-yellow-100",
-        ribbon: "bg-[#ffd54f]",
-        text: "text-yellow-900",
-        bubble: "bg-yellow-200",
-        shadow: "shadow-yellow-200/60",
-      },
-      img: "https://images.unsplash.com/photo-1529158062015-cad636e2059b?q=80&w=800&auto=format&fit=crop",
+        "A preschool with a UK-based EYFS curriculum that focuses on 7 key areas of learning, observations, anecdotes, and a safe environment for children to blossom.",
+      image:
+        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=400&auto=format&fit=crop",
     },
     {
-      time: "10:45 - 11:10 AM",
-      title: "Quick Bites Break",
-      description: "Light snacks to recharge little learners",
-      character: "🐭",
-      characterName: "Jerry Mouse",
-      tone: {
-        bg: "bg-rose-100",
-        ribbon: "bg-[#ffb3c1]",
-        text: "text-rose-900",
-        bubble: "bg-rose-200",
-        shadow: "shadow-rose-200/60",
-      },
-      img: "https://images.unsplash.com/photo-1542691457-cbe4df041eb2?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      time: "12:30 PM",
-      title: "Wrap-up Time (Toddlers & Pre-KG)",
-      description: "Storytime, reflection, and getting ready to go home",
-      character: "🐱",
-      characterName: "Tom Cat",
-      tone: {
-        bg: "bg-blue-100",
-        ribbon: "bg-[#90caf9]",
-        text: "text-blue-900",
-        bubble: "bg-blue-200",
-        shadow: "shadow-blue-200/60",
-      },
-      img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      time: "12:30 PM",
-      title: "Lunch Time (KG 1 & KG 2)",
+      title: "Daycare",
+      bgColor: "bg-red-50",
+      titleColor: "text-red-500",
+      age: "0.6 Months - 10 Years",
+      ratio: "Ratio - 1:04",
+      iconBg: "bg-red-100",
+      iconColor: "text-red-500",
       description:
-        "Nutritious meals shared together in a happy, social setting",
-      character: "🐸",
-      characterName: "Kermit Frog",
-      tone: {
-        bg: "bg-green-100",
-        ribbon: "bg-[#a5d6a7]",
-        text: "text-green-900",
-        bubble: "bg-green-200",
-        shadow: "shadow-green-200/60",
-      },
-      img: "https://images.unsplash.com/photo-1524594227084-5e4c59ef2a06?q=80&w=800&auto=format&fit=crop",
+        "Our aesthetically designed daycare centres blend development with free play, engaging activities, and daily routines, providing a nurturing environment for growth and exploration.",
+      image:
+        "https://images.unsplash.com/photo-1566004100631-35d015d6a491?q=80&w=400&auto=format&fit=crop",
     },
     {
-      time: "2:00 PM",
-      title: "Time to Head Home",
+      title: "After School Care",
+      bgColor: "bg-blue-50",
+      titleColor: "text-blue-600",
+      age: "1.8 - 10 Years",
+      ratio: "Ratio - 1:08",
+      iconBg: "bg-blue-100",
+      iconColor: "text-blue-600",
       description:
-        "Saying goodbye, heading home with smiles and stories to share",
-      character: "🐶",
-      characterName: "Snoopy Dog",
-      tone: {
-        bg: "bg-pink-100",
-        ribbon: "bg-[#f48fb1]",
-        text: "text-pink-900",
-        bubble: "bg-pink-200",
-        shadow: "shadow-pink-200/60",
-      },
-      img: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop",
+        "Our after-school program transforms the hours following school into productive time, focusing on homework, peer connections, and developing essential life skills.",
+      image:
+        "https://images.unsplash.com/photo-1544776193-352d25ca82cd?q=80&w=400&auto=format&fit=crop",
+    },
+    {
+      title: "Parent Toddler Program",
+      bgColor: "bg-green-50",
+      titleColor: "text-green-600",
+      age: "1.3 - 1.6 Years",
+      ratio: "Ratio - 1:05",
+      iconBg: "bg-green-100",
+      iconColor: "text-green-600",
+      description:
+        "Our Parent-Toddler Program strengthens the bond between you and your child through engaging, educational activities. Enjoy hands-on learning experiences that support your child's growth and foster meaningful connections.",
+      image:
+        "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?q=80&w=400&auto=format&fit=crop",
     },
   ];
 
   return (
-    <section
-      ref={ref as React.RefObject<HTMLElement>}
-      id="schedule"
-      className="w-full bg-gradient-to-br from-background via-muted/30 to-background px-6 lg:px-16 py-12 lg:py-16"
-    >
+    <section className="w-full bg-white px-6 lg:px-16 py-12 lg:py-16">
       {/* Header */}
-      <div className="text-center mb-10">
-        <Clock className="w-10 h-10 lg:w-12 lg:h-12 mx-auto mb-3 text-jois-pink" />
-        <h2 className="font-heading text-2xl md:text-4xl lg:text-5xl font-bold mb-2 text-gray-900">
-          A Day at JOIS Preschool
+      <div className="text-center mb-12">
+        <h2 className="font-heading text-2xl md:text-4xl lg:text-5xl font-bold mb-3 text-gray-900">
+          <span className="text-red-500">WE ARE PIONEERS IN</span>
         </h2>
-        <p className="font-body text-sm md:text-base lg:text-lg text-gray-600">
-          Every day is filled with joy, learning, and discovery
+        <div className="w-32 h-1 bg-red-500 mx-auto mb-4"></div>
+        <p className="font-body text-sm md:text-base lg:text-lg text-gray-600 max-w-4xl mx-auto">
+          At Petals Preschool & Daycare, we offer a diverse range of programs
+          meticulously designed to cater to the distinct needs of young
+          children. These tailored programs help to foster holistic development,
+          focusing on cognitive, emotional, and social growth.
         </p>
       </div>
 
-      {/* Cards — reference style (2 columns, big soft cards) */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-        {scheduleItems.map((item, idx) => (
+      {/* Programs Grid */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        {programs.map((program, idx) => (
           <div
             key={idx}
-            className={`relative rounded-3xl ${item.tone.bg} ${item.tone.text} shadow-xl ${item.tone.shadow} overflow-hidden`}
+            className={`${program.bgColor} rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300`}
           >
-            {/* Inner padding wrapper */}
-            <div
-              className={`relative p-6 sm:p-8 transition-all duration-500 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-              }`}
-              style={{ transitionDelay: `${idx * 90}ms` }}
-            >
-              {/* Ribbon Title (like the screenshot) */}
-              <div className="relative inline-block">
-                <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl sm:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-8 py-2 leading-none`}
-                >
-                  {/* the label text */}
-                  {item.title}
-                  {/* ribbon notch (triangle) */}
-                  <span
-                    className="absolute top-0 right-[-16px] w-0 h-0"
-                    style={{
-                      borderTop: "16px solid transparent",
-                      borderBottom: "16px solid transparent",
-                      borderLeft: `16px solid`,
-                      borderLeftColor: "inherit",
-                    }}
-                  />
+            <div className="p-6 sm:p-8">
+              {/* Title */}
+              <h3
+                className={`${program.titleColor} font-heading text-2xl sm:text-3xl font-bold mb-6`}
+              >
+                {program.title}
+              </h3>
+
+              {/* Info Badges */}
+              <div className="flex flex-wrap gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div
+                    className={`${program.iconBg} ${program.iconColor} p-2 rounded-full`}
+                  >
+                    <Baby className="w-5 h-5" />
+                  </div>
+                  <span className={`${program.titleColor} font-semibold text-sm`}>
+                    {program.age}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div
+                    className={`${program.iconBg} ${program.iconColor} p-2 rounded-full`}
+                  >
+                    <Users className="w-5 h-5" />
+                  </div>
+                  <span className={`${program.titleColor} font-semibold text-sm`}>
+                    {program.ratio}
+                  </span>
                 </div>
               </div>
 
-              {/* Badges row (character + name) */}
-              <div className="mt-4 flex items-center gap-3">
-                <span className={`inline-flex items-center justify-center h-9 px-3 rounded-full ${item.tone.bubble} text-gray-900 text-sm font-semibold`}>
-                  <span className="text-lg mr-1.5">{item.character}</span>
-                  {item.time}
-                </span>
-                <span className="inline-flex items-center justify-center h-9 px-3 rounded-full bg-white/80 backdrop-blur text-gray-800 text-[12px] font-bold">
-                  {item.characterName}
-                </span>
-              </div>
-
-              {/* Content + Image row */}
-              <div className="mt-5 grid grid-cols-[1fr_auto] gap-6 items-end">
-                {/* Left copy — keep your content unchanged */}
-                <div className="text-gray-800">
-                  <p className="font-body text-[15px] leading-relaxed">
-                    {item.description}
+              {/* Content Grid */}
+              <div className="grid grid-cols-[1fr_auto] gap-6 items-center">
+                {/* Description */}
+                <div>
+                  <p className="font-body text-gray-700 text-[15px] leading-relaxed">
+                    {program.description}
                   </p>
                 </div>
 
-                {/* Right image (soft rounded, inside the card) */}
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-lg">
+                {/* Image */}
+                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shadow-md flex-shrink-0">
                   <img
-                    src={item.img}
-                    alt=""
-                    className="w-full h-full object-cover object-center"
+                    src={program.image}
+                    alt={program.title}
+                    className="w-full h-full object-cover"
                     loading="lazy"
                   />
                 </div>
@@ -175,4 +138,4 @@ export const ScheduleSection = () => {
   );
 };
 
-export default ScheduleSection;
+export default ProgramsSection;
