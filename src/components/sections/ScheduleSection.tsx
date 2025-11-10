@@ -56,59 +56,63 @@ export const ScheduleSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="schedule"
-      className="w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-background via-muted/30 to-background p-6 lg:p-16"
+      className="w-full bg-gradient-to-br from-background via-muted/30 to-background px-6 lg:px-16 py-10 lg:py-14"
     >
-      {/* Header */}
-      <div className="text-center mb-12 lg:mb-16">
-        <Clock className="w-12 h-12 lg:w-16 lg:h-16 mx-auto mb-4 text-jois-pink animate-pulse" />
-        <h2 className="font-heading text-3xl md:text-4xl lg:text-6xl font-bold mb-3 lg:mb-4 text-foreground">
+      {/* Header (tighter spacing) */}
+      <div className="text-center mb-8 lg:mb-10">
+        <Clock className="w-10 h-10 lg:w-12 lg:h-12 mx-auto mb-3 text-jois-pink" />
+        <h2 className="font-heading text-2xl md:text-4xl lg:text-5xl font-bold mb-2 text-foreground">
           A Day at JOIS Preschool
         </h2>
-        <p className="font-body text-base lg:text-xl text-foreground/70">
+        <p className="font-body text-sm md:text-base lg:text-lg text-foreground/70">
           Every day is filled with joy, learning, and discovery
         </p>
       </div>
 
-      {/* Schedule Cards with Character Styles */}
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 w-full max-w-7xl">
+      {/* Equal-height grid, no extra gaps */}
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5 auto-rows-fr items-stretch">
         {scheduleItems.map((item, index) => (
           <div
             key={index}
-            className={`relative transition-all duration-500 hover:scale-105 ${
-              isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8"
+            className={`h-full transition-all duration-500 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
-            style={{ transitionDelay: `${index * 100}ms` }}
+            style={{ transitionDelay: `${index * 90}ms` }}
           >
-            {/* Character Container */}
-            <div className={`relative rounded-3xl p-6 bg-gradient-to-br ${item.bgGradient} shadow-2xl overflow-hidden`}>
-              {/* Character Emoji */}
-              <div className="text-7xl mb-3 animate-bounce" style={{ animationDuration: '2s', animationDelay: `${index * 0.2}s` }}>
-                {item.character}
-              </div>
-              
-              {/* Character Name Badge */}
+            {/* Card */}
+            <div
+              className={`h-full flex flex-col rounded-3xl p-5 bg-gradient-to-br ${item.bgGradient} shadow-xl overflow-hidden`}
+            >
+              {/* Badge */}
               <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
-                <span className="text-xs font-bold text-gray-700">{item.characterName}</span>
+                <span className="text-[11px] font-bold text-gray-700">
+                  {item.characterName}
+                </span>
               </div>
-              
-              {/* Schedule Info */}
-              <div className={`${item.textColor} space-y-2`}>
-                <div className="font-heading text-2xl font-bold">
+
+              {/* Emoji area (fixed) */}
+              <div className="h-16 flex items-center">
+                <span className="text-6xl leading-none">{item.character}</span>
+              </div>
+
+              {/* Content fills remaining height */}
+              <div className={`mt-3 ${item.textColor} flex-1 flex flex-col`}>
+                <div className="font-heading text-xl md:text-2xl font-bold">
                   {item.time}
                 </div>
-                <h3 className="font-heading text-xl font-bold leading-tight">
+                <h3 className="font-heading text-lg md:text-xl font-bold leading-tight mt-1">
                   {item.title}
                 </h3>
-                <p className="font-body text-sm leading-relaxed opacity-90">
+                <p className="font-body text-sm leading-relaxed opacity-90 mt-2">
                   {item.description}
                 </p>
+
+                {/* Decorative bubbles pinned to bottom-right but inside card */}
+                <div className="relative mt-4">
+                  <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-white/10 rounded-full blur-2xl" />
+                  <div className="absolute -top-3 -left-3 w-12 h-12 bg-white/10 rounded-full blur-xl" />
+                </div>
               </div>
-              
-              {/* Decorative Elements */}
-              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
-              <div className="absolute -top-4 -left-4 w-16 h-16 bg-white/10 rounded-full blur-xl"></div>
             </div>
           </div>
         ))}
