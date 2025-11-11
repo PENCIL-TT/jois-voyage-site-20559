@@ -152,7 +152,7 @@ export const ScheduleSection = () => {
         ))}
       </div>
 
-      {/* Decorative Image in bottom-left */}
+      {/* Decorative Image (Flipped) */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}6.png`}
         alt="Decorative character"
@@ -166,6 +166,7 @@ export const ScheduleSection = () => {
           transformOrigin: "60% 90%",
           zIndex: 5,
           transition: "opacity 600ms ease, transform 600ms ease",
+          transform: "scaleX(-1)", // ✅ flips the image horizontally
         }}
       />
 
