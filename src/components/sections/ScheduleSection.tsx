@@ -102,32 +102,32 @@ export const ScheduleSection = () => {
         {scheduleItems.map((item, idx) => (
           <div
             key={idx}
-            className={`relative flex flex-col justify-between overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
+            className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
             style={{
               minHeight: "260px",
             }}
           >
-            {/* Background Image (bright & clean) */}
+            {/* Background Image (untouched) */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
                 className="w-full h-full object-cover object-center brightness-110 contrast-110"
               />
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent" />
+              {/* Gradient for readability */}
+              <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent" />
             </div>
 
-            {/* Content */}
+            {/* Text Content */}
             <div
-              className={`relative p-8 lg:p-10 transition-all duration-700 ${
+              className={`relative p-8 lg:p-10 max-w-[70%] transition-all duration-700 ${
                 isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
             >
-              {/* Title Ribbon (2-line clamp) */}
+              {/* Title Ribbon */}
               <div className="inline-block mb-4">
                 <div
                   className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 line-clamp-2`}
@@ -156,8 +156,8 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Description (2-line clamp) */}
-              <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 max-w-[85%] line-clamp-2">
+              {/* Description */}
+              <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 line-clamp-2">
                 {item.description}
               </p>
             </div>
