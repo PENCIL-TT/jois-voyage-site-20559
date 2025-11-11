@@ -57,7 +57,29 @@ export const ShipSection: React.FC = () => {
       id="ship"
       className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
     >
+      {/* Decorative floating objects behind content */}
       <FloatingObjects />
+
+      {/* Right-corner decorative image with fade-in + gentle float */}
+      <img
+        src="/two-child.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className={[
+          "pointer-events-none select-none",
+          "absolute right-2 bottom-3 md:right-6 md:bottom-6",
+          "w-28 sm:w-36 md:w-48 lg:w-56",
+          "drop-shadow-xl rounded-xl",
+          "z-0", // stays behind main content
+          // fade + slide in when section becomes visible
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
+          "transition-all duration-700 ease-out",
+          "twc-float-slow",
+        ].join(" ")}
+      />
+
       <div className="relative z-10 mx-auto max-w-[1400px]">
         {/* Walker-style layout */}
         <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
@@ -73,6 +95,18 @@ export const ShipSection: React.FC = () => {
           </p>
         </div>
       </div>
+
+      {/* Local keyframes for gentle float (no Tailwind config needed) */}
+      <style>{`
+        @keyframes twc-float-slow {
+          0% { transform: translateY(0); }
+          50% { transform: translateY(-6px); }
+          100% { transform: translateY(0); }
+        }
+        .twc-float-slow {
+          animation: twc-float-slow 5s ease-in-out infinite;
+        }
+      `}</style>
     </section>
   );
 };
