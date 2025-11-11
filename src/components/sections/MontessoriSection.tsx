@@ -1,8 +1,19 @@
-import montessoriImage from "@/M01.jpg";
+// src/components/sections/MontessoriSection.tsx
+import React from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
-export const MontessoriSection = () => {
+const IMG_SRC = "/montessori/M01.jpg";       // make sure this exists in /public/montessori/
+const FALLBACK_SRC = "/placeholder.jpg";     // optional fallback in /public
+
+export const MontessoriSection: React.FC = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
+
+  const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    if (FALLBACK_SRC) {
+      e.currentTarget.src = FALLBACK_SRC;
+      e.currentTarget.onerror = null;
+    }
+  };
 
   return (
     <section
@@ -60,8 +71,11 @@ export const MontessoriSection = () => {
           }`}
         >
           <img
-            src={montessoriImage}
+            src={IMG_SRC}
             alt="Montessori learning activities"
+            loading="lazy"
+            decoding="async"
+            onError={handleImgError}
             className="w-full h-auto max-h-[550px] object-cover object-center"
           />
         </div>
@@ -69,3 +83,5 @@ export const MontessoriSection = () => {
     </section>
   );
 };
+
+export default MontessoriSection;
