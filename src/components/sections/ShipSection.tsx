@@ -60,7 +60,7 @@ export const ShipSection: React.FC = () => {
       {/* Decorative floating shapes */}
       <FloatingObjects />
 
-      {/* Right-corner decorative image (slightly smaller now) */}
+      {/* 🎨 Right-corner decorative image (smaller & subtle) */}
       <img
         src="/two-child.webp"
         alt="Decorative children illustration"
@@ -69,10 +69,10 @@ export const ShipSection: React.FC = () => {
         decoding="async"
         className={[
           "pointer-events-none select-none",
-          "absolute right-0 bottom-0",
-          // ⬇️ slightly smaller size for better proportion
-          "w-32 sm:w-44 md:w-60 lg:w-[280px] xl:w-[320px]",
-          "drop-shadow-xl opacity-90",
+          "absolute right-2 bottom-2",
+          // ⬇️ Smaller sizing — subtle and elegant
+          "w-24 sm:w-32 md:w-40 lg:w-[200px] xl:w-[240px]",
+          "opacity-90 drop-shadow-md",
           "z-0",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
           "transition-all duration-1000 ease-out",
@@ -81,14 +81,12 @@ export const ShipSection: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        {/* Tiles */}
         <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
           {ITEMS.map((item, idx) => (
             <Tile key={item.title} item={item} idx={idx} visible={isVisible} />
           ))}
         </div>
 
-        {/* Bottom statement */}
         <div className="mt-10 text-center max-w-3xl mx-auto">
           <p className="text-[16px] md:text-lg text-foreground/80 italic leading-relaxed">
             We believe children learn best when they feel supported, heard, and free to explore.
@@ -96,11 +94,10 @@ export const ShipSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating animation keyframes */}
       <style>{`
         @keyframes twc-float-slow {
           0% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
+          50% { transform: translateY(-5px); }
           100% { transform: translateY(0); }
         }
         .twc-float-slow {
