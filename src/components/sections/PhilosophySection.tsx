@@ -1,5 +1,6 @@
 import heroImage from "@/assets/hero-children.jpg";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import React from "react";
 
 export const PhilosophySection = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
@@ -8,11 +9,10 @@ export const PhilosophySection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="about"
-      // ⬇️ Removed min-h-screen and heavy padding; kept subtle bg
-      className="w-full scroll-mt-24 bg-gradient-to-br from-background via-muted/30 to-background px-4 lg:px-8 py-10 lg:py-14"
+      className="relative w-full scroll-mt-24 bg-gradient-to-br from-background via-muted/30 to-background px-4 lg:px-8 py-10 lg:py-14 overflow-hidden"
     >
-      {/* ⬇️ Slightly narrower container + tighter gaps */}
-      <div className="mx-auto max-w-[1200px] w-full grid lg:grid-cols-[48%_52%] gap-6 lg:gap-10 items-center">
+      {/* Content */}
+      <div className="relative z-10 mx-auto max-w-[1200px] w-full grid lg:grid-cols-[48%_52%] gap-6 lg:gap-10 items-center">
         {/* Image */}
         <div
           className={`relative rounded-xl lg:rounded-2xl overflow-hidden shadow-xl transition-all duration-700 ${
@@ -22,7 +22,6 @@ export const PhilosophySection = () => {
           <img
             src={heroImage}
             alt="Children learning together"
-            // ⬇️ Fixed responsive heights to avoid tall empty areas
             className="w-full h-[320px] md:h-[380px] lg:h-[420px] object-cover"
           />
         </div>
@@ -34,14 +33,12 @@ export const PhilosophySection = () => {
           }`}
         >
           <div className="inline-block">
-            {/* ⬇️ Slightly smaller heading for compactness */}
             <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-1 text-foreground">
               About JOIS
             </h2>
             <div className="h-1 bg-primary rounded-full w-24"></div>
           </div>
 
-          {/* ⬇️ Tighter line-height & spacing */}
           <div className="space-y-3 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
             <p>
               At <strong>JOIS</strong>, the Homer Eduship Curriculum is more than
@@ -59,6 +56,47 @@ export const PhilosophySection = () => {
           </div>
         </div>
       </div>
+
+      {/* Decorative character (7.png) — left bottom */}
+      <img
+        src={`${import.meta.env?.BASE_URL ?? "/"}7.png`}
+        alt=""
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute left-[-10px] bottom-[-6px] w-36 sm:w-44 md:w-56 lg:w-64 drop-shadow-xl
+          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
+        `}
+        style={{
+          animation:
+            "p_bob 7s ease-in-out infinite, p_swing 10s ease-in-out infinite, p_breathe 5.2s ease-in-out infinite",
+          transformOrigin: "60% 92%",
+          zIndex: 5,
+          transition: "opacity 600ms ease, transform 600ms ease",
+        }}
+      />
+
+      {/* Local keyframes */}
+      <style>{`
+        @keyframes p_bob {
+          0% { transform: translateY(0) }
+          25% { transform: translateY(-7px) }
+          50% { transform: translateY(0) }
+          75% { transform: translateY(-4px) }
+          100% { transform: translateY(0) }
+        }
+        @keyframes p_swing {
+          0% { rotate: -1.6deg }
+          25% { rotate: 1deg }
+          50% { rotate: -0.8deg }
+          75% { rotate: 1.4deg }
+          100% { rotate: -1.6deg }
+        }
+        @keyframes p_breathe {
+          0%, 100% { scale: 1 }
+          50% { scale: 1.025 }
+        }
+      `}</style>
     </section>
   );
 };
+
+export default PhilosophySection;
