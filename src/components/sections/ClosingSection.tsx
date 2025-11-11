@@ -1,13 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Twitter,
-} from "lucide-react";
+import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
 export const ClosingSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -21,12 +13,6 @@ export const ClosingSection = () => {
     if (ref.current) observer.observe(ref.current);
     return () => ref.current && observer.unobserve(ref.current);
   }, []);
-
-  const contactInfo = [
-    { icon: MapPin, label: "Pudupakkam, Chennai" },
-    { icon: Phone, label: "+91 801234 5678", href: "tel:+918012345678" },
-    { icon: Mail, label: "admissions@jois.edu", href: "mailto:admissions@jois.edu" },
-  ];
 
   const socialLinks = [
     { icon: Facebook, label: "Facebook" },
@@ -51,33 +37,7 @@ export const ClosingSection = () => {
         />
       </div>
 
-      {/* Contact strip (kept) */}
-      <div className="relative z-10 border-t border-slate-800/80">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12 py-8">
-          <div className="grid gap-4 md:grid-cols-3">
-            {contactInfo.map((c, i) => {
-              const Icon = c.icon;
-              const content = (
-                <div className="flex items-center gap-3 bg-slate-800/60 hover:bg-slate-800 rounded-lg px-4 py-3 transition-colors">
-                  <span className="inline-flex w-9 h-9 items-center justify-center bg-slate-900 rounded-md">
-                    <Icon className="w-4 h-4 text-blue-300" />
-                  </span>
-                  <span className="text-sm text-slate-300 leading-snug">{c.label}</span>
-                </div>
-              );
-              return c.href ? (
-                <a key={i} href={c.href} className="block">
-                  {content}
-                </a>
-              ) : (
-                <div key={i}>{content}</div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Slim footer (kept) */}
+      {/* Slim footer only */}
       <div className="relative z-10 bg-slate-950 border-t border-slate-800/80">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-10">
           <div className="grid gap-8 md:grid-cols-3">
