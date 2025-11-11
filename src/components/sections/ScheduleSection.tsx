@@ -107,18 +107,18 @@ export const ScheduleSection = () => {
               minHeight: "260px",
             }}
           >
-            {/* Background Image (untouched) */}
+            {/* Background Image */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
                 className="w-full h-full object-cover object-center brightness-110 contrast-110"
               />
-              {/* Gradient overlay for text clarity */}
+              {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent" />
             </div>
 
-            {/* Text Content */}
+            {/* Content */}
             <div
               className={`relative p-8 lg:p-10 max-w-[70%] transition-all duration-700 ${
                 isVisible
@@ -127,10 +127,10 @@ export const ScheduleSection = () => {
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
             >
-              {/* Title (no truncation now) */}
-              <div className="inline-block mb-4">
+              {/* Title Ribbon - single line */}
+              <div className="inline-block mb-4 max-w-full">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-lg lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 whitespace-nowrap overflow-hidden text-ellipsis`}
                 >
                   {item.title}
                   <span
@@ -156,7 +156,7 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Description (2 lines only) */}
+              {/* Description (still 2 lines) */}
               <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 line-clamp-2">
                 {item.description}
               </p>
