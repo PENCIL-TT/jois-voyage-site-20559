@@ -1,4 +1,4 @@
-import montessoriImage from "/M01.jpg"; // ✅ make sure this path matches your file
+import montessoriImage from "@/assets/M01.jpg"; // <-- make sure the file exists at this exact path
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export const MontessoriSection = () => {
@@ -30,23 +30,17 @@ export const MontessoriSection = () => {
               material has a specific purpose and invites exploration.
             </p>
             <p>
-              <span className="font-semibold text-rose-500">
-                Prepared Environment:
-              </span>{" "}
-              Thoughtfully designed spaces that encourage self-directed learning
-              and discovery.
+              <span className="font-semibold text-rose-500">Prepared Environment:</span>{" "}
+              Thoughtfully designed spaces that encourage self-directed
+              learning and discovery.
             </p>
             <p>
-              <span className="font-semibold text-yellow-500">
-                Hands-On Materials:
-              </span>{" "}
+              <span className="font-semibold text-yellow-500">Hands-On Materials:</span>{" "}
               Concrete learning tools that make abstract concepts tangible and
               accessible.
             </p>
             <p>
-              <span className="font-semibold text-green-600">
-                Mixed-Age Groups:
-              </span>{" "}
+              <span className="font-semibold text-green-600">Mixed-Age Groups:</span>{" "}
               Collaborative learning across ages fosters mentorship, empathy,
               and social skills.
             </p>
@@ -60,7 +54,7 @@ export const MontessoriSection = () => {
           }`}
         >
           <img
-            src={montessoriImage} // ✅ Correct usage
+            src={montessoriImage}
             alt="Montessori learning activities"
             className="w-full h-auto max-h-[550px] object-cover object-center"
           />
