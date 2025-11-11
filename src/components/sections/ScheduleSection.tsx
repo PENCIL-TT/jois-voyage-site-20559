@@ -97,7 +97,7 @@ export const ScheduleSection = () => {
         </p>
       </div>
 
-      {/* Bigger Cards */}
+      {/* Cards */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
         {scheduleItems.map((item, idx) => (
           <div
@@ -107,27 +107,29 @@ export const ScheduleSection = () => {
               minHeight: "260px",
             }}
           >
-            {/* Background Image */}
+            {/* Background Image - brighter and cleaner */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
-                className="w-full h-full object-cover object-center opacity-60"
+                className="w-full h-full object-cover object-center brightness-110 contrast-110 opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/60 to-transparent" />
             </div>
 
             {/* Content */}
             <div
               className={`relative p-8 lg:p-10 transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
             >
               {/* Title Ribbon */}
               <div className="inline-block mb-4">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 line-clamp-1`}
                 >
                   {item.title}
                   <span
@@ -154,7 +156,7 @@ export const ScheduleSection = () => {
               </div>
 
               {/* Description */}
-              <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 max-w-[85%]">
+              <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 max-w-[85%] line-clamp-2">
                 {item.description}
               </p>
             </div>
