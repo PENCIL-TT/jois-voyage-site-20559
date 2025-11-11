@@ -76,7 +76,7 @@ export const ScheduleSection = () => {
         text: "text-pink-900",
         shadow: "shadow-pink-300/50",
       },
-      img: "/004.png",
+      img: "/005.png",
     },
   ];
 
