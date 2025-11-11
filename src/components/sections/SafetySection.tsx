@@ -47,12 +47,24 @@ export const SafetySection = () => {
           <div className="relative">
             <div className="bg-white rounded-3xl p-6 shadow-xl border border-slate-200 hover:shadow-2xl transition-transform">
               <div className="aspect-video bg-slate-100 rounded-2xl relative overflow-hidden group">
-                <img
-                  src="/CCTV .mp4"
-                  alt="Children in daycare classroom"
+                {/* ✅ Replace IMG with VIDEO */}
+                <video
                   className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                  src="/CCTV.mp4"       // if you kept the space: "/CCTV%20.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  controls               // remove if you don’t want the control bar
+                  poster="/images/cctv-poster.jpg" // optional fallback image in /public/images
+                >
+                  <source src="/CCTV.mp4" type="video/mp4" />
+                  {/* For older browsers */}
+                  Your browser does not support the video tag.
+                </video>
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
 
                 {/* Live Badge */}
                 <div className="absolute top-4 right-4 flex items-center gap-2 bg-red-500 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg animate-pulse">
@@ -67,7 +79,7 @@ export const SafetySection = () => {
                 </div>
 
                 {/* Hover Eye Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                   <Eye className="w-16 h-16 text-white drop-shadow-lg" />
                 </div>
               </div>
@@ -125,13 +137,12 @@ export const SafetySection = () => {
           </div>
         </div>
 
-        {/* Trust Badge (white background, subtle style) */}
+        {/* Trust Badge */}
         <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-md border border-slate-200">
             <Shield className="w-6 h-6 text-green-500" />
             <span className="font-bold text-slate-700">
-              Trusted by{" "}
-              <span className="text-green-600 font-extrabold">500+</span> Happy Parents 🎉
+              Trusted by <span className="text-green-600 font-extrabold">500+</span> Happy Parents 🎉
             </span>
           </div>
         </div>
