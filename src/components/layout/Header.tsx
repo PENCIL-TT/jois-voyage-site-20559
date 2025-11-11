@@ -1,11 +1,35 @@
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/jois-logo.png";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface HeaderProps {
   scrollProgress: number;
 }
 
 export const Header = ({ scrollProgress }: HeaderProps) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleNavClick = (sectionId: string) => {
+    if (location.pathname !== "/") {
+      // If not on homepage, navigate to homepage first
+      navigate("/");
+      // Wait for navigation, then scroll to section
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    } else {
+      // If on homepage, just scroll to section
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b border-border shadow-lg">
       {/* Scroll Progress Bar */}
@@ -14,7 +38,10 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       />
       
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div 
+          className="flex items-center gap-3 cursor-pointer" 
+          onClick={() => navigate("/")}
+        >
           <img 
             src={logo} 
             alt="JOIS Logo" 
@@ -30,27 +57,48 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         </div>
         
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-          <a href="#home" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          <button 
+            onClick={() => handleNavClick("hero")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             Home
-          </a>
-          <a href="#about" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          </button>
+          <button 
+            onClick={() => handleNavClick("about")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             About
-          </a>
-          <a href="#programs" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          </button>
+          <button 
+            onClick={() => handleNavClick("programs")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             Programs
-          </a>
-          <a href="#curriculum" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          </button>
+          <button 
+            onClick={() => handleNavClick("curriculum")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             Curriculum
-          </a>
-          <a href="#schedule" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          </button>
+          <button 
+            onClick={() => handleNavClick("schedule")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             Schedule
-          </a>
-          <a href="#activities" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          </button>
+          <button 
+            onClick={() => handleNavClick("activities")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             Activities
-          </a>
-          <a href="#safety" className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110">
+          </button>
+          <button 
+            onClick={() => handleNavClick("safety")} 
+            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+          >
             Safety
-          </a>
+          </button>
         </nav>
 
         <Button className="bg-gradient-to-r from-jois-pink to-jois-green hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white">
