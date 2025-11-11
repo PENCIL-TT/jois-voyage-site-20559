@@ -3,7 +3,6 @@ import {
   MapPin,
   Phone,
   Mail,
-  ArrowRight,
   Facebook,
   Instagram,
   Linkedin,
@@ -52,43 +51,7 @@ export const ClosingSection = () => {
         />
       </div>
 
-      {/* CTA */}
-      <div
-        className={`relative z-10 px-6 lg:px-12 py-14 lg:py-16 transition-all duration-700 ${
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        }`}
-      >
-        <div className="max-w-5xl mx-auto text-center space-y-5">
-          <div className="inline-block px-4 py-1.5 bg-blue-500/15 rounded-full border border-blue-400/20">
-            <span className="text-xs font-semibold text-blue-300 tracking-wide uppercase">
-              Begin Your Journey
-            </span>
-          </div>
-
-          <h2 className="font-heading text-3xl md:text-4xl font-bold leading-tight">
-            Shape Your Child&apos;s Future{" "}
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
-              With JOIS
-            </span>
-          </h2>
-
-          <p className="font-body text-base md:text-lg text-slate-300 max-w-2xl mx-auto">
-            A joyful, inquiry-led early years experience that nurtures confidence, curiosity, and character.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center pt-2">
-            <button className="group px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold text-sm md:text-base transition-all duration-200 flex items-center gap-2 w-full sm:w-auto justify-center">
-              Schedule a Campus Tour
-              <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-0.5 transition-transform" />
-            </button>
-            <button className="px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg font-semibold text-sm md:text-base transition-all w-full sm:w-auto">
-              Download Prospectus
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Contact strip */}
+      {/* Contact strip (kept) */}
       <div className="relative z-10 border-t border-slate-800/80">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-8">
           <div className="grid gap-4 md:grid-cols-3">
@@ -114,7 +77,7 @@ export const ClosingSection = () => {
         </div>
       </div>
 
-      {/* Slim footer */}
+      {/* Slim footer (kept) */}
       <div className="relative z-10 bg-slate-950 border-t border-slate-800/80">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 py-10">
           <div className="grid gap-8 md:grid-cols-3">
@@ -157,7 +120,7 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* Contact Info (Replaced Accreditation) */}
+            {/* Contact Info */}
             <div>
               <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
               <ul className="space-y-3 text-slate-400 text-sm">
@@ -209,3 +172,5 @@ export const ClosingSection = () => {
     </section>
   );
 };
+
+export default ClosingSection;
