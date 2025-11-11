@@ -57,25 +57,24 @@ export const ShipSection: React.FC = () => {
       id="ship"
       className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
     >
-      {/* Decorative floating objects behind content */}
+      {/* Floating background elements */}
       <FloatingObjects />
 
-      {/* Right-corner decorative image with fade-in + gentle float */}
+      {/* Right-corner decorative image - larger size */}
       <img
         src="/two-child.webp"
-        alt=""
+        alt="Decorative illustration"
         aria-hidden="true"
         loading="lazy"
         decoding="async"
         className={[
           "pointer-events-none select-none",
-          "absolute right-2 bottom-3 md:right-6 md:bottom-6",
-          "w-28 sm:w-36 md:w-48 lg:w-56",
-          "drop-shadow-xl rounded-xl",
-          "z-0", // stays behind main content
-          // fade + slide in when section becomes visible
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-          "transition-all duration-700 ease-out",
+          "absolute right-[-20px] bottom-[-10px]", // slightly out of bounds for layered look
+          "w-52 sm:w-72 md:w-96 lg:w-[480px] xl:w-[540px]", // BIGGER size across breakpoints
+          "drop-shadow-2xl rounded-xl opacity-90",
+          "z-0",
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
+          "transition-all duration-1000 ease-out",
           "twc-float-slow",
         ].join(" ")}
       />
@@ -88,7 +87,7 @@ export const ShipSection: React.FC = () => {
           ))}
         </div>
 
-        {/* ✅ Single common statement at bottom */}
+        {/* Common footer line */}
         <div className="mt-10 text-center max-w-3xl mx-auto">
           <p className="text-[16px] md:text-lg text-foreground/80 italic leading-relaxed">
             We believe children learn best when they feel supported, heard, and free to explore.
@@ -96,15 +95,15 @@ export const ShipSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Local keyframes for gentle float (no Tailwind config needed) */}
+      {/* Local animation keyframes */}
       <style>{`
         @keyframes twc-float-slow {
           0% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
+          50% { transform: translateY(-10px); }
           100% { transform: translateY(0); }
         }
         .twc-float-slow {
-          animation: twc-float-slow 5s ease-in-out infinite;
+          animation: twc-float-slow 6s ease-in-out infinite;
         }
       `}</style>
     </section>
@@ -134,7 +133,6 @@ function Tile({ item, idx, visible }: { item: Item; idx: number; visible: boolea
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             loading={idx > 1 ? "lazy" : "eager"}
           />
-          {/* Icon overlay on hover */}
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
             {item.icon}
           </div>
