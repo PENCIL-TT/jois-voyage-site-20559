@@ -57,21 +57,21 @@ export const ShipSection: React.FC = () => {
       id="ship"
       className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
     >
-      {/* Floating background elements */}
       <FloatingObjects />
 
-      {/* Right-corner decorative image - larger size */}
+      {/* Decorative right-corner image */}
       <img
         src="/two-child.webp"
-        alt="Decorative illustration"
+        alt="Decorative children illustration"
         aria-hidden="true"
         loading="lazy"
         decoding="async"
         className={[
           "pointer-events-none select-none",
-          "absolute right-[-20px] bottom-[-10px]", // slightly out of bounds for layered look
-          "w-52 sm:w-72 md:w-96 lg:w-[480px] xl:w-[540px]", // BIGGER size across breakpoints
-          "drop-shadow-2xl rounded-xl opacity-90",
+          "absolute right-0 bottom-0",
+          // ✅ adjusted balanced sizes
+          "w-40 sm:w-56 md:w-72 lg:w-[340px] xl:w-[380px]",
+          "drop-shadow-xl opacity-90",
           "z-0",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
           "transition-all duration-1000 ease-out",
@@ -80,14 +80,12 @@ export const ShipSection: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        {/* Walker-style layout */}
         <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
           {ITEMS.map((item, idx) => (
             <Tile key={item.title} item={item} idx={idx} visible={isVisible} />
           ))}
         </div>
 
-        {/* Common footer line */}
         <div className="mt-10 text-center max-w-3xl mx-auto">
           <p className="text-[16px] md:text-lg text-foreground/80 italic leading-relaxed">
             We believe children learn best when they feel supported, heard, and free to explore.
@@ -95,11 +93,10 @@ export const ShipSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Local animation keyframes */}
       <style>{`
         @keyframes twc-float-slow {
           0% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
+          50% { transform: translateY(-6px); }
           100% { transform: translateY(0); }
         }
         .twc-float-slow {
@@ -113,12 +110,10 @@ export const ShipSection: React.FC = () => {
 function Tile({ item, idx, visible }: { item: Item; idx: number; visible: boolean }) {
   return (
     <article className="relative group">
-      {/* Number */}
       <div className="mb-3 select-none font-heading text-[44px] md:text-[52px] font-extrabold tracking-tight text-[#6f2324]">
         {item.num}
       </div>
 
-      {/* Image with hover zoom */}
       <Card
         className={[
           "overflow-hidden rounded-md shadow-sm",
@@ -139,7 +134,6 @@ function Tile({ item, idx, visible }: { item: Item; idx: number; visible: boolea
         </div>
       </Card>
 
-      {/* Text */}
       <div className="mt-5 space-y-2">
         <h3 className="font-heading text-2xl md:text-[26px] font-extrabold tracking-tight text-foreground">
           {item.title}
