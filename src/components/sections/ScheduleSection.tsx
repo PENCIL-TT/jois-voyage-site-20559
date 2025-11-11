@@ -127,10 +127,10 @@ export const ScheduleSection = () => {
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
             >
-              {/* Title Ribbon */}
+              {/* Title Ribbon (2-line clamp) */}
               <div className="inline-block mb-4">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 truncate`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 line-clamp-2`}
                 >
                   {item.title}
                   <span
@@ -156,7 +156,7 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Description — truncated */}
+              {/* Description (2-line clamp) */}
               <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 max-w-[85%] line-clamp-2">
                 {item.description}
               </p>
