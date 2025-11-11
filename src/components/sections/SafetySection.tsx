@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Camera, Shield, Clock, Eye, Lock, Monitor, Video, Star } from "lucide-react";
 
 export const SafetySection = () => {
+  // ---- Feature cards ----
   const features = [
     {
       icon: Shield,
@@ -22,12 +23,13 @@ export const SafetySection = () => {
       desc: "Reliable access from any device, anywhere.",
       color: "bg-purple-100 text-purple-600 border-purple-300",
     },
-  ];
+  ] as const;
 
-  // ---- video (optional but robust) ----
-  const VIDEO_PATH = "/CCTV.mp4"; // ensure this exact file exists in /public
-  const [videoError, setVideoError] = useState<string | null>(null);
+  // ---- Live video (make sure /public/CCTV.mp4 exists with this exact case) ----
+  const VIDEO_SRC = "/CCTV.mp4";
+  const POSTER_SRC = "/images/cctv-poster.jpg"; // optional: place a poster in /public/images
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoError, setVideoError] = useState<string | null>(null);
 
   return (
     <section className="w-full bg-white px-6 lg:px-16 py-16 lg:py-20">
@@ -55,7 +57,8 @@ export const SafetySection = () => {
                 <video
                   ref={videoRef}
                   className="w-full h-full object-cover"
-                  src={encodeURI(VIDEO_PATH) + "?v=1"}
+                  src={VIDEO_SRC}
+                  poster={POSTER_SRC}
                   autoPlay
                   muted
                   loop
@@ -64,14 +67,20 @@ export const SafetySection = () => {
                   controls
                   onCanPlay={() => {
                     setVideoError(null);
-                    try { videoRef.current?.play().catch(() => {}); } catch {}
+                    // ensure autoplay starts on mobile
+                    try {
+                      videoRef.current?.play().catch(() => {});
+                    } catch {}
                   }}
-                  onError={() => setVideoError("Video failed to load. Check file path/case or codec.")}
+                  onError={() =>
+                    setVideoError("Video failed to load. Check file path/case or codec.")
+                  }
                 >
-                  <source src={encodeURI(VIDEO_PATH) + "?v=1"} type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"' />
+                  <source src={VIDEO_SRC} type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
 
+                {/* Top gradient overlay (doesn't block clicks) */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
 
                 {/* Live Badge */}
@@ -91,6 +100,7 @@ export const SafetySection = () => {
                   <Eye className="w-16 h-16 text-white drop-shadow-lg" />
                 </div>
 
+                {/* Tiny diagnostic (remove if not needed) */}
                 {videoError && (
                   <div className="absolute bottom-2 right-2 text-[11px] bg-white/90 text-red-600 px-2 py-1 rounded">
                     {videoError}
@@ -104,17 +114,14 @@ export const SafetySection = () => {
                   "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=80",
                   "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80",
                   "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&q=80",
-                ].map((src, i) => {
-                  const Icon = Camera;
-                  return (
-                    <div
-                      key={i}
-                      className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-300 hover:border-blue-400 transition-all cursor-pointer"
-                    >
-                      <img src={src} alt="Camera view" className="w-full h-full object-cover" />
-                    </div>
-                  );
-                })}
+                ].map((src, i) => (
+                  <div
+                    key={i}
+                    className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-300 hover:border-blue-400 transition-all cursor-pointer"
+                  >
+                    <img src={src} alt="Camera view" className="w-full h-full object-cover" />
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -136,12 +143,16 @@ export const SafetySection = () => {
                 >
                   <div className="flex gap-4">
                     <div className="flex-shrink-0">
-                      <div className={`w-14 h-14 ${bg} rounded-2xl flex items-center justify-center shadow-sm border ${border}`}>
+                      <div
+                        className={`w-14 h-14 ${bg} rounded-2xl flex items-center justify-center shadow-sm border ${border}`}
+                      >
                         <Icon className={`w-8 h-8 ${text}`} />
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-heading text-xl font-black text-slate-900 mb-1.5">{f.title}</h3>
+                      <h3 className="font-heading text-xl font-black text-slate-900 mb-1.5">
+                        {f.title}
+                      </h3>
                       <p className="text-slate-600 font-medium">{f.desc}</p>
                     </div>
                   </div>
@@ -165,5 +176,5 @@ export const SafetySection = () => {
   );
 };
 
-// Provide both exports so either import style works
+// Export both ways so either import style works
 export default SafetySection;
