@@ -9,6 +9,10 @@ import LittleSeeds from "./pages/LittleSeeds";
 import CuriosityCubs from "./pages/CuriosityCubs";
 import OdysseyOwls from "./pages/OdysseyOwls";
 import FutureMakers from "./pages/FutureMakers";
+import PerformingArts from "./pages/PerformingArts";
+import PhysicalEducation from "./pages/PhysicalEducation";
+import FlamelessCooking from "./pages/FlamelessCooking";
+import ArtCraft from "./pages/ArtCraft";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +28,10 @@ const App = () => (
           <Route path="/curiosity-cubs" element={<CuriosityCubs />} />
           <Route path="/odyssey-owls" element={<OdysseyOwls />} />
           <Route path="/future-makers" element={<FutureMakers />} />
+          <Route path="/performing-arts" element={<PerformingArts />} />
+          <Route path="/physical-education" element={<PhysicalEducation />} />
+          <Route path="/flameless-cooking" element={<FlamelessCooking />} />
+          <Route path="/art-craft" element={<ArtCraft />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

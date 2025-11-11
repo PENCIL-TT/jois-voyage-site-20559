@@ -1,12 +1,18 @@
 import { Music, Ship, Palette } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const ActivitiesSection = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="w-full min-h-screen flex items-center justify-center bg-background">
       {/* Single 1×4 Layout */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-4">
         {/* Performing Arts */}
-        <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
+        <div 
+          className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen cursor-pointer"
+          onClick={() => navigate("/performing-arts")}
+        >
           <img
             src="/Performingarts.jpg"
             alt="Performing arts activities"
@@ -25,7 +31,10 @@ export const ActivitiesSection = () => {
         </div>
 
         {/* Physical Education */}
-        <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
+        <div 
+          className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen cursor-pointer"
+          onClick={() => navigate("/physical-education")}
+        >
           <img
             src="/physical education.jpg"
             alt="Physical education activities"
@@ -44,7 +53,10 @@ export const ActivitiesSection = () => {
         </div>
 
         {/* Flameless Cooking */}
-        <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
+        <div 
+          className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen cursor-pointer"
+          onClick={() => navigate("/flameless-cooking")}
+        >
           <img
             src="/Flameless Cooking.jpg"
             alt="Cooking activities"
@@ -63,7 +75,10 @@ export const ActivitiesSection = () => {
         </div>
 
         {/* Art & Craft */}
-        <div className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen">
+        <div 
+          className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen cursor-pointer"
+          onClick={() => navigate("/art-craft")}
+        >
           <img
             src="/artncraft.jpg"
             alt="Art and craft activities"
