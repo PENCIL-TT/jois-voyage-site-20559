@@ -1,5 +1,6 @@
 import { Clock } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import React from "react";
 
 export const ScheduleSection = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
@@ -84,7 +85,7 @@ export const ScheduleSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="schedule"
-      className="w-full bg-gradient-to-br from-background via-muted/30 to-background px-6 lg:px-20 py-20"
+      className="relative w-full bg-gradient-to-br from-background via-muted/30 to-background px-6 lg:px-20 py-20 overflow-hidden"
     >
       {/* Header */}
       <div className="text-center mb-14">
@@ -98,14 +99,12 @@ export const ScheduleSection = () => {
       </div>
 
       {/* Cards */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 relative z-10">
         {scheduleItems.map((item, idx) => (
           <div
             key={idx}
             className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
-            style={{
-              minHeight: "260px",
-            }}
+            style={{ minHeight: "260px" }}
           >
             {/* Background Image */}
             <div className="absolute inset-0">
@@ -120,13 +119,11 @@ export const ScheduleSection = () => {
             {/* Text Content */}
             <div
               className={`relative p-8 lg:p-10 max-w-[70%] transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-3"
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
             >
-              {/* Title Ribbon — removed triangle */}
+              {/* Title Ribbon */}
               <div className="inline-block mb-4">
                 <div
                   className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-2xl pl-5 pr-6 py-3 whitespace-nowrap`}
@@ -154,6 +151,42 @@ export const ScheduleSection = () => {
           </div>
         ))}
       </div>
+
+      {/* Decorative Image in bottom-left */}
+      <img
+        src={`${import.meta.env?.BASE_URL ?? "/"}6.png`}
+        alt="Decorative character"
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute left-[-12px] sm:left-[-6px] bottom-[-8px] sm:bottom-[-4px] w-40 sm:w-48 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
+          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+        `}
+        style={{
+          animation:
+            "joisFloat 6.5s ease-in-out infinite, joisTilt 9s ease-in-out infinite",
+          transformOrigin: "60% 90%",
+          zIndex: 5,
+          transition: "opacity 600ms ease, transform 600ms ease",
+        }}
+      />
+
+      {/* Keyframes */}
+      <style>{`
+        @keyframes joisFloat {
+          0%   { transform: translateY(0px); }
+          25%  { transform: translateY(-8px); }
+          50%  { transform: translateY(0px); }
+          75%  { transform: translateY(-5px); }
+          100% { transform: translateY(0px); }
+        }
+        @keyframes joisTilt {
+          0%   { rotate: -2deg; }
+          20%  { rotate: 1.2deg; }
+          40%  { rotate: -1deg; }
+          60%  { rotate: 1.6deg; }
+          80%  { rotate: -0.6deg; }
+          100% { rotate: -2deg; }
+        }
+      `}</style>
     </section>
   );
 };
