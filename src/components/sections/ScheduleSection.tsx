@@ -107,14 +107,15 @@ export const ScheduleSection = () => {
               minHeight: "260px",
             }}
           >
-            {/* Background Image - brighter and cleaner */}
+            {/* Background Image (bright & clean) */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
-                className="w-full h-full object-cover object-center brightness-110 contrast-110 opacity-80"
+                className="w-full h-full object-cover object-center brightness-110 contrast-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/60 to-transparent" />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent" />
             </div>
 
             {/* Content */}
@@ -129,7 +130,7 @@ export const ScheduleSection = () => {
               {/* Title Ribbon */}
               <div className="inline-block mb-4">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 line-clamp-1`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3 truncate`}
                 >
                   {item.title}
                   <span
@@ -155,7 +156,7 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Description */}
+              {/* Description — truncated */}
               <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 max-w-[85%] line-clamp-2">
                 {item.description}
               </p>
