@@ -1,19 +1,8 @@
-// src/components/sections/MontessoriSection.tsx
 import React from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
-const IMG_SRC = "/montessori/M01.jpg";       // make sure this exists in /public/montessori/
-const FALLBACK_SRC = "/placeholder.jpg";     // optional fallback in /public
-
 export const MontessoriSection: React.FC = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
-
-  const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    if (FALLBACK_SRC) {
-      e.currentTarget.src = FALLBACK_SRC;
-      e.currentTarget.onerror = null;
-    }
-  };
 
   return (
     <section
@@ -71,11 +60,10 @@ export const MontessoriSection: React.FC = () => {
           }`}
         >
           <img
-            src={IMG_SRC}
+            src="/M01.jpg" // ✅ since image is inside /public
             alt="Montessori learning activities"
             loading="lazy"
             decoding="async"
-            onError={handleImgError}
             className="w-full h-auto max-h-[550px] object-cover object-center"
           />
         </div>
