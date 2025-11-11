@@ -107,14 +107,13 @@ export const ScheduleSection = () => {
               minHeight: "260px",
             }}
           >
-            {/* Background Image (untouched) */}
+            {/* Background Image */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
                 className="w-full h-full object-cover object-center brightness-110 contrast-110"
               />
-              {/* Gradient overlay for text clarity */}
               <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent" />
             </div>
 
@@ -127,21 +126,12 @@ export const ScheduleSection = () => {
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
             >
-              {/* Title (no truncation now) */}
+              {/* Title Ribbon — removed triangle */}
               <div className="inline-block mb-4">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-l-2xl rounded-r-md pl-5 pr-10 py-3`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-2xl pl-5 pr-6 py-3 whitespace-nowrap`}
                 >
                   {item.title}
-                  <span
-                    className="absolute top-0 right-[-20px] w-0 h-0"
-                    style={{
-                      borderTop: "22px solid transparent",
-                      borderBottom: "22px solid transparent",
-                      borderLeft: "22px solid",
-                      borderLeftColor: "inherit",
-                    }}
-                  />
                 </div>
               </div>
 
@@ -156,7 +146,7 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Description (2 lines only) */}
+              {/* Description */}
               <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 line-clamp-2">
                 {item.description}
               </p>
