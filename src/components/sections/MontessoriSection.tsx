@@ -1,4 +1,4 @@
-import montessoriImage from "@/assets/montessori-learning.jpg";
+import montessoriImage from "/M01.jpg"; // ✅ make sure this path matches your file
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export const MontessoriSection = () => {
@@ -60,7 +60,7 @@ export const MontessoriSection = () => {
           }`}
         >
           <img
-            src={montessoriImage}
+            src={montessoriImage} // ✅ Correct usage
             alt="Montessori learning activities"
             className="w-full h-auto max-h-[550px] object-cover object-center"
           />
