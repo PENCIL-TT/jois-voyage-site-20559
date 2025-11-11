@@ -48,7 +48,7 @@ export const SafetySection = () => {
             <div className="bg-white rounded-3xl p-6 shadow-xl border border-slate-200 hover:shadow-2xl transition-transform">
               <div className="aspect-video bg-slate-100 rounded-2xl relative overflow-hidden group">
                 <img
-                  src="https://images.unsplash.com/photo-1587616211892-7e7c2e7c5e9e?w=800&q=80"
+                  src="/CCTV .mp4"
                   alt="Children in daycare classroom"
                   className="w-full h-full object-cover"
                 />
