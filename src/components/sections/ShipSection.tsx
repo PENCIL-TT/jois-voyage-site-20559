@@ -57,9 +57,10 @@ export const ShipSection: React.FC = () => {
       id="ship"
       className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
     >
+      {/* Decorative floating shapes */}
       <FloatingObjects />
 
-      {/* Decorative right-corner image */}
+      {/* Right-corner decorative image (slightly smaller now) */}
       <img
         src="/two-child.webp"
         alt="Decorative children illustration"
@@ -69,8 +70,8 @@ export const ShipSection: React.FC = () => {
         className={[
           "pointer-events-none select-none",
           "absolute right-0 bottom-0",
-          // ✅ adjusted balanced sizes
-          "w-40 sm:w-56 md:w-72 lg:w-[340px] xl:w-[380px]",
+          // ⬇️ slightly smaller size for better proportion
+          "w-32 sm:w-44 md:w-60 lg:w-[280px] xl:w-[320px]",
           "drop-shadow-xl opacity-90",
           "z-0",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
@@ -80,12 +81,14 @@ export const ShipSection: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
+        {/* Tiles */}
         <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
           {ITEMS.map((item, idx) => (
             <Tile key={item.title} item={item} idx={idx} visible={isVisible} />
           ))}
         </div>
 
+        {/* Bottom statement */}
         <div className="mt-10 text-center max-w-3xl mx-auto">
           <p className="text-[16px] md:text-lg text-foreground/80 italic leading-relaxed">
             We believe children learn best when they feel supported, heard, and free to explore.
@@ -93,6 +96,7 @@ export const ShipSection: React.FC = () => {
         </div>
       </div>
 
+      {/* Floating animation keyframes */}
       <style>{`
         @keyframes twc-float-slow {
           0% { transform: translateY(0); }
