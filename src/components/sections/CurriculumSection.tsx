@@ -28,7 +28,7 @@ export const CurriculumSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="curriculum"
-      className="relative w-full scroll-mt-24 bg-white"
+      className="relative w-full scroll-mt-24 bg-white overflow-hidden"
     >
       {/* remove horizontal padding at lg+ so pink hugs the left side; tighten vertical padding */}
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 lg:px-0 xl:px-0 py-12 md:py-16">
@@ -126,6 +126,45 @@ export const CurriculumSection = () => {
 
         </div>
       </div>
+
+      {/* === Decorative image (5.png) — right side === */}
+      <img
+        src={`${import.meta.env?.BASE_URL ?? "/"}5.png`}
+        alt=""
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute right-[-12px] bottom-[-10px] w-36 sm:w-44 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
+          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
+        `}
+        style={{
+          animation:
+            "c_drift 7.2s ease-in-out infinite, c_sway 9.4s ease-in-out infinite, c_pulse 5.6s ease-in-out infinite",
+          transformOrigin: "40% 92%",
+          zIndex: 5,
+          transition: "opacity 600ms ease, transform 600ms ease",
+        }}
+      />
+
+      {/* Local keyframes for unique motion */}
+      <style>{`
+        @keyframes c_drift {
+          0%   { transform: translateY(0) }
+          20%  { transform: translateY(-8px) }
+          50%  { transform: translateY(0) }
+          75%  { transform: translateY(-5px) }
+          100% { transform: translateY(0) }
+        }
+        @keyframes c_sway {
+          0%   { rotate: 1.2deg }
+          25%  { rotate: -1.2deg }
+          50%  { rotate: 0.6deg }
+          75%  { rotate: -1.6deg }
+          100% { rotate: 1.2deg }
+        }
+        @keyframes c_pulse {
+          0%, 100% { scale: 1 }
+          50%      { scale: 1.022 }
+        }
+      `}</style>
     </section>
   );
 };
