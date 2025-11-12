@@ -70,7 +70,7 @@ const ArtCraft = () => {
       {/* Hero Section */}
       <section className="relative w-full min-h-[50vh] flex items-center justify-center overflow-hidden">
         <img
-          src="/artncraft.jpg"
+          src="/draw.png"
           alt="Art and craft at JOIS"
           className="absolute inset-0 w-full h-full object-cover brightness-75"
         />
