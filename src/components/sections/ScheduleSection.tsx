@@ -109,11 +109,11 @@ export const ScheduleSection = () => {
             {/* === Mobile image: small, pinned bottom-right === */}
             <div className="absolute inset-0 md:hidden">
               {/* narrow left gradient for clean text area */}
-              <div className="absolute inset-y-0 left-0 w-[88%] bg-gradient-to-r from-white/96 via-white/90 to-white/0" />
+              <div className="absolute inset-y-0 left-0 w-[75%] bg-gradient-to-r from-white/96 via-white/90 to-white/0" />
               <img
                 src={item.img}
                 alt=""
-                className="absolute bottom-0 right-0 w-20 h-20 xs:w-24 xs:h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md"
+                className="absolute bottom-2 right-2 w-24 h-24 xs:w-28 xs:h-28 sm:w-32 sm:h-32 object-contain drop-shadow-lg z-20"
                 loading={idx > 1 ? "lazy" : "eager"}
               />
             </div>
@@ -131,7 +131,7 @@ export const ScheduleSection = () => {
 
             {/* Text Content */}
             <div
-              className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-[92%] sm:max-w-[80%] md:max-w-[70%] lg:max-w-[64%] transition-all duration-700 ${
+              className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-[85%] sm:max-w-[75%] md:max-w-[70%] lg:max-w-[64%] transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
