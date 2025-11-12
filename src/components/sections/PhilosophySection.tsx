@@ -57,12 +57,12 @@ export const PhilosophySection = () => {
         </div>
       </div>
 
-      {/* Decorative character (7.png) — left bottom (hidden on mobile) */}
+      {/* Decorative character (7.png) — desktop only */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}7.png`}
         alt=""
         aria-hidden="true"
-        className={`pointer-events-none select-none absolute hidden sm:block left-[-10px] bottom-[-6px] w-36 sm:w-44 md:w-56 lg:w-64 drop-shadow-xl
+        className={`pointer-events-none select-none absolute hidden lg:block left-[-10px] bottom-[-6px] w-36 sm:w-44 md:w-56 lg:w-64 drop-shadow-xl
           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
         `}
         style={{
