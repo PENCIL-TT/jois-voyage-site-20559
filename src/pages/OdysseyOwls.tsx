@@ -35,12 +35,12 @@ const OdysseyOwls = () => {
         <section
           className="relative w-full min-h-screen flex items-center justify-center p-6 lg:p-16 overflow-hidden"
           style={{
-            backgroundImage: `url('/BG01.jpg')`,
+            backgroundImage: `url('/hero-odyssey-owls.jpg')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
-          <div className="absolute inset-0 bg-white/60 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-green-900/40 via-green-500/20 to-transparent"></div>
           <FloatingObjects />
 
           <div className="relative z-10 max-w-5xl w-full">
