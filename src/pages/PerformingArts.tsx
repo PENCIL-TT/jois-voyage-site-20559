@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Music, ArrowLeft, Home } from "lucide-react";
+import { Music, Home } from "lucide-react";
 
 const PerformingArts = () => {
   const navigate = useNavigate();
@@ -9,22 +9,35 @@ const PerformingArts = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header scrollProgress={0} />
-      
+
       {/* Hero Section */}
-      <section className="relative w-full min-h-[50vh] flex items-center justify-center overflow-hidden">
+      <section
+        className="relative w-full min-h-[60vh] lg:min-h-[72vh] flex items-center justify-center overflow-hidden"
+        aria-label="Performing Arts hero"
+      >
+        {/* Image */}
         <img
           src="/sing.png"
-          alt="Performing arts at JOIS"
-          className="absolute inset-0 w-full h-full object-cover brightness-75"
+          alt="Child singing into a microphone"
+          className="absolute inset-0 w-full h-full object-cover"
+          /* nudge the crop so face/subject stay visible */
+          style={{ objectPosition: "center 35%" }}
+          loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-jois-yellow/40 via-jois-yellow/60 to-background" />
-        
-        <div className="relative z-10 text-center text-white px-6 py-12">
-          <Music className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-6" />
-          <h1 className="font-heading text-4xl lg:text-6xl font-bold mb-4">
+
+        {/* Soft overlay + bottom feather (no stark white band) */}
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_92%)]">
+          <div className="absolute inset-0 bg-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-jois-yellow/20 via-jois-yellow/30 to-transparent" />
+        </div>
+
+        {/* Copy */}
+        <div className="relative z-10 text-center text-white px-6 py-20">
+          <Music className="w-14 h-14 lg:w-20 lg:h-20 mx-auto mb-5 drop-shadow" />
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 drop-shadow-md">
             Performing Arts
           </h1>
-          <p className="font-body text-xl lg:text-2xl max-w-3xl mx-auto">
+          <p className="font-body text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto drop-shadow">
             Bringing Learning to Life Through Music & Movement
           </p>
         </div>
@@ -96,7 +109,7 @@ const PerformingArts = () => {
             </p>
           </div>
 
-          {/* CTA Buttons */}
+          {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
             <Button
               onClick={() => navigate("/")}
