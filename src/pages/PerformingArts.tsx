@@ -10,25 +10,34 @@ const PerformingArts = () => {
     <div className="min-h-screen bg-background">
       <Header scrollProgress={0} />
 
-      {/* Hero Section */}
+      {/* Hero Section (same finish as Art & Craft) */}
       <section
         className="relative w-full min-h-[60vh] lg:min-h-[72vh] flex items-center justify-center overflow-hidden"
         aria-label="Performing Arts hero"
       >
-        {/* Image */}
+        {/* Background image */}
         <img
           src="/sing.png"
           alt="Child singing into a microphone"
           className="absolute inset-0 w-full h-full object-cover"
-          /* nudge the crop so face/subject stay visible */
           style={{ objectPosition: "center 35%" }}
           loading="eager"
         />
 
-        {/* Soft overlay + bottom feather (no stark white band) */}
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_92%)]">
+        {/* Soft darkening + brand color wash */}
+        <div className="absolute inset-0">
+          {/* gentle dark to help text */}
           <div className="absolute inset-0 bg-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-jois-yellow/20 via-jois-yellow/30 to-transparent" />
+          {/* brand color tint (swap to jois-blue if you want exact blue tone) */}
+          <div className="absolute inset-0 bg-jois-yellow/30 mix-blend-multiply" />
+        </div>
+
+        {/* Feather to white (strong) */}
+        <div className="pointer-events-none absolute inset-0">
+          {/* slight vertical feather to keep mid-area crisp */}
+          <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_90%)]" />
+          {/* explicit white fade at the bottom edge */}
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
         </div>
 
         {/* Copy */}
@@ -38,7 +47,7 @@ const PerformingArts = () => {
             Performing Arts
           </h1>
           <p className="font-body text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto drop-shadow">
-            Bringing Learning to Life Through Music & Movement
+            Bringing Learning to Life Through Music &amp; Movement
           </p>
         </div>
       </section>
@@ -58,7 +67,7 @@ const PerformingArts = () => {
           {/* Music & Movement in Curriculum */}
           <div className="bg-gradient-to-br from-jois-yellow/10 to-jois-yellow/5 rounded-2xl p-8 lg:p-10 border border-jois-yellow/20">
             <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-6 text-foreground">
-              Music & Movement in the Curriculum
+              Music &amp; Movement in the Curriculum
             </h2>
             <ul className="space-y-4 text-lg text-foreground/80">
               <li className="flex items-start gap-3">
