@@ -13,7 +13,7 @@ const PhysicalEducation = () => {
       {/* Hero Section */}
       <section className="relative w-full min-h-[50vh] flex items-center justify-center overflow-hidden">
         <img
-          src="/physical education.jpg"
+          src="/game.png"
           alt="Physical education at JOIS"
           className="absolute inset-0 w-full h-full object-cover brightness-75"
         />
