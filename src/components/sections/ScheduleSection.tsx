@@ -104,23 +104,34 @@ export const ScheduleSection = () => {
           <div
             key={idx}
             className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
-            style={{ minHeight: "290px" }}
+            style={{ minHeight: "280px" }}
           >
-            {/* Background Image */}
-            <div className="absolute inset-0 z-0">
+            {/* === Mobile image: small, pinned bottom-right === */}
+            <div className="absolute inset-0 md:hidden">
+              {/* narrow left gradient for clean text area */}
+              <div className="absolute inset-y-0 left-0 w-[82%] bg-gradient-to-r from-white/96 via-white/90 to-white/0" />
               <img
                 src={item.img}
                 alt=""
-                className="w-full h-full object-cover object-right md:object-center brightness-110 contrast-110"
+                className="absolute bottom-2 right-2 w-28 h-28 xs:w-32 xs:h-32 sm:w-36 sm:h-36 object-contain drop-shadow-md"
                 loading={idx > 1 ? "lazy" : "eager"}
               />
-              {/* Wider white overlay on mobile to guarantee readable text area */}
-              <div className="absolute inset-y-0 left-0 w-[76%] sm:w-[70%] md:w-[66%] lg:w-[62%] bg-gradient-to-r from-white/96 via-white/88 to-white/0 md:to-transparent" />
+            </div>
+
+            {/* === Tablet/Desktop background image variant === */}
+            <div className="absolute inset-0 hidden md:block">
+              <img
+                src={item.img}
+                alt=""
+                className="w-full h-full object-cover object-center brightness-110 contrast-110"
+                loading={idx > 1 ? "lazy" : "eager"}
+              />
+              <div className="absolute inset-y-0 left-0 w-[64%] lg:w-[60%] bg-gradient-to-r from-white/95 via-white/85 to-transparent" />
             </div>
 
             {/* Text Content */}
             <div
-              className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-[84%] sm:max-w-[76%] md:max-w-[70%] lg:max-w-[64%] transition-all duration-700 ${
+              className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-[86%] sm:max-w-[78%] md:max-w-[70%] lg:max-w-[64%] transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
@@ -145,8 +156,8 @@ export const ScheduleSection = () => {
                 </span>
               </div>
 
-              {/* Description (extra top margin so it never collides) */}
-              <p className="mt-1 text-[15px] sm:text-base lg:text-lg font-body leading-relaxed text-gray-800">
+              {/* Description */}
+              <p className="text-[15px] sm:text-base lg:text-lg font-body leading-relaxed text-gray-800">
                 {item.description}
               </p>
             </div>
