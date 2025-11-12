@@ -72,12 +72,14 @@ export const CurriculumSection = () => {
                     }`}
                     style={{ transitionDelay: `${index * 60}ms` }}
                   >
+                    {/* dotted corner */}
                     <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-30">
                       {Array.from({ length: 9 }).map((_, i) => (
                         <span key={i} className="h-[3px] w-[3px] rounded-full bg-slate-400/70" />
                       ))}
                     </div>
 
+                    {/* content */}
                     <div className="flex items-start gap-4">
                       <div className="relative shrink-0">
                         <div
@@ -123,12 +125,12 @@ export const CurriculumSection = () => {
         </div>
       </div>
 
-      {/* Decorative image (5.png) — hidden on mobile */}
+      {/* Decorative image (5.png) — desktop only */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}5.png`}
         alt=""
         aria-hidden="true"
-        className={`pointer-events-none select-none absolute hidden sm:block right-[-12px] bottom-[-10px] w-36 sm:w-44 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
+        className={`pointer-events-none select-none absolute hidden lg:block right-[-12px] bottom-[-10px] w-36 sm:w-44 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
         `}
         style={{
@@ -140,6 +142,7 @@ export const CurriculumSection = () => {
         }}
       />
 
+      {/* Local keyframes */}
       <style>{`
         @keyframes c_drift {
           0%   { transform: translateY(0) }
