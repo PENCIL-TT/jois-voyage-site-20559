@@ -1,4 +1,3 @@
-// src/components/sections/ShipSection.tsx
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { Users, Anchor, BookOpen, Palette } from "lucide-react";
@@ -60,7 +59,7 @@ export const ShipSection: React.FC = () => {
       {/* Decorative floating shapes */}
       <FloatingObjects />
 
-      {/* 🎨 Right-corner decorative image (smaller & subtle) */}
+      {/* 🎨 Right-corner decorative image — hidden on mobile */}
       <img
         src="/two-child.webp"
         alt="Decorative children illustration"
@@ -68,9 +67,8 @@ export const ShipSection: React.FC = () => {
         loading="lazy"
         decoding="async"
         className={[
-          "pointer-events-none select-none",
+          "pointer-events-none select-none hidden sm:block", // 👈 hides on mobile
           "absolute right-2 bottom-2",
-          // ⬇️ Smaller sizing — subtle and elegant
           "w-24 sm:w-32 md:w-40 lg:w-[200px] xl:w-[240px]",
           "opacity-90 drop-shadow-md",
           "z-0",
