@@ -1,6 +1,10 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
 import logo from "@/assets/jois-logo.png";
 import { useNavigate, useLocation } from "react-router-dom";
+import { ContactDialog } from "@/components/ContactDialog";
 
 interface HeaderProps {
   scrollProgress: number;
@@ -9,12 +13,15 @@ interface HeaderProps {
 export const Header = ({ scrollProgress }: HeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleNavClick = (sectionId: string) => {
+    setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    
     if (location.pathname !== "/") {
-      // If not on homepage, navigate to homepage first
       navigate("/");
-      // Wait for navigation, then scroll to section
       setTimeout(() => {
         const element = document.getElementById(sectionId);
         if (element) {
@@ -22,7 +29,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         }
       }, 100);
     } else {
-      // If on homepage, just scroll to section
       const element = document.getElementById(sectionId);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
@@ -101,10 +107,70 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </button>
         </nav>
 
-        <Button className="bg-gradient-to-r from-jois-pink to-jois-green hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white">
+        {/* Mobile Menu */}
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetTrigger asChild className="md:hidden">
+            <Button variant="ghost" size="icon">
+              <Menu className="h-6 w-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[280px]">
+            <nav className="flex flex-col gap-4 mt-8">
+              <button 
+                onClick={() => handleNavClick("hero")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                Home
+              </button>
+              <button 
+                onClick={() => handleNavClick("about")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                About
+              </button>
+              <button 
+                onClick={() => handleNavClick("programs")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                Programs
+              </button>
+              <button 
+                onClick={() => handleNavClick("curriculum")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                Curriculum
+              </button>
+              <button 
+                onClick={() => handleNavClick("schedule")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                Schedule
+              </button>
+              <button 
+                onClick={() => handleNavClick("activities")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                Activities
+              </button>
+              <button 
+                onClick={() => handleNavClick("safety")} 
+                className="font-body text-base hover:text-primary transition-all text-left p-2"
+              >
+                Safety
+              </button>
+            </nav>
+          </SheetContent>
+        </Sheet>
+
+        <Button 
+          onClick={() => setIsContactOpen(true)}
+          className="bg-jois-blue hover:bg-jois-blue/90 hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white"
+        >
           Contact Us
         </Button>
       </div>
+
+      <ContactDialog open={isContactOpen} onOpenChange={setIsContactOpen} />
     </header>
   );
 };

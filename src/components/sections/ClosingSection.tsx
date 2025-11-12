@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import logo from "@/assets/jois-logo.png";
 
 export const ClosingSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -43,6 +44,7 @@ export const ClosingSection = () => {
           <div className="grid gap-8 md:grid-cols-3">
             {/* About */}
             <div className="space-y-3">
+              <img src={logo} alt="JOIS Logo" className="h-12 w-auto mb-2" />
               <h4 className="font-heading text-lg font-bold">About JOIS</h4>
               <p className="text-sm text-slate-400">
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
