@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { Users, Anchor, BookOpen, Palette } from "lucide-react";
@@ -43,7 +44,7 @@ const ITEMS: Item[] = [
     text:
       "Learning through play fosters creativity, problem-solving, and social-emotional development.",
     icon: <Palette className="w-14 h-14 md:w-16 md:h-16 text-white" />,
-    img: "/assets/tiles/play.jpg",
+    img: "/play-based-learning.jpg",
   },
 ];
 
