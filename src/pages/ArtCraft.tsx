@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Palette, ArrowLeft, Home } from "lucide-react";
+import { Palette, Home } from "lucide-react";
 
 const ArtCraft = () => {
   const navigate = useNavigate();
@@ -12,77 +12,89 @@ const ArtCraft = () => {
       icon: "🎨",
       points: [
         "Children learn to think outside the box by experimenting with colors, textures, and materials",
-        "They explore self-expression, turning simple shapes into stories or objects"
-      ]
+        "They explore self-expression, turning simple shapes into stories or objects",
+      ],
     },
     {
       title: "Develops Fine Motor Skills",
       icon: "✂️",
       points: [
-        "Activities like cutting, tearing, painting, or threading beads strengthen hand–eye coordination and finger muscles, preparing children for writing"
-      ]
+        "Activities like cutting, tearing, painting, or threading beads strengthen hand–eye coordination and finger muscles, preparing children for writing",
+      ],
     },
     {
       title: "Builds Confidence & Independence",
       icon: "⭐",
       points: [
         "Completing an art piece gives children pride in their work",
-        "Making choices (what color to use, what shape to create) fosters independence"
-      ]
+        "Making choices (what color to use, what shape to create) fosters independence",
+      ],
     },
     {
       title: "Encourages Cognitive Growth",
       icon: "🧠",
       points: [
         "Sorting colors, recognizing patterns, and sequencing steps improve problem-solving and critical thinking",
-        "Crafts often involve counting, symmetry, and spatial awareness"
-      ]
+        "Crafts often involve counting, symmetry, and spatial awareness",
+      ],
     },
     {
       title: "Strengthens Social & Emotional Development",
       icon: "❤️",
       points: [
         "Group projects teach teamwork, patience, and sharing",
-        "Art is a safe way to express emotions—joy, curiosity, or even frustration"
-      ]
+        "Art is a safe way to express emotions—joy, curiosity, or even frustration",
+      ],
     },
     {
       title: "Supports Language Development",
       icon: "💬",
       points: [
         "While creating, children describe what they're making, improving vocabulary",
-        "Storytelling through art connects language and creativity"
-      ]
+        "Storytelling through art connects language and creativity",
+      ],
     },
     {
       title: "Introduces Culture & Traditions",
       icon: "🌍",
       points: [
-        "Crafts around festivals, seasons, or community helpers connect children to heritage and the world around them"
-      ]
-    }
+        "Crafts around festivals, seasons, or community helpers connect children to heritage and the world around them",
+      ],
+    },
   ];
 
   return (
     <div className="min-h-screen bg-background">
       <Header scrollProgress={0} />
-      
+
       {/* Hero Section */}
-      <section className="relative w-full min-h-[50vh] flex items-center justify-center overflow-hidden">
+      <section
+        className="relative w-full min-h-[60vh] lg:min-h-[72vh] flex items-center justify-center overflow-hidden"
+        aria-label="Art & Craft hero"
+      >
+        {/* Image */}
         <img
           src="/draw.png"
-          alt="Art and craft at JOIS"
-          className="absolute inset-0 w-full h-full object-cover brightness-75"
+          alt="Child drawing with crayons"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: "center 35%" }}
+          loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-jois-blue/40 via-jois-blue/60 to-background" />
-        
-        <div className="relative z-10 text-center text-white px-6 py-12">
-          <Palette className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-6" />
-          <h1 className="font-heading text-4xl lg:text-6xl font-bold mb-4">
-            Art & Craft
+
+        {/* Soft overlay + feathered bottom */}
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_92%)]">
+          <div className="absolute inset-0 bg-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-jois-blue/20 via-jois-blue/30 to-transparent" />
+        </div>
+
+        {/* Copy */}
+        <div className="relative z-10 text-center text-white px-6 py-20">
+          <Palette className="w-14 h-14 lg:w-20 lg:h-20 mx-auto mb-5 drop-shadow" />
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 drop-shadow-md">
+            Art &amp; Craft
           </h1>
-          <p className="font-body text-xl lg:text-2xl max-w-3xl mx-auto">
-            Essential for Holistic Learning & Growth
+          <p className="font-body text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto drop-shadow">
+            Essential for Holistic Learning &amp; Growth
           </p>
         </div>
       </section>
@@ -93,20 +105,20 @@ const ArtCraft = () => {
           {/* Introduction */}
           <div className="text-center mb-12">
             <p className="text-lg lg:text-xl text-foreground/80 leading-relaxed max-w-4xl mx-auto">
-              Art & craft are not "extra"—they are essential. They help children learn, grow, and
-              express themselves holistically, making learning joyful and meaningful.
+              Art &amp; craft are not &quot;extra&quot;—they are essential. They help children learn,
+              grow, and express themselves holistically, making learning joyful and meaningful.
             </p>
           </div>
 
           {/* Benefits Grid */}
           <div className="space-y-8">
             <h2 className="font-heading text-3xl lg:text-4xl font-bold text-center mb-10 text-foreground">
-              Why Art & Craft Matter
+              Why Art &amp; Craft Matter
             </h2>
-            
+
             <div className="grid md:grid-cols-2 gap-6">
               {benefits.map((benefit, index) => (
-                <div 
+                <div
                   key={index}
                   className="bg-gradient-to-br from-jois-blue/5 to-jois-blue/10 rounded-2xl p-6 lg:p-8 border border-jois-blue/20 hover:shadow-lg transition-shadow"
                 >
