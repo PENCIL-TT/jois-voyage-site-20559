@@ -11,8 +11,6 @@ export const ScheduleSection = () => {
       title: "Starting the Day with Smiles",
       description:
         "Circle time, greetings, settling in with morning songs and activities",
-      character: "🟡",
-      characterName: "Sunny Minion",
       tone: {
         bg: "bg-yellow-100",
         ribbon: "bg-[#ffd54f]",
@@ -25,8 +23,6 @@ export const ScheduleSection = () => {
       time: "10:45 - 11:10 AM",
       title: "Quick Bites Break",
       description: "Light snacks to recharge little learners",
-      character: "🐭",
-      characterName: "Jerry Mouse",
       tone: {
         bg: "bg-rose-100",
         ribbon: "bg-[#ffb3c1]",
@@ -39,8 +35,6 @@ export const ScheduleSection = () => {
       time: "12:30 PM",
       title: "Wrap-up Time (Toddlers & Pre-KG)",
       description: "Storytime, reflection, and getting ready to go home",
-      character: "🐱",
-      characterName: "Tom Cat",
       tone: {
         bg: "bg-blue-100",
         ribbon: "bg-[#90caf9]",
@@ -54,8 +48,6 @@ export const ScheduleSection = () => {
       title: "Lunch Time (KG 1 & KG 2)",
       description:
         "Nutritious meals shared together in a happy, social setting",
-      character: "🐸",
-      characterName: "Kermit Frog",
       tone: {
         bg: "bg-green-100",
         ribbon: "bg-[#a5d6a7]",
@@ -69,8 +61,6 @@ export const ScheduleSection = () => {
       title: "Time to Head Home",
       description:
         "Saying goodbye, heading home with smiles and stories to share",
-      character: "🐶",
-      characterName: "Snoopy Dog",
       tone: {
         bg: "bg-pink-100",
         ribbon: "bg-[#f48fb1]",
