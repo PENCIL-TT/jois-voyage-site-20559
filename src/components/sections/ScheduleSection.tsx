@@ -104,21 +104,23 @@ export const ScheduleSection = () => {
           <div
             key={idx}
             className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
-            style={{ minHeight: "260px" }}
+            style={{ minHeight: "280px" }} // a bit taller to keep images visible on small screens
           >
             {/* Background Image */}
             <div className="absolute inset-0">
               <img
                 src={item.img}
                 alt=""
-                className="w-full h-full object-cover object-center brightness-110 contrast-110"
+                className="w-full h-full object-cover object-right md:object-center brightness-110 contrast-110"
+                loading={idx > 1 ? "lazy" : "eager"}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent" />
+              {/* Narrower overlay on mobile; wider on desktop for readability */}
+              <div className="absolute inset-y-0 left-0 w-[58%] sm:w-[60%] md:w-[64%] lg:w-[68%] bg-gradient-to-r from-white/95 via-white/85 to-white/0 md:to-transparent" />
             </div>
 
             {/* Text Content */}
             <div
-              className={`relative p-8 lg:p-10 max-w-[70%] transition-all duration-700 ${
+              className={`relative p-7 sm:p-8 lg:p-10 max-w-[78%] sm:max-w-[72%] md:max-w-[68%] lg:max-w-[62%] transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
@@ -126,14 +128,14 @@ export const ScheduleSection = () => {
               {/* Title Ribbon */}
               <div className="inline-block mb-4">
                 <div
-                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-xl lg:text-2xl rounded-2xl pl-5 pr-6 py-3 whitespace-nowrap`}
+                  className={`relative ${item.tone.ribbon} text-gray-900 font-extrabold text-lg sm:text-xl lg:text-2xl rounded-2xl pl-5 pr-6 py-3`}
                 >
                   {item.title}
                 </div>
               </div>
 
               {/* Info Row */}
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
                 <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 backdrop-blur text-gray-900 text-sm font-semibold shadow-sm">
                   <span className="text-lg mr-1.5">{item.character}</span>
                   {item.time}
@@ -144,7 +146,7 @@ export const ScheduleSection = () => {
               </div>
 
               {/* Description */}
-              <p className="text-base lg:text-lg font-body leading-relaxed text-gray-800 line-clamp-2">
+              <p className="text-[15px] sm:text-base lg:text-lg font-body leading-relaxed text-gray-800 line-clamp-2">
                 {item.description}
               </p>
             </div>
@@ -152,12 +154,12 @@ export const ScheduleSection = () => {
         ))}
       </div>
 
-      {/* Decorative Image (Flipped) */}
+      {/* Decorative Image — desktop only (hidden on mobile & tablet) */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}6.png`}
         alt="Decorative character"
         aria-hidden="true"
-        className={`pointer-events-none select-none absolute left-[-12px] sm:left-[-6px] bottom-[-8px] sm:bottom-[-4px] w-40 sm:w-48 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
+        className={`pointer-events-none select-none absolute hidden lg:block left-[-12px] bottom-[-8px] w-40 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
         `}
         style={{
@@ -166,7 +168,7 @@ export const ScheduleSection = () => {
           transformOrigin: "60% 90%",
           zIndex: 5,
           transition: "opacity 600ms ease, transform 600ms ease",
-          transform: "scaleX(-1)", // ✅ flips the image horizontally
+          transform: "scaleX(-1)",
         }}
       />
 
