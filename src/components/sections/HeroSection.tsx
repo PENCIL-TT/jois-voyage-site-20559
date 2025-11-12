@@ -24,13 +24,13 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      {/* Gradient overlay for text readability */}
+      {/* Gradient overlay */}
       <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
       {/* Overlay content */}
-      <div className="absolute inset-0 z-10 flex items-center md:items-end justify-center md:justify-start">
+      <div className="absolute inset-0 z-10 flex items-end md:items-center justify-center md:justify-start">
         <div
-          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-36 sm:pb-40 md:pb-48 transition-all duration-700 ${
+          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-20 sm:pb-24 md:pb-36 lg:pb-48 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -39,7 +39,7 @@ export const HeroSection = () => {
             “Sailing into Learning”
           </p>
 
-          {/* Main heading (smaller now) */}
+          {/* Main Heading */}
           <h1 className="text-white font-heading font-extrabold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
             <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl">
               Welcome to
@@ -77,7 +77,7 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Respect prefers-reduced-motion */}
+      {/* Reduced motion */}
       <style>{`
         @media (prefers-reduced-motion: reduce) {
           #home video { display: none; }
