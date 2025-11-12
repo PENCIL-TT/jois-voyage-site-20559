@@ -69,8 +69,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             ["programs", "Programs"],
             ["curriculum", "Curriculum"],
             ["schedule", "Schedule"],
-            ["activities", "Activities"],
-            ["safety", "Safety"],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -108,8 +106,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   ["programs", "Programs"],
                   ["curriculum", "Curriculum"],
                   ["schedule", "Schedule"],
-                  ["activities", "Activities"],
-                  ["safety", "Safety"],
                 ].map(([id, label]) => (
                   <button
                     key={id}
