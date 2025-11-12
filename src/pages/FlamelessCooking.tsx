@@ -10,7 +10,7 @@ const FlamelessCooking = () => {
     <div className="min-h-screen bg-background">
       <Header scrollProgress={0} />
 
-      {/* Hero Section — same style as previous */}
+      {/* Hero Section — perfectly aligned version */}
       <section
         className="relative w-full min-h-[60vh] lg:min-h-[72vh] flex items-center justify-center overflow-hidden"
         aria-label="Flameless Cooking hero"
@@ -18,25 +18,28 @@ const FlamelessCooking = () => {
         {/* Background image */}
         <img
           src="/cook.png"
-          alt="Children enjoying flameless cooking"
+          alt="Children participating in flameless cooking"
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: "center 35%" }}
+          // keep main subject slightly above center for visual balance
+          style={{ objectPosition: "center 40%" }}
           loading="eager"
         />
 
-        {/* Soft darkening + brand color wash */}
+        {/* Soft overlay and color tint */}
         <div className="absolute inset-0">
+          {/* subtle dark overlay for text clarity */}
           <div className="absolute inset-0 bg-black/30" />
-          <div className="absolute inset-0 bg-jois-pink/30 mix-blend-multiply" />
+          {/* brand pink tint to unify color */}
+          <div className="absolute inset-0 bg-jois-pink/35 mix-blend-multiply" />
         </div>
 
-        {/* Strong feather to white at bottom */}
+        {/* Smooth feather fade to white */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_90%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-white" />
         </div>
 
-        {/* Copy */}
+        {/* Hero Copy */}
         <div className="relative z-10 text-center text-white px-6 py-20">
           <ChefHat className="w-14 h-14 lg:w-20 lg:h-20 mx-auto mb-5 drop-shadow" />
           <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 drop-shadow-md">
@@ -77,23 +80,30 @@ const FlamelessCooking = () => {
               </div>
               <div className="bg-white/50 rounded-xl p-6">
                 <div className="text-3xl mb-3">✋</div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Fine Motor Skills</h3>
+                <h3 className="font-heading text-xl font-bold text-foreground mb-2">
+                  Fine Motor Skills
+                </h3>
                 <p className="text-foreground/70">
                   Mixing, spreading, scooping, and rolling
                 </p>
               </div>
               <div className="bg-white/50 rounded-xl p-6">
                 <div className="text-3xl mb-3">🔬</div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Math &amp; Science</h3>
+                <h3 className="font-heading text-xl font-bold text-foreground mb-2">
+                  Math &amp; Science
+                </h3>
                 <p className="text-foreground/70">
                   Measuring, counting, and observing changes
                 </p>
               </div>
               <div className="bg-white/50 rounded-xl p-6">
                 <div className="text-3xl mb-3">🥗</div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Healthy Eating &amp; Hygiene</h3>
+                <h3 className="font-heading text-xl font-bold text-foreground mb-2">
+                  Healthy Eating &amp; Hygiene
+                </h3>
                 <p className="text-foreground/70">
-                  Enjoying fresh fruits, vegetables, and wholesome snacks while learning dining etiquette
+                  Enjoying fresh fruits, vegetables, and wholesome snacks while learning dining
+                  etiquette
                 </p>
               </div>
             </div>
@@ -105,8 +115,8 @@ const FlamelessCooking = () => {
               Essential Life Skills
             </h3>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              These sessions also give children a chance to explore traditional foods and understand the
-              value of avoiding junk food.
+              These sessions also give children a chance to explore traditional foods and understand
+              the value of avoiding junk food.
             </p>
           </div>
 
@@ -116,12 +126,12 @@ const FlamelessCooking = () => {
               More Than Just Cooking
             </h3>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              It's about building confidence, independence, and joy. Our little
-              chefs at JOIS learn that preparing food can be fun, healthy, and meaningful.
+              It's about building confidence, independence, and joy. Our little chefs at JOIS learn
+              that preparing food can be fun, healthy, and meaningful.
             </p>
           </div>
 
-          {/* CTAs */}
+          {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
             <Button
               onClick={() => navigate("/")}
