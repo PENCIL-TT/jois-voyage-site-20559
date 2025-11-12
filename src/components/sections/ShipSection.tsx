@@ -59,7 +59,7 @@ export const ShipSection: React.FC = () => {
       {/* Decorative floating shapes */}
       <FloatingObjects />
 
-      {/* 🎨 Right-corner decorative image — hidden on mobile */}
+      {/* 🎨 Right-corner decorative image — desktop only */}
       <img
         src="/two-child.webp"
         alt="Decorative children illustration"
@@ -67,7 +67,7 @@ export const ShipSection: React.FC = () => {
         loading="lazy"
         decoding="async"
         className={[
-          "pointer-events-none select-none hidden sm:block", // 👈 hides on mobile
+          "pointer-events-none select-none hidden lg:block", // hide on mobile+tablet
           "absolute right-2 bottom-2",
           "w-24 sm:w-32 md:w-40 lg:w-[200px] xl:w-[240px]",
           "opacity-90 drop-shadow-md",
