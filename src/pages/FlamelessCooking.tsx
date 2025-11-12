@@ -13,7 +13,7 @@ const FlamelessCooking = () => {
       {/* Hero Section */}
       <section className="relative w-full min-h-[50vh] flex items-center justify-center overflow-hidden">
         <img
-          src="/Flameless Cooking.jpg"
+          src="/cook.png"
           alt="Flameless cooking at JOIS"
           className="absolute inset-0 w-full h-full object-cover brightness-75"
         />
