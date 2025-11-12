@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { ChefHat, ArrowLeft, Home } from "lucide-react";
+import { ChefHat, Home } from "lucide-react";
 
 const FlamelessCooking = () => {
   const navigate = useNavigate();
@@ -9,22 +9,40 @@ const FlamelessCooking = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header scrollProgress={0} />
-      
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[50vh] flex items-center justify-center overflow-hidden">
+
+      {/* Hero Section — same style as previous */}
+      <section
+        className="relative w-full min-h-[60vh] lg:min-h-[72vh] flex items-center justify-center overflow-hidden"
+        aria-label="Flameless Cooking hero"
+      >
+        {/* Background image */}
         <img
           src="/cook.png"
-          alt="Flameless cooking at JOIS"
-          className="absolute inset-0 w-full h-full object-cover brightness-75"
+          alt="Children enjoying flameless cooking"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: "center 35%" }}
+          loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-jois-pink/40 via-jois-pink/60 to-background" />
-        
-        <div className="relative z-10 text-center text-white px-6 py-12">
-          <div className="text-6xl lg:text-7xl mb-6">👨‍🍳</div>
-          <h1 className="font-heading text-4xl lg:text-6xl font-bold mb-4">
+
+        {/* Soft darkening + brand color wash */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-black/30" />
+          <div className="absolute inset-0 bg-jois-pink/30 mix-blend-multiply" />
+        </div>
+
+        {/* Strong feather to white at bottom */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_90%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
+        </div>
+
+        {/* Copy */}
+        <div className="relative z-10 text-center text-white px-6 py-20">
+          <ChefHat className="w-14 h-14 lg:w-20 lg:h-20 mx-auto mb-5 drop-shadow" />
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 drop-shadow-md">
             Flameless Cooking
           </h1>
-          <p className="font-body text-xl lg:text-2xl max-w-3xl mx-auto">
+          <p className="font-body text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto drop-shadow">
             The Kitchen as a Joyful Classroom
           </p>
         </div>
@@ -44,7 +62,7 @@ const FlamelessCooking = () => {
           {/* Skills Developed */}
           <div className="bg-gradient-to-br from-jois-pink/10 to-jois-pink/5 rounded-2xl p-8 lg:p-10 border border-jois-pink/20">
             <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-6 text-foreground">
-              What Children Discover & Develop
+              What Children Discover &amp; Develop
             </h2>
             <p className="text-lg text-foreground/80 mb-6">
               Through simple, no-heat recipes, children discover and develop:
@@ -66,14 +84,14 @@ const FlamelessCooking = () => {
               </div>
               <div className="bg-white/50 rounded-xl p-6">
                 <div className="text-3xl mb-3">🔬</div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Math & Science</h3>
+                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Math &amp; Science</h3>
                 <p className="text-foreground/70">
                   Measuring, counting, and observing changes
                 </p>
               </div>
               <div className="bg-white/50 rounded-xl p-6">
                 <div className="text-3xl mb-3">🥗</div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Healthy Eating & Hygiene</h3>
+                <h3 className="font-heading text-xl font-bold text-foreground mb-2">Healthy Eating &amp; Hygiene</h3>
                 <p className="text-foreground/70">
                   Enjoying fresh fruits, vegetables, and wholesome snacks while learning dining etiquette
                 </p>
@@ -103,7 +121,7 @@ const FlamelessCooking = () => {
             </p>
           </div>
 
-          {/* CTA Buttons */}
+          {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
             <Button
               onClick={() => navigate("/")}
