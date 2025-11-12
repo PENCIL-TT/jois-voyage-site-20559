@@ -15,37 +15,34 @@ const PhysicalEducation = () => {
         className="relative w-full min-h-[60vh] lg:min-h-[72vh] flex items-center justify-center overflow-hidden"
         aria-label="Physical Education hero"
       >
-        {/* Background image - hidden on mobile */}
+        {/* Background image */}
         <img
           src="/game.png"
           alt="Children engaging in sports and physical activities"
-          className="absolute inset-0 w-full h-full object-cover hidden md:block animate-fade-in-up"
+          className="absolute inset-0 w-full h-full object-cover animate-fade-in-up"
           style={{ objectPosition: "center 35%" }}
           loading="eager"
         />
 
-        {/* Soft dark overlay + brand color tint - desktop only */}
-        <div className="absolute inset-0 hidden md:block">
+        {/* Soft dark overlay + brand color tint */}
+        <div className="absolute inset-0">
           <div className="absolute inset-0 bg-black/30" />
           <div className="absolute inset-0 bg-jois-green/30 mix-blend-multiply" />
         </div>
 
-        {/* Mobile background */}
-        <div className="absolute inset-0 md:hidden bg-gradient-to-br from-jois-green/20 to-jois-blue/20" />
-
-        {/* Feather fade to white - desktop only */}
-        <div className="pointer-events-none absolute inset-0 hidden md:block">
+        {/* Feather fade to white */}
+        <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,black,black,rgba(0,0,0,0)_90%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
         </div>
 
         {/* Copy */}
-        <div className="relative z-10 text-center px-6 py-20">
-          <Ship className="w-14 h-14 lg:w-20 lg:h-20 mx-auto mb-5 drop-shadow text-jois-green md:text-white" />
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 drop-shadow-md text-foreground md:text-white">
+        <div className="relative z-10 text-center text-white px-6 py-20">
+          <Ship className="w-14 h-14 lg:w-20 lg:h-20 mx-auto mb-5 drop-shadow" />
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 drop-shadow-md">
             Physical Education
           </h1>
-          <p className="font-body text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto drop-shadow text-foreground/80 md:text-white">
+          <p className="font-body text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto drop-shadow">
             Movement is the Foundation of Learning and Growth
           </p>
         </div>
