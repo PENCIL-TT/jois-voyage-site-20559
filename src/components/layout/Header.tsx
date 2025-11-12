@@ -24,33 +24,32 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       navigate("/");
       setTimeout(() => {
         const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
+        if (element) element.scrollIntoView({ behavior: "smooth" });
       }, 100);
     } else {
       const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
+      if (element) element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b border-border shadow-lg">
       {/* Scroll Progress Bar */}
-      <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300" 
-           style={{ width: `${scrollProgress}%` }} 
+      <div
+        className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300"
+        style={{ width: `${scrollProgress}%` }}
       />
-      
+
+      {/* Main Header Bar */}
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
-        <div 
-          className="flex items-center gap-3 cursor-pointer" 
+        {/* Logo */}
+        <div
+          className="flex items-center gap-3 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img 
-            src={logo} 
-            alt="JOIS Logo" 
+          <img
+            src={logo}
+            alt="JOIS Logo"
             className="h-10 lg:h-14 w-auto object-contain"
           />
           <div className="hidden sm:block">
@@ -58,116 +57,85 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
-            <p className="text-xs text-muted-foreground">International School</p>
+            <p className="text-xs text-muted-foreground">
+              International School
+            </p>
           </div>
         </div>
-        
+
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-          <button 
-            onClick={() => handleNavClick("hero")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            Home
-          </button>
-          <button 
-            onClick={() => handleNavClick("about")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            About
-          </button>
-          <button 
-            onClick={() => handleNavClick("programs")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            Programs
-          </button>
-          <button 
-            onClick={() => handleNavClick("curriculum")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            Curriculum
-          </button>
-          <button 
-            onClick={() => handleNavClick("schedule")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            Schedule
-          </button>
-          <button 
-            onClick={() => handleNavClick("activities")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            Activities
-          </button>
-          <button 
-            onClick={() => handleNavClick("safety")} 
-            className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
-          >
-            Safety
-          </button>
+          {[
+            ["hero", "Home"],
+            ["about", "About"],
+            ["programs", "Programs"],
+            ["curriculum", "Curriculum"],
+            ["schedule", "Schedule"],
+            ["activities", "Activities"],
+            ["safety", "Safety"],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => handleNavClick(id)}
+              className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+            >
+              {label}
+            </button>
+          ))}
         </nav>
 
-        {/* Mobile Menu */}
-        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-          <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-6 w-6" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-[280px]">
-            <nav className="flex flex-col gap-4 mt-8">
-              <button 
-                onClick={() => handleNavClick("hero")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                Home
-              </button>
-              <button 
-                onClick={() => handleNavClick("about")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                About
-              </button>
-              <button 
-                onClick={() => handleNavClick("programs")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                Programs
-              </button>
-              <button 
-                onClick={() => handleNavClick("curriculum")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                Curriculum
-              </button>
-              <button 
-                onClick={() => handleNavClick("schedule")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                Schedule
-              </button>
-              <button 
-                onClick={() => handleNavClick("activities")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                Activities
-              </button>
-              <button 
-                onClick={() => handleNavClick("safety")} 
-                className="font-body text-base hover:text-primary transition-all text-left p-2"
-              >
-                Safety
-              </button>
-            </nav>
-          </SheetContent>
-        </Sheet>
+        {/* Contact Button (Desktop only) */}
+        <div className="hidden md:block">
+          <Button
+            onClick={() => setIsContactOpen(true)}
+            className="bg-jois-blue hover:bg-jois-blue/90 hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white"
+          >
+            Contact Us
+          </Button>
+        </div>
 
-        <Button 
-          onClick={() => setIsContactOpen(true)}
-          className="bg-jois-blue hover:bg-jois-blue/90 hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white"
-        >
-          Contact Us
-        </Button>
+        {/* Mobile Menu (Right corner) */}
+        <div className="md:hidden flex items-center ml-auto">
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="text-foreground">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[280px]">
+              <nav className="flex flex-col gap-4 mt-8">
+                {[
+                  ["hero", "Home"],
+                  ["about", "About"],
+                  ["programs", "Programs"],
+                  ["curriculum", "Curriculum"],
+                  ["schedule", "Schedule"],
+                  ["activities", "Activities"],
+                  ["safety", "Safety"],
+                ].map(([id, label]) => (
+                  <button
+                    key={id}
+                    onClick={() => handleNavClick(id)}
+                    className="font-body text-base hover:text-primary transition-all text-left p-2"
+                  >
+                    {label}
+                  </button>
+                ))}
+
+                {/* Contact in Drawer (mobile view) */}
+                <Button
+                  onClick={() => {
+                    setIsContactOpen(true);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="mt-6 bg-jois-blue hover:bg-jois-blue/90 text-white font-bold w-full"
+                >
+                  Contact Us
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
 
       <ContactDialog open={isContactOpen} onOpenChange={setIsContactOpen} />
