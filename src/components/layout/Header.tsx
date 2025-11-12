@@ -19,7 +19,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
-    
+
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
@@ -57,14 +57,12 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
-            <p className="text-xs text-muted-foreground">
-              International School
-            </p>
+            <p className="text-xs text-muted-foreground">International School</p>
           </div>
         </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+        {/* Desktop Navigation — visible only from lg and up */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {[
             ["hero", "Home"],
             ["about", "About"],
@@ -84,8 +82,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* Contact Button (Desktop only) */}
-        <div className="hidden md:block">
+        {/* Contact Button (Desktop only from lg) */}
+        <div className="hidden lg:block">
           <Button
             onClick={() => setIsContactOpen(true)}
             className="bg-jois-blue hover:bg-jois-blue/90 hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white"
@@ -94,8 +92,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </Button>
         </div>
 
-        {/* Mobile Menu (Right corner) */}
-        <div className="md:hidden flex items-center ml-auto">
+        {/* Mobile + Tablet Menu (Right corner) */}
+        <div className="flex items-center ml-auto lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="text-foreground">
@@ -122,7 +120,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   </button>
                 ))}
 
-                {/* Contact in Drawer (mobile view) */}
+                {/* Contact in Drawer (mobile + tablet) */}
                 <Button
                   onClick={() => {
                     setIsContactOpen(true);
