@@ -126,11 +126,7 @@ export const ScheduleSection = () => {
               {/* Info Row */}
               <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 backdrop-blur text-gray-900 text-sm font-semibold shadow-sm">
-                  <span className="text-lg mr-1.5">{item.character}</span>
                   {item.time}
-                </span>
-                <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 backdrop-blur text-gray-800 text-xs lg:text-sm font-bold">
-                  {item.characterName}
                 </span>
               </div>
 

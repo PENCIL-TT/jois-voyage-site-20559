@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import logo from "@/assets/jois-logo.png";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export const ClosingSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -14,6 +17,21 @@ export const ClosingSection = () => {
     if (ref.current) observer.observe(ref.current);
     return () => ref.current && observer.unobserve(ref.current);
   }, []);
+
+  const handleNavClick = (sectionId: string) => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) element.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   const socialLinks = [
     { icon: Facebook, label: "Facebook" },
@@ -69,14 +87,20 @@ export const ClosingSection = () => {
             <div>
               <h4 className="font-heading text-lg font-bold mb-3">Quick Links</h4>
               <ul className="space-y-2">
-                {["About Us", "Curriculum", "Admissions", "News & Events"].map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm text-slate-400 hover:text-white transition-colors"
+                {[
+                  ["hero", "Home"],
+                  ["about", "About"],
+                  ["programs", "Programs"],
+                  ["curriculum", "Curriculum"],
+                  ["schedule", "Schedule"],
+                ].map(([id, label]) => (
+                  <li key={id}>
+                    <button
+                      onClick={() => handleNavClick(id)}
+                      className="text-sm text-slate-400 hover:text-white transition-colors text-left"
                     >
-                      {link}
-                    </a>
+                      {label}
+                    </button>
                   </li>
                 ))}
               </ul>
