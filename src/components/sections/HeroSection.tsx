@@ -24,8 +24,6 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      {/* No gradient */}
-
       {/* Content */}
       <div className="absolute inset-0 z-10 flex items-end md:items-center justify-center md:justify-start">
         <div
@@ -33,18 +31,18 @@ export const HeroSection = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* All text shadow applied globally inside this wrapper */}
-          <div className="max-w-xl md:max-w-2xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] text-white">
+          {/* === BLUE BOX WRAPPER === */}
+          <div className="max-w-xl md:max-w-2xl p-5 sm:p-7 md:p-8 rounded-2xl bg-blue-600/80 backdrop-blur-md shadow-2xl">
 
             {/* Tagline */}
             <p className="inline-block rounded-full px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-medium 
-              bg-black/40 ring-1 ring-white/20 mb-3 sm:mb-4
+              bg-black/30 ring-1 ring-white/20 mb-3 sm:mb-4 text-white
             ">
               “Sailing into Learning”
             </p>
 
             {/* Heading */}
-            <h1 className="font-heading font-extrabold leading-tight">
+            <h1 className="font-heading font-extrabold leading-tight text-white">
               <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
                 Welcome to
               </span>
@@ -53,13 +51,13 @@ export const HeroSection = () => {
                 Junior Odyssey
               </span>
 
-              <span className="block mt-1 text-xl sm:text-2xl md:text-3xl lg:text-4xl">
+              <span className="block mt-1 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white">
                 International School
               </span>
             </h1>
 
             {/* Description */}
-            <p className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed">
+            <p className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-white">
               Where every child&apos;s journey begins with 
               <span className="font-semibold"> joy</span>, 
               <span className="font-semibold"> curiosity</span>, and 
@@ -69,7 +67,7 @@ export const HeroSection = () => {
             </p>
 
             {/* Buttons */}
-            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4 text-white">
+            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Button className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-[#ff9bb3] text-gray-900 hover:bg-[#ff9bb3]/90 shadow-xl">
                 🚀 Start Your Child&apos;s Journey
               </Button>
@@ -81,7 +79,6 @@ export const HeroSection = () => {
                 Explore JOIS
               </Button>
             </div>
-
           </div>
         </div>
       </div>
