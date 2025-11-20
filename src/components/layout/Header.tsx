@@ -16,32 +16,36 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const isAtHero = scrollProgress < 8; // Hero zone
+  // Detect Hero Section
+  const isAtHero = scrollProgress < 8;
 
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+        const element = document.getElementById(sectionId);
+        if (element) element.scrollIntoView({ behavior: "smooth" });
+      }, 120);
     } else {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      const element = document.getElementById(sectionId);
+      if (element) element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 border-b
-        ${isAtHero ? "bg-transparent border-transparent" : "bg-white border-gray-200 shadow-sm"}
+      className={`
+        fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 border-b
+        ${isAtHero
+          ? "bg-transparent border-transparent text-white"
+          : "bg-white border-gray-200 shadow-sm text-black"
+        }
       `}
       style={{ backgroundColor: isAtHero ? "transparent" : "white" }}
     >
-      {/* Scroll progress bar */}
+      {/* Scroll Progress */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300"
         style={{ width: `${scrollProgress}%` }}
@@ -50,12 +54,20 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
 
         {/* Logo */}
-        <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-          <img src={logo} alt="JOIS Logo" className="h-10 lg:h-14" />
+        <div
+          className="flex items-center gap-3 cursor-pointer"
+          onClick={() => navigate("/")}
+        >
+          <img
+            src={logo}
+            alt="JOIS Logo"
+            className="h-10 lg:h-14 w-auto object-contain"
+          />
 
           <div className="hidden sm:block">
             <h1
-              className={`font-heading text-lg lg:text-xl font-bold leading-tight
+              className={`
+                font-heading text-lg lg:text-xl font-bold leading-tight
                 ${isAtHero ? "text-white" : "text-black"}
               `}
             >
@@ -69,53 +81,75 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </div>
         </div>
 
-        {/* Desktop Nav */}
+        {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-          {["hero", "about", "programs", "curriculum", "schedule"].map((id) => (
+          {[
+            ["hero", "Home"],
+            ["about", "About"],
+            ["programs", "Programs"],
+            ["curriculum", "Curriculum"],
+            ["schedule", "Schedule"],
+          ].map(([id, label]) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className={`font-body text-sm lg:text-base transition duration-300
-                ${isAtHero ? "text-white hover:text-white/70" : "text-black hover:text-jois-blue"}
+              className={`
+                font-body text-sm lg:text-base transition-all duration-300 hover:scale-110
+                ${isAtHero
+                  ? "text-white hover:text-white/70"
+                  : "text-black hover:text-jois-blue"
+                }
               `}
             >
-              {id.charAt(0).toUpperCase() + id.slice(1)}
+              {label}
             </button>
           ))}
         </nav>
 
-        {/* Contact Button */}
+        {/* Desktop Contact Button */}
         <div className="hidden lg:block">
           <Button
             onClick={() => setIsContactOpen(true)}
-            className={`px-5 py-2 font-semibold transition duration-300
+            className={`
+              px-5 py-2 font-semibold transition duration-300
               ${isAtHero
                 ? "bg-white text-black hover:bg-white/90"
-                : "bg-jois-blue text-white hover:bg-jois-blue/90"}
+                : "bg-jois-blue text-white hover:bg-jois-blue/90"
+              }
             `}
           >
             Contact Us
           </Button>
         </div>
 
-        {/* Mobile */}
+        {/* Mobile Menu */}
         <div className="flex items-center lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className={isAtHero ? "text-white" : "text-black"}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className={isAtHero ? "text-white" : "text-black"}
+              >
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
 
             <SheetContent side="right" className="w-[280px]">
               <nav className="flex flex-col gap-4 mt-8">
-                {["hero", "about", "programs", "curriculum", "schedule"].map((id) => (
+                {[
+                  ["hero", "Home"],
+                  ["about", "About"],
+                  ["programs", "Programs"],
+                  ["curriculum", "Curriculum"],
+                  ["schedule", "Schedule"],
+                ].map(([id, label]) => (
                   <button
                     key={id}
                     onClick={() => handleNavClick(id)}
-                    className="text-left text-lg p-2"
+                    className="font-body text-lg text-left p-2 hover:text-jois-blue"
                   >
-                    {id.charAt(0).toUpperCase() + id.slice(1)}
+                    {label}
                   </button>
                 ))}
 
