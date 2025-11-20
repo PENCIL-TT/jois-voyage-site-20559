@@ -63,8 +63,8 @@ export const ClosingSection = () => {
         className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none z-0"
       />
 
-      {/* CONTENT */}
-      <div className="relative z-10 border-t border-slate-200">
+      {/* CONTENT – NO BORDER */}
+      <div className="relative z-10">
         <div
           className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -126,6 +126,7 @@ export const ClosingSection = () => {
                   <MapPin className="w-4 h-4 mt-0.5 text-black" />
                   Pudupakkam, Chennai – 603103
                 </li>
+
                 <li className="flex items-start gap-2">
                   <Phone className="w-4 h-4 mt-0.5 text-black" />
                   <a
@@ -135,6 +136,7 @@ export const ClosingSection = () => {
                     +91 80 1234 5678
                   </a>
                 </li>
+
                 <li className="flex items-start gap-2">
                   <Mail className="w-4 h-4 mt-0.5 text-black" />
                   <a
@@ -148,8 +150,8 @@ export const ClosingSection = () => {
             </div>
           </div>
 
-          {/* BOTTOM BAR (WHITE TEXT ADDED) */}
-          <div className="border-t border-slate-200 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+          {/* BOTTOM BAR – WHITE TEXT, NO BORDER */}
+          <div className="mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
             <p className="text-xs text-white">
               © 2024 Junior Odyssey International School. All rights reserved.
             </p>
