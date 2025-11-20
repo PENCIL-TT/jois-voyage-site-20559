@@ -26,7 +26,7 @@ export const ClosingSection = () => {
       setTimeout(() => {
         const element = document.getElementById(sectionId);
         if (element) element.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      }, 120);
     } else {
       const element = document.getElementById(sectionId);
       if (element) element.scrollIntoView({ behavior: "smooth" });
@@ -56,15 +56,22 @@ export const ClosingSection = () => {
         />
       </div>
 
-      {/* Slim footer content */}
+      {/* FINAL BOTTOM IMAGE (NO SIZE CHANGE) */}
+      <img
+        src="/final-bottom.png"
+        alt=""
+        className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none z-0"
+      />
+
+      {/* Content - untouched size */}
       <div className="relative z-10 border-t border-slate-200">
         <div
-          className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 transform ${
+          className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
           <div className="grid gap-8 md:grid-cols-3">
-            {/* About */}
+            {/* ABOUT */}
             <div className="space-y-3">
               <img src={logo} alt="JOIS Logo" className="h-12 w-auto mb-2" />
               <h4 className="font-heading text-lg font-bold">About JOIS</h4>
@@ -72,6 +79,7 @@ export const ClosingSection = () => {
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
               </p>
 
+              {/* SOCIAL ICONS */}
               <div className="flex items-center gap-2 pt-1.5">
                 {socialLinks.map((s, i) => {
                   const Icon = s.icon;
@@ -88,7 +96,7 @@ export const ClosingSection = () => {
               </div>
             </div>
 
-            {/* Quick Links */}
+            {/* QUICK LINKS */}
             <div>
               <h4 className="font-heading text-lg font-bold mb-3">Quick Links</h4>
               <ul className="space-y-2">
@@ -111,7 +119,7 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* Contact Info */}
+            {/* CONTACT */}
             <div>
               <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
               <ul className="space-y-3 text-slate-700 text-sm">
@@ -141,7 +149,7 @@ export const ClosingSection = () => {
             </div>
           </div>
 
-          {/* Bottom bar */}
+          {/* BOTTOM BAR */}
           <div className="border-t border-slate-200 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
             <p className="text-xs text-slate-600">
               © 2024 Junior Odyssey International School. All rights reserved.
@@ -160,15 +168,6 @@ export const ClosingSection = () => {
                 Sitemap
               </a>
             </div>
-          </div>
-
-          {/* Bottom decorative image – always visible */}
-          <div className="mt-6">
-            <img
-              src="/final-bottom.png"
-              alt="Decorative footer"
-              className="w-full h-auto pointer-events-none select-none"
-            />
           </div>
         </div>
       </div>
