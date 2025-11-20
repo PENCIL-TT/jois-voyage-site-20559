@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { Users, Anchor, BookOpen, Palette } from "lucide-react";
@@ -55,40 +54,40 @@ export const ShipSection: React.FC = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="ship"
-      className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-6 md:py-8 overflow-hidden"
+      className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-10 overflow-hidden"
     >
       {/* Decorative floating shapes */}
       <FloatingObjects />
 
-      {/* 🎨 Right-corner decorative image — desktop only */}
+      {/* Right-corner decorative image — desktop only */}
       <img
         src="/two-child.webp"
-        alt="Decorative children illustration"
+        alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
         className={[
-          "pointer-events-none select-none hidden lg:block", // hide on mobile+tablet
-          "absolute right-2 bottom-2",
-          "w-24 sm:w-32 md:w-40 lg:w-[200px] xl:w-[240px]",
-          "opacity-90 drop-shadow-md",
-          "z-0",
+          "pointer-events-none select-none hidden lg:block",
+          "absolute right-4 bottom-4",
+          "w-32 md:w-40 lg:w-[200px] xl:w-[240px]",
+          "drop-shadow-md",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
-          "transition-all duration-1000 ease-out",
-          "twc-float-slow",
+          "transition-all duration-1000 ease-out twc-float-slow",
         ].join(" ")}
       />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        <div className="grid grid-flow-col auto-cols-[86%] gap-8 overflow-x-auto pb-4 md:auto-cols-[60%] lg:grid-flow-row lg:auto-cols-auto lg:grid lg:grid-cols-4 lg:gap-10 lg:overflow-visible lg:pb-0">
+        {/* MOBILE: 1 col, TABLET: 2 col, DESKTOP: 4 col */}
+        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {ITEMS.map((item, idx) => (
             <Tile key={item.title} item={item} idx={idx} visible={isVisible} />
           ))}
         </div>
 
-        <div className="mt-10 text-center max-w-3xl mx-auto">
-          <p className="text-[16px] md:text-lg text-foreground/80 italic leading-relaxed">
-            We believe children learn best when they feel supported, heard, and free to explore.
+        <div className="mt-10 text-center max-w-2xl mx-auto px-4">
+          <p className="text-[14px] md:text-lg text-foreground/80 italic leading-relaxed">
+            We believe children learn best when they feel supported, heard, and
+            free to explore.
           </p>
         </div>
       </div>
@@ -107,16 +106,24 @@ export const ShipSection: React.FC = () => {
   );
 };
 
-function Tile({ item, idx, visible }: { item: Item; idx: number; visible: boolean }) {
+function Tile({
+  item,
+  idx,
+  visible,
+}: {
+  item: Item;
+  idx: number;
+  visible: boolean;
+}) {
   return (
     <article className="relative group">
-      <div className="mb-3 select-none font-heading text-[44px] md:text-[52px] font-extrabold tracking-tight text-[#6f2324]">
+      <div className="mb-2 select-none font-heading text-[32px] md:text-[44px] font-extrabold tracking-tight text-[#6f2324]">
         {item.num}
       </div>
 
       <Card
         className={[
-          "overflow-hidden rounded-md shadow-sm",
+          "overflow-hidden rounded-xl shadow-md bg-card",
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
           "transition duration-300",
         ].join(" ")}
@@ -128,17 +135,19 @@ function Tile({ item, idx, visible }: { item: Item; idx: number; visible: boolea
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             loading={idx > 1 ? "lazy" : "eager"}
           />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/25">
             {item.icon}
           </div>
         </div>
       </Card>
 
-      <div className="mt-5 space-y-2">
-        <h3 className="font-heading text-2xl md:text-[26px] font-extrabold tracking-tight text-foreground">
+      <div className="mt-4 space-y-1">
+        <h3 className="font-heading text-xl md:text-2xl font-extrabold text-foreground">
           {item.title}
         </h3>
-        <p className="text-[15px] md:text-base text-foreground/80">{item.text}</p>
+        <p className="text-[14px] md:text-base text-foreground/80 leading-relaxed">
+          {item.text}
+        </p>
       </div>
     </article>
   );
