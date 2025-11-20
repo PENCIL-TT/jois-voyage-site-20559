@@ -16,6 +16,9 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const isAtHero = scrollProgress < 8; 
+  // If at hero section → transparent + white text
+
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -33,7 +36,14 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b border-border shadow-lg">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b transition-all duration-300
+        ${isAtHero
+          ? "bg-transparent border-transparent text-white"
+          : "bg-black/90 border-border text-foreground"
+        }
+      `}
+    >
       {/* Scroll Progress Bar */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300"
@@ -52,16 +62,27 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             alt="JOIS Logo"
             className="h-10 lg:h-14 w-auto object-contain"
           />
+
           <div className="hidden sm:block">
-            <h1 className="font-heading text-lg lg:text-xl font-bold leading-tight">
+            <h1
+              className={`font-heading text-lg lg:text-xl font-bold leading-tight 
+                ${isAtHero ? "text-white" : "text-foreground"}
+            `}
+            >
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
-            <p className="text-xs text-muted-foreground">International School</p>
+            <p
+              className={`text-xs 
+                ${isAtHero ? "text-white/80" : "text-muted-foreground"}
+              `}
+            >
+              International School
+            </p>
           </div>
         </div>
 
-        {/* Desktop Navigation — visible only from lg and up */}
+        {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {[
             ["hero", "Home"],
@@ -73,31 +94,43 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className="font-body text-sm lg:text-base hover:text-primary transition-all duration-300 hover:scale-110"
+              className={`font-body text-sm lg:text-base transition-all duration-300 hover:scale-110
+                ${isAtHero ? "text-white hover:text-white/70" : "text-foreground hover:text-primary"}
+              `}
             >
               {label}
             </button>
           ))}
         </nav>
 
-        {/* Contact Button (Desktop only from lg) */}
+        {/* Contact Button (Desktop only) */}
         <div className="hidden lg:block">
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="bg-jois-blue hover:bg-jois-blue/90 hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm lg:text-base px-4 lg:px-6 text-white"
+            className={`text-sm lg:text-base px-4 lg:px-6 font-semibold transition-all duration-300
+              ${isAtHero
+                ? "bg-white text-black hover:bg-white/90 hover:shadow-lg"
+                : "bg-jois-blue text-white hover:bg-jois-blue/90"
+              }
+            `}
           >
             Contact Us
           </Button>
         </div>
 
-        {/* Mobile + Tablet Menu (Right corner) */}
+        {/* Mobile Menu */}
         <div className="flex items-center ml-auto lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-foreground">
+              <Button
+                variant="ghost"
+                size="icon"
+                className={`${isAtHero ? "text-white" : "text-foreground"}`}
+              >
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
+
             <SheetContent side="right" className="w-[280px]">
               <nav className="flex flex-col gap-4 mt-8">
                 {[
@@ -116,7 +149,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   </button>
                 ))}
 
-                {/* Contact in Drawer (mobile + tablet) */}
+                {/* Contact Button in Drawer */}
                 <Button
                   onClick={() => {
                     setIsContactOpen(true);
