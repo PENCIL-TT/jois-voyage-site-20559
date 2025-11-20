@@ -31,21 +31,19 @@ export const SafetySection = () => {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
   return (
-    <section className="relative w-full bg-white px-6 lg:px-16 pb-36 pt-16 lg:pt-20">
+    <section className="w-full bg-white px-6 lg:px-16 py-16 lg:py-20">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-5 py-2 bg-white rounded-full shadow-md mb-4 border border-slate-300">
-            <Lock className="w-5 h-5 text-black" />
-            <span className="text-sm font-black text-black uppercase">Safe & Secure</span>
+          <div className="inline-flex items-center gap-2 px-5 py-2 bg-white rounded-full shadow-md mb-4 border border-blue-200">
+            <Lock className="w-5 h-5 text-blue-500" />
+            <span className="text-sm font-black text-blue-600 uppercase">Safe & Secure</span>
           </div>
-
-          {/* TEXT COLORS UPDATED TO BLACK */}
-          <h2 className="font-heading text-4xl md:text-5xl font-black text-black mb-3">
+          <h2 className="font-heading text-4xl md:text-5xl font-black text-slate-900 mb-3">
             Live CCTV Access 📹
           </h2>
-          <p className="font-body text-lg text-black max-w-2xl mx-auto">
-            Watch your little ones anytime, anywhere!
+          <p className="font-body text-lg text-slate-700 max-w-2xl mx-auto">
+            Watch your little ones anytime, anywhere! 👀
           </p>
         </div>
 
@@ -92,13 +90,12 @@ export const SafetySection = () => {
                   </div>
                 )}
 
-                {/* GRADIENT REMOVED & COLOR UPDATED */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
 
                 <div
                   className={`absolute top-4 right-4 flex items-center gap-2 ${
-                    isPlaying ? "bg-white" : "bg-white"
-                  } text-black text-xs font-black px-3 py-1.5 rounded-full shadow-lg ${
+                    isPlaying ? "bg-red-500" : "bg-gray-500"
+                  } text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg ${
                     isPlaying ? "animate-pulse" : ""
                   } pointer-events-none`}
                 >
@@ -106,7 +103,7 @@ export const SafetySection = () => {
                   {isPlaying ? "LIVE" : "PAUSED"}
                 </div>
 
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-white/90 backdrop-blur-sm text-black text-xs font-bold px-3 py-1.5 rounded-full pointer-events-none">
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full pointer-events-none">
                   <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
                   HD Quality
                 </div>
@@ -134,13 +131,13 @@ export const SafetySection = () => {
 
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {[
-                  "/cam1.jpg",
-                  "/cam2.jpg",
-                  "/cam3.jpg",
+                  "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=80",
+                  "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80",
+                  "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&q=80",
                 ].map((src, i) => (
                   <div
                     key={i}
-                    className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-300 hover:border-black transition-all cursor-pointer"
+                    className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-300 hover:border-blue-400 transition-all cursor-pointer"
                   >
                     <img src={src} alt="Camera view" className="w-full h-full object-cover" />
                   </div>
@@ -148,8 +145,8 @@ export const SafetySection = () => {
               </div>
             </div>
 
-            <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg">
-              <Camera className="w-10 h-10 text-black" />
+            <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center shadow-lg">
+              <Camera className="w-10 h-10 text-white" />
             </div>
           </div>
 
@@ -172,10 +169,10 @@ export const SafetySection = () => {
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-heading text-xl font-black text-black mb-1.5">
+                      <h3 className="font-heading text-xl font-black text-slate-900 mb-1.5">
                         {f.title}
                       </h3>
-                      <p className="text-black font-medium">{f.desc}</p>
+                      <p className="text-slate-600 font-medium">{f.desc}</p>
                     </div>
                   </div>
                 </div>
@@ -184,13 +181,6 @@ export const SafetySection = () => {
           </div>
         </div>
       </div>
-
-      {/* FINAL IMAGE ADDED AT THE BOTTOM */}
-      <img
-        src="/final-bottom.png"
-        className="absolute bottom-0 left-0 w-full pointer-events-none select-none"
-        alt="Decorative bottom"
-      />
     </section>
   );
 };
