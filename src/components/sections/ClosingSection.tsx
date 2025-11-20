@@ -41,17 +41,12 @@ export const ClosingSection = () => {
   ];
 
   return (
-    <section ref={ref} className="relative w-full bg-white text-black overflow-hidden">
-
-      {/* Decorative bottom image */}
-      <img
-        src="/final-bottom.png"
-        alt=""
-        className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"
-      />
-
+    <section
+      ref={ref}
+      className="relative w-full bg-white text-black overflow-hidden"
+    >
       {/* Background pattern */}
-      <div className="absolute inset-0 opacity-[0.05]">
+      <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
         <div
           className="absolute inset-0"
           style={{
@@ -62,7 +57,7 @@ export const ClosingSection = () => {
       </div>
 
       {/* Slim footer content */}
-      <div className="relative z-10 bg-white border-t border-slate-200">
+      <div className="relative z-10 border-t border-slate-200">
         <div
           className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 transform ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -126,7 +121,10 @@ export const ClosingSection = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <Phone className="w-4 h-4 mt-0.5 text-black" />
-                  <a href="tel:+918012345678" className="hover:text-black underline-offset-2 hover:underline">
+                  <a
+                    href="tel:+918012345678"
+                    className="hover:text-black underline-offset-2 hover:underline"
+                  >
                     +91 80 1234 5678
                   </a>
                 </li>
@@ -162,6 +160,15 @@ export const ClosingSection = () => {
                 Sitemap
               </a>
             </div>
+          </div>
+
+          {/* Bottom decorative image – always visible */}
+          <div className="mt-6">
+            <img
+              src="/final-bottom.png"
+              alt="Decorative footer"
+              className="w-full h-auto pointer-events-none select-none"
+            />
           </div>
         </div>
       </div>
