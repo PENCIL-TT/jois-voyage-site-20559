@@ -16,8 +16,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const isAtHero = scrollProgress < 8; 
-  // If at hero section → transparent + white text
+  // If scrollProgress < 8% → still in hero section
+  const isAtHero = scrollProgress < 8;
 
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
@@ -28,7 +28,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       setTimeout(() => {
         const element = document.getElementById(sectionId);
         if (element) element.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      }, 120);
     } else {
       const element = document.getElementById(sectionId);
       if (element) element.scrollIntoView({ behavior: "smooth" });
@@ -40,7 +40,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b transition-all duration-300
         ${isAtHero
           ? "bg-transparent border-transparent text-white"
-          : "bg-black/90 border-border text-foreground"
+          : "bg-white border-border text-foreground shadow-md"
         }
       `}
     >
@@ -50,8 +50,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {/* Main Header Bar */}
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
+        
         {/* Logo */}
         <div
           className="flex items-center gap-3 cursor-pointer"
@@ -65,13 +65,14 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
           <div className="hidden sm:block">
             <h1
-              className={`font-heading text-lg lg:text-xl font-bold leading-tight 
+              className={`font-heading text-lg lg:text-xl font-bold leading-tight
                 ${isAtHero ? "text-white" : "text-foreground"}
-            `}
+              `}
             >
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
+
             <p
               className={`text-xs 
                 ${isAtHero ? "text-white/80" : "text-muted-foreground"}
@@ -103,13 +104,13 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* Contact Button (Desktop only) */}
+        {/* Contact Button (Desktop) */}
         <div className="hidden lg:block">
           <Button
             onClick={() => setIsContactOpen(true)}
             className={`text-sm lg:text-base px-4 lg:px-6 font-semibold transition-all duration-300
               ${isAtHero
-                ? "bg-white text-black hover:bg-white/90 hover:shadow-lg"
+                ? "bg-white text-black hover:bg-white/90"
                 : "bg-jois-blue text-white hover:bg-jois-blue/90"
               }
             `}
@@ -149,7 +150,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   </button>
                 ))}
 
-                {/* Contact Button in Drawer */}
                 <Button
                   onClick={() => {
                     setIsContactOpen(true);
