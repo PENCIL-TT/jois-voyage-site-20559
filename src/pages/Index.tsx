@@ -36,7 +36,7 @@ const Index = () => {
 
   return (
     <>
-      <Header scrollProgress={scrollProgress} />
+      <Header />
 
       <main className="pt-16 lg:pt-20 space-y-0">
         <HeroSection />
