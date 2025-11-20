@@ -56,14 +56,14 @@ export const ClosingSection = () => {
         />
       </div>
 
-      {/* FINAL BOTTOM IMAGE (NO SIZE CHANGE) */}
+      {/* FINAL BOTTOM IMAGE */}
       <img
         src="/final-bottom.png"
         alt=""
         className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none z-0"
       />
 
-      {/* Content - untouched size */}
+      {/* CONTENT */}
       <div className="relative z-10 border-t border-slate-200">
         <div
           className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 ${
@@ -79,7 +79,6 @@ export const ClosingSection = () => {
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
               </p>
 
-              {/* SOCIAL ICONS */}
               <div className="flex items-center gap-2 pt-1.5">
                 {socialLinks.map((s, i) => {
                   const Icon = s.icon;
@@ -119,7 +118,7 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* CONTACT */}
+            {/* CONTACT INFO */}
             <div>
               <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
               <ul className="space-y-3 text-slate-700 text-sm">
@@ -149,22 +148,23 @@ export const ClosingSection = () => {
             </div>
           </div>
 
-          {/* BOTTOM BAR */}
+          {/* BOTTOM BAR (WHITE TEXT ADDED) */}
           <div className="border-t border-slate-200 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-white">
               © 2024 Junior Odyssey International School. All rights reserved.
             </p>
+
             <div className="flex flex-wrap gap-4 text-xs">
-              <a href="#" className="text-slate-600 hover:text-black transition-colors">
+              <a href="#" className="text-white hover:text-white transition-colors">
                 Privacy
               </a>
-              <a href="#" className="text-slate-600 hover:text-black transition-colors">
+              <a href="#" className="text-white hover:text-white transition-colors">
                 Terms
               </a>
-              <a href="#" className="text-slate-600 hover:text-black transition-colors">
+              <a href="#" className="text-white hover:text-white transition-colors">
                 Cookies
               </a>
-              <a href="#" className="text-slate-600 hover:text-black transition-colors">
+              <a href="#" className="text-white hover:text-white transition-colors">
                 Sitemap
               </a>
             </div>
