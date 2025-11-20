@@ -54,40 +54,44 @@ export const ShipSection: React.FC = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="ship"
-      className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-10 overflow-hidden"
+      className="relative w-full bg-background px-4 md:px-6 xl:px-10 py-14 overflow-hidden"
     >
-      {/* Decorative floating shapes */}
+      {/* Floating Decorative Objects */}
       <FloatingObjects />
 
-      {/* Right-corner decorative image — desktop only */}
+      {/* Decorative image — desktop only */}
       <img
         src="/two-child.webp"
         alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
         className={[
           "pointer-events-none select-none hidden lg:block",
           "absolute right-4 bottom-4",
           "w-32 md:w-40 lg:w-[200px] xl:w-[240px]",
-          "drop-shadow-md",
+          "opacity-90 drop-shadow-md",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
           "transition-all duration-1000 ease-out twc-float-slow",
         ].join(" ")}
       />
 
+      {/* Content Grid */}
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        {/* MOBILE: 1 col, TABLET: 2 col, DESKTOP: 4 col */}
-        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className="
+            grid gap-10
+            grid-cols-1
+            sm:grid-cols-2
+            lg:grid-cols-4
+          "
+        >
           {ITEMS.map((item, idx) => (
             <Tile key={item.title} item={item} idx={idx} visible={isVisible} />
           ))}
         </div>
 
+        {/* Footer Text */}
         <div className="mt-10 text-center max-w-2xl mx-auto px-4">
           <p className="text-[14px] md:text-lg text-foreground/80 italic leading-relaxed">
-            We believe children learn best when they feel supported, heard, and
-            free to explore.
+            We believe children learn best when they feel supported, heard, and free to explore.
           </p>
         </div>
       </div>
@@ -117,15 +121,17 @@ function Tile({
 }) {
   return (
     <article className="relative group">
-      <div className="mb-2 select-none font-heading text-[32px] md:text-[44px] font-extrabold tracking-tight text-[#6f2324]">
+      {/* Number */}
+      <div className="mb-3 select-none font-heading text-[32px] md:text-[44px] font-extrabold tracking-tight text-[#6f2324]">
         {item.num}
       </div>
 
+      {/* Card */}
       <Card
         className={[
-          "overflow-hidden rounded-xl shadow-md bg-card",
+          "overflow-hidden rounded-xl shadow-lg bg-card",
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-          "transition duration-300",
+          "transition-all duration-500",
         ].join(" ")}
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -135,13 +141,15 @@ function Tile({
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             loading={idx > 1 ? "lazy" : "eager"}
           />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/25">
+
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/30">
             {item.icon}
           </div>
         </div>
       </Card>
 
-      <div className="mt-4 space-y-1">
+      {/* Text */}
+      <div className="mt-4 space-y-2">
         <h3 className="font-heading text-xl md:text-2xl font-extrabold text-foreground">
           {item.title}
         </h3>
