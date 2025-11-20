@@ -25,40 +25,39 @@ export const HeroSection = () => {
       />
 
       {/* Content */}
-      <div className="absolute inset-0 z-10 flex items-end md:items-center justify-center md:justify-start">
+      <div className="absolute inset-0 z-10 flex justify-center items-end">
         <div
-          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-20 sm:pb-24 md:pb-32 lg:pb-40 transition-all duration-700 ${
+          className={`w-full max-w-3xl px-6 sm:px-8 md:px-10 pb-16 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* === BLUE BOX WRAPPER === */}
-          <div className="max-w-xl md:max-w-2xl p-5 sm:p-7 md:p-8 rounded-2xl bg-blue-600/80 backdrop-blur-md shadow-2xl">
+          {/* ==== BLUE BOX (Contact Us color) ==== */}
+          <div className="p-6 sm:p-8 md:p-10 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white">
 
             {/* Tagline */}
-            <p className="inline-block rounded-full px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-medium 
-              bg-black/30 ring-1 ring-white/20 mb-3 sm:mb-4 text-white
-            ">
+            <p className="inline-block rounded-full px-4 py-1 text-xs sm:text-sm font-medium 
+              bg-white/20 ring-1 ring-white/30 mb-4">
               “Sailing into Learning”
             </p>
 
             {/* Heading */}
-            <h1 className="font-heading font-extrabold leading-tight text-white">
-              <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="font-heading font-extrabold leading-tight">
+              <span className="block text-2xl sm:text-3xl md:text-4xl">
                 Welcome to
               </span>
 
-              <span className="block mt-1 text-[#ff9bb3] text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
+              <span className="block mt-1 text-pink-300 text-3xl sm:text-4xl md:text-5xl">
                 Junior Odyssey
               </span>
 
-              <span className="block mt-1 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white">
+              <span className="block mt-1 text-xl sm:text-2xl md:text-3xl">
                 International School
               </span>
             </h1>
 
             {/* Description */}
-            <p className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-white">
-              Where every child&apos;s journey begins with 
+            <p className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed">
+              Where every child's journey begins with 
               <span className="font-semibold"> joy</span>, 
               <span className="font-semibold"> curiosity</span>, and 
               <span className="font-semibold"> discovery</span>. Our
@@ -67,14 +66,14 @@ export const HeroSection = () => {
             </p>
 
             {/* Buttons */}
-            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Button className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-[#ff9bb3] text-gray-900 hover:bg-[#ff9bb3]/90 shadow-xl">
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <Button className="px-6 py-3 rounded-xl bg-pink-400 text-gray-900 hover:bg-pink-300 shadow-xl">
                 🚀 Start Your Child&apos;s Journey
               </Button>
 
               <Button
                 variant="outline"
-                className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl border-white/80 text-white hover:bg-white/10 backdrop-blur-[2px]"
+                className="px-6 py-3 rounded-xl border-white/80 text-white hover:bg-white/20"
               >
                 Explore JOIS
               </Button>
