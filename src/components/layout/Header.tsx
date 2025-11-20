@@ -16,7 +16,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Detect Hero Section
+  // Hero section detection
   const isAtHero = scrollProgress < 8;
 
   const handleNavClick = (sectionId: string) => {
@@ -25,12 +25,12 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) element.scrollIntoView({ behavior: "smooth" });
-      }, 120);
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     } else {
-      const element = document.getElementById(sectionId);
-      if (element) element.scrollIntoView({ behavior: "smooth" });
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -38,14 +38,14 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     <header
       className={`
         fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 border-b
-        ${isAtHero
-          ? "bg-transparent border-transparent text-white"
+        ${isAtHero 
+          ? "bg-transparent border-transparent text-white" 
           : "bg-white border-gray-200 shadow-sm text-black"
         }
       `}
       style={{ backgroundColor: isAtHero ? "transparent" : "white" }}
     >
-      {/* Scroll Progress */}
+      {/* Scroll progress bar */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300"
         style={{ width: `${scrollProgress}%` }}
@@ -58,11 +58,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img
-            src={logo}
-            alt="JOIS Logo"
-            className="h-10 lg:h-14 w-auto object-contain"
-          />
+          <img src={logo} alt="JOIS Logo" className="h-10 lg:h-14 w-auto" />
 
           <div className="hidden sm:block">
             <h1
@@ -95,10 +91,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
               onClick={() => handleNavClick(id)}
               className={`
                 font-body text-sm lg:text-base transition-all duration-300 hover:scale-110
-                ${isAtHero
-                  ? "text-white hover:text-white/70"
-                  : "text-black hover:text-jois-blue"
-                }
+                ${isAtHero ? "text-white hover:text-white/70" : "text-black hover:text-jois-blue"}
               `}
             >
               {label}
@@ -112,8 +105,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             onClick={() => setIsContactOpen(true)}
             className={`
               px-5 py-2 font-semibold transition duration-300
-              ${isAtHero
-                ? "bg-white text-black hover:bg-white/90"
+              ${isAtHero 
+                ? "bg-white text-black hover:bg-white/90" 
                 : "bg-jois-blue text-white hover:bg-jois-blue/90"
               }
             `}
@@ -147,7 +140,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   <button
                     key={id}
                     onClick={() => handleNavClick(id)}
-                    className="font-body text-lg text-left p-2 hover:text-jois-blue"
+                    className="text-lg p-2 text-left hover:text-jois-blue"
                   >
                     {label}
                   </button>
