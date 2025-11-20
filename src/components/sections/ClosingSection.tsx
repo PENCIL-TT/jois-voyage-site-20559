@@ -41,10 +41,15 @@ export const ClosingSection = () => {
   ];
 
   return (
-    <section
-      ref={ref}
-      className="relative w-full bg-white text-black overflow-hidden"
-    >
+    <section ref={ref} className="relative w-full bg-white text-black overflow-hidden">
+
+      {/* Decorative bottom image */}
+      <img
+        src="/final-bottom.png"
+        alt=""
+        className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"
+      />
+
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-[0.05]">
         <div
@@ -56,10 +61,10 @@ export const ClosingSection = () => {
         />
       </div>
 
-      {/* Slim footer only */}
+      {/* Slim footer content */}
       <div className="relative z-10 bg-white border-t border-slate-200">
         <div
-          className={`max-w-6xl mx-auto px-6 lg:px-12 py-10 transition-all duration-700 transform ${
+          className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 transform ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
@@ -67,10 +72,11 @@ export const ClosingSection = () => {
             {/* About */}
             <div className="space-y-3">
               <img src={logo} alt="JOIS Logo" className="h-12 w-auto mb-2" />
-              <h4 className="font-heading text-lg font-bold text-black">About JOIS</h4>
+              <h4 className="font-heading text-lg font-bold">About JOIS</h4>
               <p className="text-sm text-slate-700">
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
               </p>
+
               <div className="flex items-center gap-2 pt-1.5">
                 {socialLinks.map((s, i) => {
                   const Icon = s.icon;
@@ -89,7 +95,7 @@ export const ClosingSection = () => {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3 text-black">Quick Links</h4>
+              <h4 className="font-heading text-lg font-bold mb-3">Quick Links</h4>
               <ul className="space-y-2">
                 {[
                   ["hero", "Home"],
@@ -112,7 +118,7 @@ export const ClosingSection = () => {
 
             {/* Contact Info */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3 text-black">Contact Us</h4>
+              <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
               <ul className="space-y-3 text-slate-700 text-sm">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-black" />
