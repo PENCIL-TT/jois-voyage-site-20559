@@ -9,7 +9,7 @@ export const HeroSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="home"
-      className="relative w-full min-h-screen overflow-hidden"
+      className="relative w-full min-h-screen overflow-hidden bg-black"
     >
       {/* Background video */}
       <video
@@ -24,55 +24,59 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      {/* Global gradient overlay for better contrast */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-r from-black/80 via-black/65 to-black/20" />
 
       {/* Overlay content */}
       <div className="absolute inset-0 z-10 flex items-end md:items-center justify-center md:justify-start">
         <div
-          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-20 sm:pb-24 md:pb-36 lg:pb-48 transition-all duration-700 ${
+          className={`w-full max-w-7xl px-5 sm:px-8 md:px-12 pb-20 sm:pb-24 md:pb-32 lg:pb-40 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* Tagline */}
-          <p className="inline-block rounded-full px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 text-white/90 ring-1 ring-white/30 backdrop-blur-[2px] mb-3 sm:mb-4">
-            “Sailing into Learning”
-          </p>
+          {/* Glass card to keep text readable */}
+          <div className="max-w-xl md:max-w-2xl rounded-3xl bg-black/55 backdrop-blur-md border border-white/10 px-5 sm:px-7 md:px-9 py-6 sm:py-8 md:py-10 shadow-2xl">
+            {/* Tagline */}
+            <p className="inline-block rounded-full px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/12 text-white/90 ring-1 ring-white/30 mb-3 sm:mb-4">
+              “Sailing into Learning”
+            </p>
 
-          {/* Main Heading */}
-          <h1 className="text-white font-heading font-extrabold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
-            <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl">
-              Welcome to
-            </span>
-            <span className="block mt-1 text-[#ff9bb3] text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
-              Junior Odyssey
-            </span>
-            <span className="block mt-1 text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
-              International School
-            </span>
-          </h1>
+            {/* Main Heading */}
+            <h1 className="text-white font-heading font-extrabold leading-tight drop-shadow-[0_3px_15px_rgba(0,0,0,0.6)]">
+              <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+                Welcome to
+              </span>
+              <span className="block mt-1 text-[#ff9bb3] text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
+                Junior Odyssey
+              </span>
+              <span className="block mt-1 text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl">
+                International School
+              </span>
+            </h1>
 
-          {/* Supporting text */}
-          <p className="mt-3 sm:mt-4 text-white/90 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
-            Where every child's journey begins with{" "}
-            <span className="font-semibold text-white">joy</span>,{" "}
-            <span className="font-semibold text-white">curiosity</span>, and{" "}
-            <span className="font-semibold text-white">discovery</span>. Our Homer
-            Eduship Curriculum nurtures young minds through{" "}
-            <span className="font-semibold text-white">play-based</span> learning.
-          </p>
+            {/* Supporting text */}
+            <p className="mt-3 sm:mt-4 text-white/90 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+              Where every child&apos;s journey begins with{" "}
+              <span className="font-semibold text-white">joy</span>,{" "}
+              <span className="font-semibold text-white">curiosity</span>, and{" "}
+              <span className="font-semibold text-white">discovery</span>. Our
+              Homer Eduship Curriculum nurtures young minds through{" "}
+              <span className="font-semibold text-white">play-based</span>{" "}
+              learning.
+            </p>
 
-          {/* CTAs */}
-          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <Button className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-white text-gray-900 hover:bg-white/90 shadow-lg">
-              🚀 Start Your Child&apos;s Journey
-            </Button>
-            <Button
-              variant="outline"
-              className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl border-white/70 text-white hover:bg-white/10 backdrop-blur-[2px]"
-            >
-              Explore JOIS
-            </Button>
+            {/* CTAs */}
+            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <Button className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-[#ff9bb3] text-gray-900 hover:bg-[#ff9bb3]/90 shadow-xl">
+                🚀 Start Your Child&apos;s Journey
+              </Button>
+              <Button
+                variant="outline"
+                className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl border-white/80 text-white hover:bg-white/10 backdrop-blur-[2px]"
+              >
+                Explore JOIS
+              </Button>
+            </div>
           </div>
         </div>
       </div>
