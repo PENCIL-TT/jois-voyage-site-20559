@@ -16,8 +16,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // If scrollProgress < 8% → still in hero section
-  const isAtHero = scrollProgress < 8;
+  const isAtHero = scrollProgress < 8; // Hero zone
 
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
@@ -26,127 +25,97 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) element.scrollIntoView({ behavior: "smooth" });
-      }, 120);
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     } else {
-      const element = document.getElementById(sectionId);
-      if (element) element.scrollIntoView({ behavior: "smooth" });
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b transition-all duration-300
-        ${isAtHero
-          ? "bg-transparent border-transparent text-white"
-          : "bg-white border-border text-foreground shadow-md"
-        }
+      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 border-b
+        ${isAtHero ? "bg-transparent border-transparent" : "bg-white border-gray-200 shadow-sm"}
       `}
+      style={{ backgroundColor: isAtHero ? "transparent" : "white" }}
     >
-      {/* Scroll Progress Bar */}
+      {/* Scroll progress bar */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300"
         style={{ width: `${scrollProgress}%` }}
       />
 
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
-        
+
         {/* Logo */}
-        <div
-          className="flex items-center gap-3 cursor-pointer"
-          onClick={() => navigate("/")}
-        >
-          <img
-            src={logo}
-            alt="JOIS Logo"
-            className="h-10 lg:h-14 w-auto object-contain"
-          />
+        <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
+          <img src={logo} alt="JOIS Logo" className="h-10 lg:h-14" />
 
           <div className="hidden sm:block">
             <h1
               className={`font-heading text-lg lg:text-xl font-bold leading-tight
-                ${isAtHero ? "text-white" : "text-foreground"}
+                ${isAtHero ? "text-white" : "text-black"}
               `}
             >
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
 
-            <p
-              className={`text-xs 
-                ${isAtHero ? "text-white/80" : "text-muted-foreground"}
-              `}
-            >
+            <p className={`text-xs ${isAtHero ? "text-white/80" : "text-gray-600"}`}>
               International School
             </p>
           </div>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-          {[
-            ["hero", "Home"],
-            ["about", "About"],
-            ["programs", "Programs"],
-            ["curriculum", "Curriculum"],
-            ["schedule", "Schedule"],
-          ].map(([id, label]) => (
+          {["hero", "about", "programs", "curriculum", "schedule"].map((id) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className={`font-body text-sm lg:text-base transition-all duration-300 hover:scale-110
-                ${isAtHero ? "text-white hover:text-white/70" : "text-foreground hover:text-primary"}
+              className={`font-body text-sm lg:text-base transition duration-300
+                ${isAtHero ? "text-white hover:text-white/70" : "text-black hover:text-jois-blue"}
               `}
             >
-              {label}
+              {id.charAt(0).toUpperCase() + id.slice(1)}
             </button>
           ))}
         </nav>
 
-        {/* Contact Button (Desktop) */}
+        {/* Contact Button */}
         <div className="hidden lg:block">
           <Button
             onClick={() => setIsContactOpen(true)}
-            className={`text-sm lg:text-base px-4 lg:px-6 font-semibold transition-all duration-300
+            className={`px-5 py-2 font-semibold transition duration-300
               ${isAtHero
                 ? "bg-white text-black hover:bg-white/90"
-                : "bg-jois-blue text-white hover:bg-jois-blue/90"
-              }
+                : "bg-jois-blue text-white hover:bg-jois-blue/90"}
             `}
           >
             Contact Us
           </Button>
         </div>
 
-        {/* Mobile Menu */}
-        <div className="flex items-center ml-auto lg:hidden">
+        {/* Mobile */}
+        <div className="flex items-center lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={`${isAtHero ? "text-white" : "text-foreground"}`}
-              >
+              <Button variant="ghost" size="icon" className={isAtHero ? "text-white" : "text-black"}>
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
 
             <SheetContent side="right" className="w-[280px]">
               <nav className="flex flex-col gap-4 mt-8">
-                {[
-                  ["hero", "Home"],
-                  ["about", "About"],
-                  ["programs", "Programs"],
-                  ["curriculum", "Curriculum"],
-                  ["schedule", "Schedule"],
-                ].map(([id, label]) => (
+                {["hero", "about", "programs", "curriculum", "schedule"].map((id) => (
                   <button
                     key={id}
                     onClick={() => handleNavClick(id)}
-                    className="font-body text-base hover:text-primary transition-all text-left p-2"
+                    className="text-left text-lg p-2"
                   >
-                    {label}
+                    {id.charAt(0).toUpperCase() + id.slice(1)}
                   </button>
                 ))}
 
@@ -155,7 +124,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                     setIsContactOpen(true);
                     setIsMobileMenuOpen(false);
                   }}
-                  className="mt-6 bg-jois-blue hover:bg-jois-blue/90 text-white font-bold w-full"
+                  className="mt-6 bg-jois-blue text-white font-bold w-full"
                 >
                   Contact Us
                 </Button>
