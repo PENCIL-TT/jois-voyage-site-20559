@@ -115,6 +115,21 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </Button>
         </div>
 
+        <div className="hidden lg:block">
+          <Button
+            onClick={() => setIsContactOpen(true)}
+            className={`
+              px-5 py-2 font-semibold transition duration-300
+              ${isAtHero 
+                ? "bg-white text-black hover:bg-white/90" 
+                : "bg-jois-blue text-white hover:bg-jois-blue/90"
+              }
+            `}
+          >
+            Contact Us
+          </Button>
+        </div>
+
         {/* Mobile Menu */}
         <div className="flex items-center lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
