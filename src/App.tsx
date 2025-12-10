@@ -14,6 +14,8 @@ import PerformingArts from "./pages/PerformingArts";
 import PhysicalEducation from "./pages/PhysicalEducation";
 import FlamelessCooking from "./pages/FlamelessCooking";
 import ArtCraft from "./pages/ArtCraft";
+import Admission from "./pages/Admission";
+
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,6 +46,7 @@ const App = () => (
           <Route path="/physical-education" element={<PhysicalEducation />} />
           <Route path="/flameless-cooking" element={<FlamelessCooking />} />
           <Route path="/art-craft" element={<ArtCraft />} />
+          <Route path="/apply-new" element={<Admission />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
