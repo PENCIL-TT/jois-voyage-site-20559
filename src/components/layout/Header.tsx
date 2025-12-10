@@ -101,7 +101,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         {/* Desktop Buttons: Apply Now + Contact Us */}
         <div className="hidden lg:flex items-center gap-4">
           <Button
-            onClick={() => window.open("https://forms.gle/mPA5d7kh89iwaPTw8", "_blank")}
+            onClick={() => window.open("/apply-now", "_blank")}
             className={`
               px-5 py-2 font-semibold transition duration-300
               ${isAtHero 
