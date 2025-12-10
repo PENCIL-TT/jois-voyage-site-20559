@@ -20,7 +20,7 @@ export const PhilosophySection = () => {
           }`}
         >
           <img
-            src={heroImage}
+            src="about.png"
             alt="Children learning together"
             className="w-full h-[320px] md:h-[380px] lg:h-[420px] object-cover"
           />
