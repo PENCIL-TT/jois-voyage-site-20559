@@ -60,7 +60,7 @@ export const MontessoriSection: React.FC = () => {
           }`}
         >
           <img
-            src="/M01.jpg" // ✅ since image is inside /public
+            src="/arts.png" // ✅ since image is inside /public
             alt="Montessori learning activities"
             loading="lazy"
             decoding="async"
