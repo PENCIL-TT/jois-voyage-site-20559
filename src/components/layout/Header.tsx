@@ -16,7 +16,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Hero section detection
   const isAtHero = scrollProgress < 8;
 
   const handleNavClick = (sectionId: string) => {
@@ -99,23 +98,21 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* Desktop Contact Button */}
-        <div className="hidden lg:block">
+        {/* Desktop Buttons: Apply Now + Contact Us */}
+        <div className="hidden lg:flex items-center gap-4">
           <Button
-            onClick={() => setIsContactOpen(true)}
+            onClick={() => window.open("https://forms.gle/mPA5d7kh89iwaPTw8", "_blank")}
             className={`
               px-5 py-2 font-semibold transition duration-300
               ${isAtHero 
-                ? "bg-white text-black hover:bg-white/90" 
-                : "bg-jois-blue text-white hover:bg-jois-blue/90"
+                ? "bg-jois-green text-white hover:bg-jois-green/90" 
+                : "bg-jois-pink text-white hover:bg-jois-pink/90"
               }
             `}
           >
-            Contact Us
+            Apply Now
           </Button>
-        </div>
 
-        <div className="hidden lg:block">
           <Button
             onClick={() => setIsContactOpen(true)}
             className={`
@@ -161,12 +158,24 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   </button>
                 ))}
 
+                {/* Apply Now (Mobile) */}
+                <Button
+                  onClick={() => {
+                    window.open("https://forms.gle/mPA5d7kh89iwaPTw8", "_blank");
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="mt-6 bg-jois-pink text-white font-bold w-full"
+                >
+                  Apply Now
+                </Button>
+
+                {/* Contact Us (Mobile) */}
                 <Button
                   onClick={() => {
                     setIsContactOpen(true);
                     setIsMobileMenuOpen(false);
                   }}
-                  className="mt-6 bg-jois-blue text-white font-bold w-full"
+                  className="bg-jois-blue text-white font-bold w-full"
                 >
                   Contact Us
                 </Button>
