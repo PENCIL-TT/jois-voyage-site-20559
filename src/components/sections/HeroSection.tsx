@@ -1,9 +1,11 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useNavigate } from "react-router-dom";
 
 export const HeroSection = () => {
   const { ref, isVisible } = useScrollAnimation(0.1);
+  const navigate = useNavigate(); // ✅ Navigation hook added
 
   return (
     <section
@@ -33,6 +35,7 @@ export const HeroSection = () => {
         >
           {/* Smaller blue box, centered text */}
           <div className="p-5 sm:p-6 md:p-7 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white text-center">
+            
             {/* Tagline */}
             <p className="inline-block rounded-full px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 ring-1 ring-white/30 mb-3">
               “Sailing into Learning”
@@ -53,16 +56,17 @@ export const HeroSection = () => {
               </span>
             </h1>
 
-            {/* Description (shorter, all white) */}
+            {/* Description */}
             <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base leading-relaxed">
               Where every child&apos;s journey begins with joy, curiosity, and
               discovery. Our Homer Eduship Curriculum nurtures young minds
               through play-based learning.
             </p>
 
-            {/* Single yellow button, centered */}
+            {/* Yellow Button (redirects to /apply-now) */}
             <div className="mt-5 flex justify-center">
               <Button
+                onClick={() => navigate("/apply-now")}
                 className="px-6 sm:px-7 py-3 rounded-xl bg-[#FACC15] text-black hover:bg-[#FACC15]/90 shadow-xl border-none"
               >
                 🚀 Start Your Child&apos;s Journey
