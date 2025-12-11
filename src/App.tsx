@@ -13,6 +13,7 @@ import FutureMakers from "./pages/FutureMakers";
 import PerformingArts from "./pages/PerformingArts";
 import PhysicalEducation from "./pages/PhysicalEducation";
 import FlamelessCooking from "./pages/FlamelessCooking";
+import Founder from "./pages/Founder";
 import ArtCraft from "./pages/ArtCraft";
 import Admission from "./pages/Admission";
 
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/performing-arts" element={<PerformingArts />} />
           <Route path="/physical-education" element={<PhysicalEducation />} />
           <Route path="/flameless-cooking" element={<FlamelessCooking />} />
+          <Route path="/founder" element={<Founder />} />
           <Route path="/art-craft" element={<ArtCraft />} />
           <Route path="/apply-now" element={<Admission />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
