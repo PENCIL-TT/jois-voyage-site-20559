@@ -11,6 +11,7 @@ import { ProgramsSection } from "@/components/sections/ProgramsSection";
 import { ScheduleSection } from "@/components/sections/ScheduleSection";
 import { DaycareSection } from "@/components/sections/DaycareSection";
 import { SafetySection } from "@/components/sections/SafetySection";
+import { FoundersSection } from "@/components/sections/FoundersSection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 
 const Index = () => {
@@ -41,6 +42,7 @@ const Index = () => {
       <main className="pt-16 lg:pt-20 space-y-0">
         <HeroSection />
         <PhilosophySection />
+        <FoundersSection />
          <VisionMissionSection /> {/* ✅ NEW */}
         <ShipSection />
         <ProgramsSection />
