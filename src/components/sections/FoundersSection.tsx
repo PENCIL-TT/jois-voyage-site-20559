@@ -19,7 +19,7 @@ export const FoundersSection: React.FC = () => {
         >
           <img
             // Make sure to save your uploaded image as "founder.jpg" in the public folder
-            src="/arivu.png" 
+            src="/arivu1.png" 
             alt="Mr. Arivazhagan, Founder & Director of Junior Odyssey"
             loading="lazy"
             decoding="async"
