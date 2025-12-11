@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Header } from "@/components/Header"; // Adjust path if needed
-import { ClosingSection } from "@/components/ClosingSection"; // Adjust path if needed
+import { ClosingSection } from "@/components/sections/ClosingSection";// Adjust path if needed
 
 // ✅ CHANGED: Use 'embedded=true' instead of 'usp=sharing' for iframes
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMCc8_TbeNV_imO6nE93-kDbQsO04b84hi7NcA8fwfG9iCAg/viewform?embedded=true";
