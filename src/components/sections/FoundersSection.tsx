@@ -11,28 +11,10 @@ export const FoundersSection: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14">
         
-        {/* IMAGE SIDE (Left on Desktop, Top on Mobile) */}
+        {/* TEXT SIDE (Left on Desktop, Bottom on Mobile) */}
         <div
-          className={`order-1 relative overflow-hidden rounded-2xl lg:rounded-3xl shadow-xl transition-all duration-700 ${
+          className={`order-2 lg:order-1 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
-          }`}
-        >
-          <img
-            // Make sure to save your uploaded image as "founder.jpg" in the public folder
-            src="/arivu1.png" 
-            alt="Mr. Arivazhagan, Founder & Director of Junior Odyssey"
-            loading="lazy"
-            decoding="async"
-            className="w-full h-auto object-cover object-center transform hover:scale-105 transition-transform duration-700 ease-in-out"
-          />
-          {/* Optional decorative element */}
-          <div className="absolute inset-0 border-4 border-white/20 rounded-2xl lg:rounded-3xl pointer-events-none"></div>
-        </div>
-
-        {/* TEXT SIDE */}
-        <div
-          className={`order-2 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"
           }`}
         >
           {/* Quote Section */}
@@ -74,6 +56,24 @@ export const FoundersSection: React.FC = () => {
             </p>
           </div>
         </div>
+
+        {/* IMAGE SIDE (Right on Desktop, Top on Mobile) */}
+        <div
+          className={`order-1 lg:order-2 relative overflow-hidden rounded-2xl lg:rounded-3xl shadow-xl transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"
+          }`}
+        >
+          <img
+            src="/arivu1.png" 
+            alt="Mr. Arivazhagan, Founder & Director of Junior Odyssey"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto object-cover object-center transform hover:scale-105 transition-transform duration-700 ease-in-out"
+          />
+          {/* Optional decorative element */}
+          <div className="absolute inset-0 border-4 border-white/20 rounded-2xl lg:rounded-3xl pointer-events-none"></div>
+        </div>
+
       </div>
     </section>
   );
