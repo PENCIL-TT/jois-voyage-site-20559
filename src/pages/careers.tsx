@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FORM_URL = 'https://forms.gle/fj9VX5GWRy8f1x2U8';
+const FORM_URL = 'https://forms.gle/ffCu9v9eGPhVZJvL6';
 
 const SimpleFormLanding: React.FC = () => {
   return (
