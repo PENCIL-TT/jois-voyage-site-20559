@@ -29,6 +29,11 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       return;
     }
 
+      if (sectionId === "careers") {
+      navigate("/careers");
+      return;
+    }
+
     // Default handling for other sections (Scroll)
     if (location.pathname !== "/") {
       navigate("/");
@@ -94,6 +99,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             ["curriculum", "Curriculum"],
             ["schedule", "Schedule"],
             ["founder", "Founder"], // Will trigger route change now
+            ["careers", "Careers"],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -159,6 +165,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   ["curriculum", "Curriculum"],
                   ["schedule", "Schedule"],
                   ["founder", "Founder"], // Will trigger route change now
+                  ["careers", "Careers"],
                 ].map(([id, label]) => (
                   <button
                     key={id}
