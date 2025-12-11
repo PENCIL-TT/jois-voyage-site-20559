@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FORM_URL = 'https://forms.gle/Rtn36qY2jDp7U5w7A';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfMCc8_TbeNV_imO6nE93-kDbQsO04b84hi7NcA8fwfG9iCAg/viewform?usp=sharing&ouid=116612619853503459710';
 
 const SimpleFormLanding: React.FC = () => {
   return (
