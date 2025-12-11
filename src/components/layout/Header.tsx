@@ -16,11 +16,20 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const isAtHero = scrollProgress < 8;
+  // If we are on the founders page (or any other page), we might not want transparent header
+  // logic can remain, but scrollProgress acts on the current window scroll
+  const isAtHero = scrollProgress < 8 && location.pathname === "/";
 
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
 
+    // ✅ Special handling for Founder: Redirect to /founders path
+    if (sectionId === "founder") {
+      navigate("/founders");
+      return;
+    }
+
+    // Default handling for other sections (Scroll)
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
@@ -84,7 +93,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             ["programs", "Programs"],
             ["curriculum", "Curriculum"],
             ["schedule", "Schedule"],
-            ["founder", "Founder"], // ✅ Added Founder here
+            ["founder", "Founder"], // Will trigger route change now
           ].map(([id, label]) => (
             <button
               key={id}
@@ -149,7 +158,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   ["programs", "Programs"],
                   ["curriculum", "Curriculum"],
                   ["schedule", "Schedule"],
-                  ["founder", "Founder"], // ✅ Added Founder here
+                  ["founder", "Founder"], // Will trigger route change now
                 ].map(([id, label]) => (
                   <button
                     key={id}
