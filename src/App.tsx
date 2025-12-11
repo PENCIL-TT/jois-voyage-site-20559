@@ -16,7 +16,7 @@ import FlamelessCooking from "./pages/FlamelessCooking";
 import Founder from "./pages/Founder";
 import ArtCraft from "./pages/ArtCraft";
 import Admission from "./pages/Admission";
-import Careers from "./pages/careers";
+import Careers from "./pages/Careers";
 
 
 function ScrollToTop() {
