@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Header } from "@/components/Header"; // Adjust path if needed
+import { Header } from "@/components/layout/Header"; // Adjust path if needed
 import { ClosingSection } from "@/components/sections/ClosingSection";// Adjust path if needed
 
 // ✅ CHANGED: Use 'embedded=true' instead of 'usp=sharing' for iframes
