@@ -47,7 +47,7 @@ export const FoundersSection: React.FC = () => {
 
           <div className="mb-6">
             <h2 className="font-heading text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
-              Welcome to <span className="text-blue-600">Junior Odyssey</span>
+              Welcome to <span className="text-blue-600">JOIS</span>
             </h2>
             <div className="mt-3 h-1 bg-yellow-400 rounded-full w-24" />
           </div>
