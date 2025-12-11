@@ -52,7 +52,7 @@ export const FoundersSection: React.FC = () => {
               Mr. Arivazhagan
             </h4>
             <p className="text-sm font-medium text-rose-500 uppercase tracking-wide">
-              Founder & Chairman
+              Founder & Director
             </p>
           </div>
         </div>
