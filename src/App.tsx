@@ -16,6 +16,7 @@ import FlamelessCooking from "./pages/FlamelessCooking";
 import Founder from "./pages/Founder";
 import ArtCraft from "./pages/ArtCraft";
 import Admission from "./pages/Admission";
+import Careers from "./pages/careers";
 
 
 function ScrollToTop() {
@@ -49,6 +50,7 @@ const App = () => (
           <Route path="/founders" element={<Founder />} />
           <Route path="/art-craft" element={<ArtCraft />} />
           <Route path="/apply-now" element={<Admission />} />
+          <Route path="/careers" element={<Careers />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
