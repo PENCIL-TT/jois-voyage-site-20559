@@ -33,7 +33,7 @@ export const ScheduleSection = () => {
     },
     {
       time: "12:30 PM",
-      title: "Wrap-up Time (Toddlers & Pre-KG)",
+      title: "Wrap-up Time (Play Group & Pre-KG)",
       description: "Storytime, reflection, and getting ready to go home",
       tone: {
         bg: "bg-blue-100",
