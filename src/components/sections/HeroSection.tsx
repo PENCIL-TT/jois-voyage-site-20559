@@ -36,7 +36,7 @@ export const HeroSection = () => {
       <div className="absolute inset-0 z-0">
         <video
           className="w-full h-full object-cover scale-105"
-          src="/herovideo1.mp4"
+          src="/herovideo2.mp4"
           autoPlay
           loop
           muted
