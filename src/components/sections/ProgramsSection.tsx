@@ -16,7 +16,7 @@ export const ProgramsSection = () => {
       description:
         "Gentle introduction to learning through sensory play and exploration.",
       color: "from-pink-400 to-pink-500",
-      badge: "Toddlers",
+      badge: "Play Group",
       features: ["Sensory Play", "Music & Movement", "Safe Exploration"],
       route: "/little-seeds",
     },
