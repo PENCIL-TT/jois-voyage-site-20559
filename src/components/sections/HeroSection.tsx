@@ -18,7 +18,7 @@ export const HeroSection = () => {
       <div className="absolute inset-0 z-0">
         <video
           className="w-full h-full object-cover scale-105" // scale-105 prevents white edges on some browsers
-          src="/her.mp4"
+          src="/herovideo1.mp4"
           autoPlay
           loop
           muted
