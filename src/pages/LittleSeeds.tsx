@@ -59,7 +59,7 @@ const LittleSeeds = () => {
               <div className="text-center mb-8">
                 <div className="text-8xl mb-4 animate-float">🌱</div>
                 <div className="inline-block bg-gradient-to-r from-pink-400 to-pink-500 text-white px-4 py-2 rounded-full text-sm font-bold mb-4">
-                  Toddlers
+                  Play Group 
                 </div>
                 <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-pink-400 to-pink-500 bg-clip-text text-transparent">
                   Little Seeds
@@ -74,7 +74,7 @@ const LittleSeeds = () => {
                 <p className="font-body text-lg lg:text-xl leading-relaxed">
                   At this tender stage, children take their very first steps into structured learning, and we
                   ensure the journey begins with warmth, care, and joy. Little Seeds is designed as a
-                  gentle, secure environment where toddlers feel safe to explore and connect.
+                  gentle, secure environment where Play Group feel safe to explore and connect.
                 </p>
 
                 <p className="font-body text-lg lg:text-xl leading-relaxed">
