@@ -36,13 +36,13 @@ export const FoundersSection: React.FC = () => {
 
           <div className="space-y-4 font-body text-base lg:text-lg leading-relaxed text-gray-700">
             <p>
-              When I founded this institution, my dream was to create more than just a classroom. I wanted to create a <span className="font-semibold text-gray-900">launchpad for life</span>. Our motto, "Sailing into Learning," is a promise that education here is an adventure, not a chore.
+             It is my pleasure to welcome you to our new institution, opening in 2026. From the outset, my vision has been to create more than a traditional classroom—rather, a <span className="font-semibold text-gray-900">launchpad for life</span>. Our motto, “Sailing into Learning,” reflects our belief that education should be an engaging journey.
             </p>
             <p>
-              We believe that every child is born with a compass inside them—an innate curiosity to explore. My role, and the role of our dedicated educators, is to help them read that compass. We provide the map, the skills, and the moral anchor they need to navigate the changing tides of the world with confidence and grace.
+             Every child carries an innate curiosity, a natural compass guiding their exploration. Our role as educators is to help them understand that compass and equip them with the skills and values needed to navigate an ever-changing world with confidence and integrity.
             </p>
             <p>
-              Join us. Let’s raise the sails and watch your child discover how far they can go.
+              I invite you to join us on this journey. Together, let us raise the sails and empower your child to chart their own course toward a bright and boundless future.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export const FoundersSection: React.FC = () => {
           }`}
         >
           <img
-            src="/arivu1.png" 
+            src="/arivu2.png" 
             alt="Mr. Arivazhagan, Founder & Director of Junior Odyssey"
             loading="lazy"
             decoding="async"
