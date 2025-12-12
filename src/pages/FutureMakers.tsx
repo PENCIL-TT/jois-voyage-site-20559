@@ -72,9 +72,9 @@ const FutureMakers = () => {
               {/* Content */}
               <div className="space-y-6 text-foreground/80">
                 <p className="font-body text-lg lg:text-xl leading-relaxed">
-                  As children prepare for formal schooling, KG 2 equips them with the skills, confidence,
+                  As children prepare for formal schooling, KG 2 equips them with the skills, confidence
                   and character needed for the next big step. Literacy and numeracy take a stronger shape,
-                  while creativity, problem-solving, and self-expression remain central.
+                  while creativity, problem-solving and self-expression remain central.
                 </p>
 
                 <p className="font-body text-lg lg:text-xl leading-relaxed">
