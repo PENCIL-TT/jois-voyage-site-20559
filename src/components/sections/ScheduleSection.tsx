@@ -57,7 +57,7 @@ export const ScheduleSection = () => {
       img: "/003.png",
     },
     {
-      time: "2:00 PM",
+      time: "1:00 PM",
       title: "Time to Head Home",
       description:
         "Saying goodbye, heading home with smiles and stories to share",
