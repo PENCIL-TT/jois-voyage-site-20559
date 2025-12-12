@@ -109,7 +109,7 @@ const LittleSeeds = () => {
 
                 <div className="bg-gradient-to-r from-pink-400/20 to-pink-500/20 rounded-2xl p-6 mt-8">
                   <p className="font-body text-lg lg:text-xl text-center font-semibold text-foreground">
-                    We lay the foundation for confident, happy learners who are ready to blossom.
+                    We lay the foundation for confident and happy learners who are ready to blossom.
                   </p>
                 </div>
               </div>
