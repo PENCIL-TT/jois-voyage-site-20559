@@ -49,17 +49,19 @@ export const HeroSection = () => {
           {/* Smaller blue box, centered text */}
           <div className="p-5 sm:p-6 md:p-7 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white text-center">
             
-            {/* Tagline */}
-            <p className="inline-block rounded-full px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 ring-1 ring-white/30 mb-3">
+            {/* Tagline - HIDDEN on Mobile */}
+            <p className="hidden md:inline-block rounded-full px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 ring-1 ring-white/30 mb-3">
               “Sailing into Learning”
             </p>
 
             {/* Heading */}
             <h1 className="font-heading font-extrabold leading-snug">
-              <span className="block text-xl sm:text-2xl md:text-3xl">
+              {/* "Welcome to" - HIDDEN on Mobile */}
+              <span className="hidden md:block text-xl sm:text-2xl md:text-3xl">
                 Welcome to
               </span>
 
+              {/* School Name - VISIBLE always */}
               <span className="block mt-1 text-2xl sm:text-3xl md:text-4xl">
                 Junior Odyssey
               </span>
@@ -69,14 +71,14 @@ export const HeroSection = () => {
               </span>
             </h1>
 
-            {/* Description */}
-            <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base leading-relaxed">
+            {/* Description - HIDDEN on Mobile */}
+            <p className="hidden md:block mt-3 sm:mt-4 text-xs sm:text-sm md:text-base leading-relaxed">
               Where every child&apos;s journey begins with joy, curiosity, and
               discovery. Our Homer Eduship Curriculum nurtures young minds
               through play-based learning.
             </p>
 
-            {/* Yellow Button (redirects to /apply-now) */}
+            {/* Yellow Button - VISIBLE always */}
             <div className="mt-5 flex justify-center">
               <Button
                 onClick={() => navigate("/apply-now")}
