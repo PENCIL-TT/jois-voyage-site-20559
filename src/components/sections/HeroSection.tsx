@@ -71,7 +71,12 @@ export const HeroSection = () => {
               </span>
             </h1>
 
-            {/* Description - HIDDEN on Mobile */}
+            {/* --- SHORT NOTE (Mobile Only) --- */}
+            <p className="block md:hidden mt-2 text-sm font-medium text-white/90">
+              Nurturing young minds through play-based learning.
+            </p>
+
+            {/* --- LONG DESCRIPTION (Desktop Only) --- */}
             <p className="hidden md:block mt-3 sm:mt-4 text-xs sm:text-sm md:text-base leading-relaxed">
               Where every child&apos;s journey begins with joy, curiosity, and
               discovery. Our Homer Eduship Curriculum nurtures young minds
