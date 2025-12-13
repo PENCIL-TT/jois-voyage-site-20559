@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 export const HeroSection = () => {
   const { ref, isVisible } = useScrollAnimation(0.1);
-  const navigate = useNavigate(); // ✅ Navigation hook added
+  const navigate = useNavigate();
 
   return (
     <section
@@ -13,9 +13,22 @@ export const HeroSection = () => {
       id="home"
       className="relative w-full min-h-screen overflow-hidden bg-black"
     >
-      {/* Background video */}
+      {/* --- MOBILE VIDEO (Visible only on screens smaller than md) --- */}
       <video
-        className="absolute inset-0 w-full h-full object-cover z-0"
+        className="block md:hidden absolute inset-0 w-full h-full object-cover z-0"
+        src="/herovideo3.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/rainbow-characters.png"
+        aria-hidden="true"
+      />
+
+      {/* --- DESKTOP VIDEO (Visible only on screens md and larger) --- */}
+      <video
+        className="hidden md:block absolute inset-0 w-full h-full object-cover z-0"
         src="/herovideo2.mp4"
         autoPlay
         loop
