@@ -42,7 +42,9 @@ export const HeroSection = () => {
       {/* Content */}
       <div className="absolute inset-0 z-10 flex justify-center items-end">
         <div
-          className={`w-full max-w-2xl px-4 sm:px-6 pb-14 transition-all duration-700 ${
+          // UPDATED HERE: changed 'pb-14' to 'pb-32 md:pb-14'
+          // 'pb-32' lifts the box up on mobile. 'md:pb-14' keeps it lower on desktop.
+          className={`w-full max-w-2xl px-4 sm:px-6 pb-32 md:pb-14 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
