@@ -38,10 +38,11 @@ export const HeroSection = () => {
       />
 
       {/* Content Container */}
-      {/* ❌ REMOVED pointer-events-none (Safari mobile bug) */}
       <div className="absolute inset-0 z-20 flex justify-center items-end">
         <div
-          className={`w-full max-w-2xl px-4 sm:px-6 pb-32 md:pb-14 transition-all duration-700 ${
+          // UPDATED HERE: Changed 'pb-32' to 'pb-20'
+          // 'pb-20' means less padding at the bottom, so the box sits lower.
+          className={`w-full max-w-2xl px-4 sm:px-6 pb-20 md:pb-14 transition-all duration-700 ${
             isVisible
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-6"
