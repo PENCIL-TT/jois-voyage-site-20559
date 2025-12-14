@@ -1,5 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import { 
+  MapPin, 
+  Phone, 
+  Mail, 
+  Facebook, 
+  Instagram, 
+  Linkedin, 
+  Twitter, 
+  Youtube 
+} from "lucide-react";
 import logo from "@/assets/jois-logo.png";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -34,10 +43,31 @@ export const ClosingSection = () => {
   };
 
   const socialLinks = [
-    { icon: Facebook, label: "Facebook" },
-    { icon: Instagram, label: "Instagram" },
-    { icon: Linkedin, label: "LinkedIn" },
-    { icon: Twitter, label: "Twitter" },
+    { 
+      icon: Facebook, 
+      label: "Facebook", 
+      href: "https://www.facebook.com/jois.chennai" 
+    },
+    { 
+      icon: Instagram, 
+      label: "Instagram", 
+      href: "https://www.instagram.com/joischennai/" 
+    },
+    { 
+      icon: Linkedin, 
+      label: "LinkedIn", 
+      href: "https://www.linkedin.com/company/junior-odyssey-international-school/" 
+    },
+    { 
+      icon: Twitter, 
+      label: "X (Twitter)", 
+      href: "https://x.com/Joischennai" 
+    },
+    { 
+      icon: Youtube, 
+      label: "YouTube", 
+      href: "https://www.youtube.com/@JoisChennai" 
+    },
   ];
 
   return (
@@ -83,13 +113,16 @@ export const ClosingSection = () => {
                 {socialLinks.map((s, i) => {
                   const Icon = s.icon;
                   return (
-                    <button
+                    <a
                       key={i}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-8 h-8 bg-white border border-slate-300 hover:border-slate-500 rounded-md flex items-center justify-center transition-colors group"
                       aria-label={s.label}
                     >
                       <Icon className="w-4 h-4 text-slate-600 group-hover:text-black transition-colors" />
-                    </button>
+                    </a>
                   );
                 })}
               </div>
