@@ -11,9 +11,10 @@ export const HeroSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="home"
-      className="relative w-full min-h-screen overflow-hidden bg-black"
+      // FIX 1: Use min-h-[100dvh] for better mobile address bar handling
+      className="relative w-full min-h-[100dvh] overflow-hidden bg-black"
     >
-      {/* --- MOBILE VIDEO (Visible only on screens smaller than md) --- */}
+      {/* --- MOBILE VIDEO --- */}
       <video
         className="block md:hidden absolute inset-0 w-full h-full object-cover z-0"
         src="/herovideo3.mp4"
@@ -26,7 +27,7 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      {/* --- DESKTOP VIDEO (Visible only on screens md and larger) --- */}
+      {/* --- DESKTOP VIDEO --- */}
       <video
         className="hidden md:block absolute inset-0 w-full h-full object-cover z-0"
         src="/herovideo2.mp4"
@@ -39,17 +40,18 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      {/* Content */}
-      <div className="absolute inset-0 z-10 flex justify-center items-end">
+      {/* Content Container */}
+      {/* FIX 2: Added 'pointer-events-none' so this big div doesn't block touches */}
+      {/* FIX 3: Increased z-10 to z-20 to ensure it's on top */}
+      <div className="absolute inset-0 z-20 flex justify-center items-end pointer-events-none">
         <div
-          // UPDATED HERE: changed 'pb-14' to 'pb-32 md:pb-14'
-          // 'pb-32' lifts the box up on mobile. 'md:pb-14' keeps it lower on desktop.
           className={`w-full max-w-2xl px-4 sm:px-6 pb-32 md:pb-14 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* Smaller blue box, centered text */}
-          <div className="p-5 sm:p-6 md:p-7 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white text-center">
+          {/* Blue Box */}
+          {/* FIX 2 (Part B): Added 'pointer-events-auto' so the content IS clickable */}
+          <div className="pointer-events-auto p-5 sm:p-6 md:p-7 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white text-center">
             
             {/* Tagline - HIDDEN on Mobile */}
             <p className="hidden md:inline-block rounded-full px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 ring-1 ring-white/30 mb-3">
@@ -58,16 +60,12 @@ export const HeroSection = () => {
 
             {/* Heading */}
             <h1 className="font-heading font-extrabold leading-snug">
-              {/* "Welcome to" - HIDDEN on Mobile */}
               <span className="hidden md:block text-xl sm:text-2xl md:text-3xl">
                 Welcome to
               </span>
-
-              {/* School Name - VISIBLE always */}
               <span className="block mt-1 text-2xl sm:text-3xl md:text-4xl">
                 Junior Odyssey
               </span>
-
               <span className="block mt-1 text-lg sm:text-xl md:text-2xl">
                 International School
               </span>
@@ -85,11 +83,15 @@ export const HeroSection = () => {
               through play-based learning.
             </p>
 
-            {/* Yellow Button - VISIBLE always */}
+            {/* Yellow Button */}
             <div className="mt-5 flex justify-center">
+              {/* Added z-index to button just in case */}
               <Button
-                onClick={() => navigate("/apply-now")}
-                className="px-6 sm:px-7 py-3 rounded-xl bg-[#FACC15] text-black hover:bg-[#FACC15]/90 shadow-xl border-none"
+                onClick={(e) => {
+                    e.stopPropagation(); // Prevents bubbling issues
+                    navigate("/apply-now");
+                }}
+                className="relative z-30 px-6 sm:px-7 py-3 rounded-xl bg-[#FACC15] text-black hover:bg-[#FACC15]/90 shadow-xl border-none cursor-pointer"
               >
                 🚀 Start Your Child&apos;s Journey
               </Button>
@@ -98,7 +100,6 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Reduced motion */}
       <style>{`
         @media (prefers-reduced-motion: reduce) {
           #home video { display: none; }
