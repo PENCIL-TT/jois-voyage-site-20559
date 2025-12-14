@@ -1,4 +1,6 @@
-import { Music, Ship, Palette, Volleyball, Cookingpot } from "lucide-react";
+import React from "react";
+// FIX 1: Changed 'Cookingpot' to 'CookingPot' and removed unused 'Ship'
+import { Music, Palette, Volleyball, CookingPot } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export const ActivitiesSection = () => {
@@ -17,14 +19,16 @@ export const ActivitiesSection = () => {
       title: "Physical Education",
       desc: "Active play, yoga, and gross motor development help children build strength, balance, and a healthy relationship with movement.",
       icon: <Volleyball className="w-12 h-12 lg:w-14 lg:h-14" />,
-      image: "/physical education.jpg",
+      // Note: Ensure filename matches exactly (spaces in filenames are risky in URLs)
+      image: "/physical education.jpg", 
       color: "from-jois-green/60",
       link: "/physical-education",
     },
     {
       title: "Flameless Cooking",
       desc: "Hands-on culinary experiences teach measurement, following instructions, and nutrition—all while having delicious fun!",
-      icon: <Cookingpot className="w-12 h-12 lg:w-14 lg:h-14" />,
+      // FIX 1 (Usage): Updated component name
+      icon: <CookingPot className="w-12 h-12 lg:w-14 lg:h-14" />,
       image: "/Flameless Cooking.jpg",
       color: "from-jois-pink/60",
       link: "/flameless-cooking",
@@ -39,14 +43,26 @@ export const ActivitiesSection = () => {
     },
   ];
 
+  const handleNavigation = (link: string) => {
+    navigate(link);
+  };
+
   return (
     <section className="w-full min-h-screen flex items-center justify-center bg-background">
       <div className="w-full grid grid-cols-1 lg:grid-cols-4">
         {activities.map((item, i) => (
           <div
             key={i}
-            className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen cursor-pointer"
-            onClick={() => navigate(item.link)}
+            // FIX 2: Added accessibility roles for the clickable div
+            role="button"
+            tabIndex={0}
+            className="relative group overflow-hidden min-h-[60vh] lg:min-h-screen cursor-pointer focus:outline-none focus:ring-4 focus:ring-inset focus:ring-white/50"
+            onClick={() => handleNavigation(item.link)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                handleNavigation(item.link);
+              }
+            }}
           >
             <img
               src={item.image}
@@ -69,10 +85,11 @@ export const ActivitiesSection = () => {
             {/* Read More Button on Hover */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
               <button
-                className="bg-white text-slate-900 font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-slate-100 transition"
+                type="button"
+                className="bg-white text-slate-900 font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-slate-100 transition transform hover:scale-105"
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate(item.link);
+                  handleNavigation(item.link);
                 }}
               >
                 Read More →
