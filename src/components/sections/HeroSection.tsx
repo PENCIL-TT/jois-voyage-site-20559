@@ -1,23 +1,23 @@
 import React from "react";
-import { Button } from "@/components/ui/button";
+// 1. Remove Button import to avoid confusion/conflicts
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-// 1. Import Link from react-router-dom
 import { Link } from "react-router-dom"; 
 
 export const HeroSection = () => {
   const { ref, isVisible } = useScrollAnimation(0.1);
-  // We don't need 'useNavigate' anymore because we are using a real Link
 
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="home"
-      // FIX 2: Use min-h-[100dvh] to fix mobile browser address bar height issues
-      className="relative w-full min-h-[100dvh] overflow-hidden bg-black"
+      // FIX 1: 'isolation-isolate' creates a new stacking context for this section
+      // FIX 2: min-h-[100dvh] handles mobile address bars correctly
+      className="relative w-full min-h-[100dvh] overflow-hidden bg-black isolate"
     >
       {/* --- MOBILE VIDEO --- */}
       <video
-        className="block md:hidden absolute inset-0 w-full h-full object-cover z-0"
+        // FIX 3: z-[-1] forces video strictly BEHIND everything else in the DOM
+        className="block md:hidden absolute inset-0 w-full h-full object-cover z-[-1]"
         src="/herovideo3.mp4"
         autoPlay
         loop
@@ -30,7 +30,7 @@ export const HeroSection = () => {
 
       {/* --- DESKTOP VIDEO --- */}
       <video
-        className="hidden md:block absolute inset-0 w-full h-full object-cover z-0"
+        className="hidden md:block absolute inset-0 w-full h-full object-cover z-[-1]"
         src="/herovideo2.mp4"
         autoPlay
         loop
@@ -42,7 +42,7 @@ export const HeroSection = () => {
       />
 
       {/* Content Container */}
-      {/* FIX 3: pointer-events-none ensures this overlay doesn't block touches on mobile */}
+      {/* FIX 4: pointer-events-none on wrapper ensures touches pass through empty space */}
       <div className="absolute inset-0 z-20 flex justify-center items-end pointer-events-none">
         <div
           className={`w-full max-w-2xl px-4 sm:px-6 pb-32 md:pb-14 transition-all duration-700 ${
@@ -50,7 +50,7 @@ export const HeroSection = () => {
           }`}
         >
           {/* Blue Box */}
-          {/* FIX 4: pointer-events-auto re-enables clicking for this specific box */}
+          {/* FIX 5: pointer-events-auto re-enables touches for the content box */}
           <div className="pointer-events-auto p-5 sm:p-6 md:p-7 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white text-center">
             
             <p className="hidden md:inline-block rounded-full px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 ring-1 ring-white/30 mb-3">
@@ -79,22 +79,21 @@ export const HeroSection = () => {
               through play-based learning.
             </p>
 
-            <div className="mt-5 flex justify-center">
-              {/* --- CRITICAL FIX START --- */}
-              {/* By using 'asChild', the Button component renders the <Link> inside it 
-                 as the root element. This creates a real <a> tag in the DOM.
-                 Real links are much more reliable on mobile than JS onClick events.
+            {/* --- BUTTON FIX START --- */}
+            <div className="mt-5 flex justify-center relative z-50">
+              {/* Using a direct <Link> instead of <Button> component.
+                  This eliminates any JavaScript event bubbling issues.
               */}
-              <Button
-                asChild
-                className="px-6 sm:px-7 py-3 rounded-xl bg-[#FACC15] text-black hover:bg-[#FACC15]/90 shadow-xl border-none cursor-pointer z-30 relative"
+              <Link
+                to="/apply-now"
+                // 'touch-action-manipulation' disables double-tap-zoom delay on mobile
+                // 'cursor-pointer' ensures mobile browsers treat it as a clickable link
+                className="inline-flex items-center justify-center px-6 sm:px-7 py-3 rounded-xl bg-[#FACC15] text-black hover:bg-[#FACC15]/90 shadow-xl font-medium transition-colors touch-manipulation cursor-pointer select-none"
               >
-                <Link to="/apply-now">
-                  🚀 Start Your Child&apos;s Journey
-                </Link>
-              </Button>
-              {/* --- CRITICAL FIX END --- */}
+                🚀 Start Your Child&apos;s Journey
+              </Link>
             </div>
+            {/* --- BUTTON FIX END --- */}
           </div>
         </div>
       </div>
