@@ -1,4 +1,4 @@
-import { Music, Ship, Palette } from "lucide-react";
+import { Music, Ship, Palette, volleyball, cooking-pot } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export const ActivitiesSection = () => {
@@ -16,7 +16,7 @@ export const ActivitiesSection = () => {
     {
       title: "Physical Education",
       desc: "Active play, yoga, and gross motor development help children build strength, balance, and a healthy relationship with movement.",
-      icon: <Ship className="w-12 h-12 lg:w-14 lg:h-14" />,
+      icon: <volleyball className="w-12 h-12 lg:w-14 lg:h-14" />,
       image: "/physical education.jpg",
       color: "from-jois-green/60",
       link: "/physical-education",
@@ -24,7 +24,7 @@ export const ActivitiesSection = () => {
     {
       title: "Flameless Cooking",
       desc: "Hands-on culinary experiences teach measurement, following instructions, and nutrition—all while having delicious fun!",
-      icon: <div className="text-4xl lg:text-5xl">👨‍🍳</div>,
+      icon: <cooking-pot className="w-12 h-12 lg:w-14 lg:h-14" />,
       image: "/Flameless Cooking.jpg",
       color: "from-jois-pink/60",
       link: "/flameless-cooking",
