@@ -1,4 +1,4 @@
-import { Music, Ship, Palette, volleyball, cooking-pot } from "lucide-react";
+import { Music, Ship, Palette, volleyball, cookingpot } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export const ActivitiesSection = () => {
@@ -24,7 +24,7 @@ export const ActivitiesSection = () => {
     {
       title: "Flameless Cooking",
       desc: "Hands-on culinary experiences teach measurement, following instructions, and nutrition—all while having delicious fun!",
-      icon: <cooking-pot className="w-12 h-12 lg:w-14 lg:h-14" />,
+      icon: <cookingpot className="w-12 h-12 lg:w-14 lg:h-14" />,
       image: "/Flameless Cooking.jpg",
       color: "from-jois-pink/60",
       link: "/flameless-cooking",
