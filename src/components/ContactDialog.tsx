@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface ContactDialogProps {
   open: boolean;
@@ -50,11 +50,23 @@ export const ContactDialog = ({ open, onOpenChange }: ContactDialogProps) => {
       setSuccess(true);
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (error) {
-      alert("Something went wrong. Try again.");
+      alert("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
+  // ✅ AUTO CLOSE AFTER 3 SECONDS
+  useEffect(() => {
+    if (success) {
+      const timer = setTimeout(() => {
+        setSuccess(false);
+        onOpenChange(false);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [success, onOpenChange]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -68,24 +80,19 @@ export const ContactDialog = ({ open, onOpenChange }: ContactDialogProps) => {
           </DialogDescription>
         </DialogHeader>
 
-        {/* ✅ SUCCESS MESSAGE */}
+        {/* ✅ THANK YOU MESSAGE */}
         {success ? (
           <div className="py-10 text-center space-y-3">
             <h3 className="text-xl font-semibold text-green-600">
-              ✅ Form Submitted Successfully
+              ✅ Thank You!
             </h3>
             <p className="text-muted-foreground">
-              Thank you! We will contact you soon.
+              Your message has been sent successfully.  
+              We will contact you shortly.
             </p>
-            <Button
-              className="mt-4"
-              onClick={() => {
-                setSuccess(false);
-                onOpenChange(false);
-              }}
-            >
-              Close
-            </Button>
+            <p className="text-sm text-muted-foreground">
+              This window will close automatically…
+            </p>
           </div>
         ) : (
           /* FORM */
@@ -150,7 +157,7 @@ export const ContactDialog = ({ open, onOpenChange }: ContactDialogProps) => {
               <Button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-jois-blue text-white"
+                className="flex-1 bg-jois-blue hover:bg-jois-blue/90 text-white"
               >
                 {loading ? "Sending..." : "Send Message"}
               </Button>
