@@ -15,36 +15,46 @@ interface ContactDialogProps {
 export const ContactDialog = ({ open, onOpenChange }: ContactDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
-        <DialogHeader>
-          <DialogTitle className="text-2xl font-heading">
+      <DialogContent className="sm:max-w-[520px] rounded-3xl px-8 py-10">
+        <DialogHeader className="text-center space-y-2">
+          <DialogTitle className="text-3xl font-heading font-bold">
             Contact Us
           </DialogTitle>
-          <DialogDescription>
-            Reach out to us using the details below.
+          <DialogDescription className="text-base text-muted-foreground">
+            Reach out to us using the details below
           </DialogDescription>
         </DialogHeader>
 
-        {/* CONTACT DETAILS ONLY */}
-        <div className="mt-6 space-y-5">
-          <div className="flex items-start gap-3">
-            <MapPin className="h-5 w-5 text-jois-blue mt-1" />
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              1/13, MR Radha Street, Pudupakkam, OMR Near SIPCOT Siruseri, <br />
+        {/* CONTACT DETAILS */}
+        <div className="mt-8 space-y-6 text-center">
+          {/* ADDRESS */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 flex items-center justify-center shadow-md">
+              <MapPin className="h-6 w-6 text-white" />
+            </div>
+            <p className="text-sm leading-relaxed text-muted-foreground max-w-sm">
+              1/13, MR Radha Street, Pudupakkam, <br />
+              OMR Near SIPCOT Siruseri, <br />
               Chennai – 603103
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Phone className="h-5 w-5 text-jois-blue" />
+          {/* PHONE */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-400 flex items-center justify-center shadow-md">
+              <Phone className="h-6 w-6 text-white" />
+            </div>
             <div className="text-sm text-muted-foreground">
               <p>+91 99404 55190</p>
               <p>+91 99404 55580</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Mail className="h-5 w-5 text-jois-blue" />
+          {/* EMAIL */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-400 flex items-center justify-center shadow-md">
+              <Mail className="h-6 w-6 text-white" />
+            </div>
             <p className="text-sm text-muted-foreground">
               admin@joischools.com
             </p>
