@@ -43,38 +43,15 @@ export const ClosingSection = () => {
   };
 
   const socialLinks = [
-    { 
-      icon: Facebook, 
-      label: "Facebook", 
-      href: "https://www.facebook.com/jois.chennai" 
-    },
-    { 
-      icon: Instagram, 
-      label: "Instagram", 
-      href: "https://www.instagram.com/joischennai/" 
-    },
-    { 
-      icon: Linkedin, 
-      label: "LinkedIn", 
-      href: "https://www.linkedin.com/company/junior-odyssey-international-school/" 
-    },
-    { 
-      icon: Twitter, 
-      label: "X (Twitter)", 
-      href: "https://x.com/Joischennai" 
-    },
-    { 
-      icon: Youtube, 
-      label: "YouTube", 
-      href: "https://www.youtube.com/@JoisChennai" 
-    },
+    { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/jois.chennai" },
+    { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/joischennai/" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/company/junior-odyssey-international-school/" },
+    { icon: Twitter, label: "X (Twitter)", href: "https://x.com/Joischennai" },
+    { icon: Youtube, label: "YouTube", href: "https://www.youtube.com/@JoisChennai" },
   ];
 
   return (
-    <section
-      ref={ref}
-      className="relative w-full bg-white text-black overflow-hidden"
-    >
+    <section ref={ref} className="relative w-full bg-white text-black overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
         <div
@@ -86,14 +63,13 @@ export const ClosingSection = () => {
         />
       </div>
 
-      {/* FINAL BOTTOM IMAGE */}
+      {/* Bottom Image */}
       <img
         src="/final-bottom.png"
         alt=""
         className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none z-0"
       />
 
-      {/* CONTENT – NO BORDER */}
       <div className="relative z-10">
         <div
           className={`max-w-6xl mx-auto px-6 lg:px-12 py-14 transition-all duration-700 ${
@@ -104,7 +80,7 @@ export const ClosingSection = () => {
             {/* ABOUT */}
             <div className="space-y-3">
               <img src={logo} alt="JOIS Logo" className="h-12 w-auto mb-2" />
-              <h4 className="font-heading text-lg font-bold">About JOIS</h4>
+              <h4 className="text-lg font-bold">About JOIS</h4>
               <p className="text-sm text-slate-700">
                 Junior Odyssey International School fosters early excellence through play, inquiry, and care.
               </p>
@@ -118,10 +94,9 @@ export const ClosingSection = () => {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-8 h-8 bg-white border border-slate-300 hover:border-slate-500 rounded-md flex items-center justify-center transition-colors group"
-                      aria-label={s.label}
+                      className="w-8 h-8 border border-slate-300 rounded-md flex items-center justify-center hover:border-slate-500 transition"
                     >
-                      <Icon className="w-4 h-4 text-slate-600 group-hover:text-black transition-colors" />
+                      <Icon className="w-4 h-4 text-slate-600 hover:text-black" />
                     </a>
                   );
                 })}
@@ -130,7 +105,7 @@ export const ClosingSection = () => {
 
             {/* QUICK LINKS */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3">Quick Links</h4>
+              <h4 className="text-lg font-bold mb-3">Quick Links</h4>
               <ul className="space-y-2">
                 {[
                   ["hero", "Home"],
@@ -142,7 +117,7 @@ export const ClosingSection = () => {
                   <li key={id}>
                     <button
                       onClick={() => handleNavClick(id)}
-                      className="text-sm text-slate-700 hover:text-black transition-colors text-left"
+                      className="text-sm text-slate-700 hover:text-black"
                     >
                       {label}
                     </button>
@@ -151,57 +126,54 @@ export const ClosingSection = () => {
               </ul>
             </div>
 
-            {/* CONTACT INFO */}
+            {/* CONTACT INFO – UPDATED */}
             <div>
-              <h4 className="font-heading text-lg font-bold mb-3">Contact Us</h4>
-              <ul className="space-y-3 text-slate-700 text-sm">
-                <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-0.5 text-black" />
-                  Pudupakkam, Chennai – 603103
+              <h4 className="text-lg font-bold mb-3">Contact Us</h4>
+              <ul className="space-y-3 text-sm text-slate-700">
+                <li className="flex gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5" />
+                  <span>
+                    1/13, MR Radha Street, Pudupakkam, OMR Near SIPCOT Siruseri,
+                    Chennai – 603103
+                  </span>
                 </li>
 
-                <li className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 mt-0.5 text-black" />
-                  <a
-                    href="tel:+918012345678"
-                    className="hover:text-black underline-offset-2 hover:underline"
-                  >
-                    +91 80 1234 5678
-                  </a>
+                <li className="flex gap-2">
+                  <Phone className="w-4 h-4 mt-0.5" />
+                  <div className="flex flex-col">
+                    <a href="tel:+919940455190" className="hover:underline">
+                      +91 99404 55190
+                    </a>
+                    <a href="tel:+919940455580" className="hover:underline">
+                      +91 99404 55580
+                    </a>
+                  </div>
                 </li>
 
-                <li className="flex items-start gap-2">
-                  <Mail className="w-4 h-4 mt-0.5 text-black" />
+                <li className="flex gap-2">
+                  <Mail className="w-4 h-4 mt-0.5" />
                   <a
-                    href="mailto:admissions@jois.edu"
-                    className="hover:text-black underline-offset-2 hover:underline"
+                    href="mailto:admin@joischools.com"
+                    className="hover:underline"
                   >
-                    admissions@jois.edu
+                    admin@joischools.com
                   </a>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* BOTTOM BAR – WHITE TEXT, NO BORDER */}
+          {/* BOTTOM BAR */}
           <div className="mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
             <p className="text-xs text-white">
               © 2024 Junior Odyssey International School. All rights reserved.
             </p>
 
-            <div className="flex flex-wrap gap-4 text-xs">
-              <a href="#" className="text-white hover:text-white transition-colors">
-                Privacy
-              </a>
-              <a href="#" className="text-white hover:text-white transition-colors">
-                Terms
-              </a>
-              <a href="#" className="text-white hover:text-white transition-colors">
-                Cookies
-              </a>
-              <a href="#" className="text-white hover:text-white transition-colors">
-                Sitemap
-              </a>
+            <div className="flex gap-4 text-xs text-white">
+              <a href="#">Privacy</a>
+              <a href="#">Terms</a>
+              <a href="#">Cookies</a>
+              <a href="#">Sitemap</a>
             </div>
           </div>
         </div>
