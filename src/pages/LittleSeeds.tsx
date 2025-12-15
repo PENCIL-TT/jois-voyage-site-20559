@@ -46,7 +46,7 @@ const LittleSeeds = () => {
 
           <div className="relative z-10 max-w-5xl w-full">
             <Button
-              onClick={() => navigate("/#programs")}
+              onClick={() => navigate("/#Programs")}
               variant="outline"
               className="mb-8 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
