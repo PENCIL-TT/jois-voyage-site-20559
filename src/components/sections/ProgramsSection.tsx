@@ -55,7 +55,7 @@ export const ProgramsSection = () => {
     },
   ];
 
-  // ✅ Works with Vite, CRA, and production builds
+  // ✅ Works in dev + production
   const bgUrl = `${import.meta.env.BASE_URL}teacher-bg.jpg`;
 
   return (
@@ -63,19 +63,19 @@ export const ProgramsSection = () => {
       id="programs"
       className="relative w-full min-h-screen scroll-mt-24 flex items-center justify-center p-6 lg:p-16 pt-20 lg:pt-24 overflow-hidden"
     >
-      {/* ✅ Background image without blur */}
+      {/* Background */}
       <div className="absolute inset-0 -z-10">
         <div
           className="absolute inset-0 bg-center bg-cover"
           style={{ backgroundImage: `url(${bgUrl})` }}
         />
-        {/* Simple translucent white overlay (no blur) */}
         <div className="absolute inset-0 bg-white/40" />
       </div>
 
       <FloatingObjects />
 
       <div className="relative z-10 max-w-7xl w-full">
+        {/* Heading */}
         <div className="text-center mb-12 lg:mb-16">
           <div className="inline-block mb-4 text-6xl lg:text-8xl animate-float">
             🎒
@@ -93,7 +93,9 @@ export const ProgramsSection = () => {
           {programs.map((program, index) => (
             <Card
               key={index}
-              onClick={() => navigate(program.route)}
+              onClick={() =>
+                navigate(program.route, { state: { fromPrograms: true } })
+              }
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
               className={`
@@ -120,12 +122,15 @@ export const ProgramsSection = () => {
                 >
                   {program.emoji}
                 </div>
+
                 <h3 className="font-heading text-xl lg:text-2xl font-bold drop-shadow-md">
                   {program.title}
                 </h3>
+
                 <p className="font-body text-xs lg:text-sm opacity-90 font-semibold">
                   {program.age}
                 </p>
+
                 <p className="font-body text-sm lg:text-base opacity-95 leading-relaxed mb-4">
                   {program.description}
                 </p>
@@ -152,7 +157,9 @@ export const ProgramsSection = () => {
                 <Button
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigate(program.route);
+                    navigate(program.route, {
+                      state: { fromPrograms: true },
+                    });
                   }}
                   className="bg-white/90 text-gray-800 hover:bg-white hover:scale-105 transition-all duration-300 w-full font-bold"
                 >
@@ -160,14 +167,14 @@ export const ProgramsSection = () => {
                 </Button>
               </div>
 
-              {/* Decorative Lights */}
-              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
-              <div className="absolute -top-4 -right-4 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+              {/* Decorative lights */}
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-white/10 rounded-full blur-xl" />
             </Card>
           ))}
         </div>
 
-        {/* Closing Tagline */}
+        {/* Footer tagline */}
         <div className="mt-12 text-center">
           <div className="inline-flex items-center gap-2 text-xl lg:text-2xl font-body text-foreground/70 bg-white/80 px-6 py-3 rounded-full shadow-lg">
             <span className="animate-pulse">🌈</span>
