@@ -60,7 +60,8 @@ const FutureMakers = () => {
           <div className="relative z-10 max-w-5xl w-full">
             {/* ✅ UPDATED BACK BUTTON */}
             <Button
-              onClick={handleBack}
+              onClick={() => navigate("/", { state: { scrollTo: "programs" } })}
+
               variant="outline"
               className="mb-8 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
