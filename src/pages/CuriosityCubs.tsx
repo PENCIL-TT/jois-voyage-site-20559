@@ -1,13 +1,12 @@
 import { Header } from "@/components/layout/Header";
 import { FloatingObjects } from "@/components/sections/FloatingObjects";
 import { Button } from "@/components/ui/button";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const CuriosityCubs = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
@@ -30,15 +29,6 @@ const CuriosityCubs = () => {
     };
   }, []);
 
-  // ✅ SAME BACK LOGIC AS LITTLE SEEDS
-  const handleBack = () => {
-    if (location.state?.fromPrograms) {
-      navigate("/", { state: { scrollTo: "programs" } });
-    } else {
-      navigate(-1);
-    }
-  };
-
   return (
     <>
       <Header scrollProgress={scrollProgress} />
@@ -52,15 +42,15 @@ const CuriosityCubs = () => {
             backgroundPosition: "center",
           }}
         >
-          {/* Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-yellow-900/40 via-yellow-500/20 to-transparent" />
-
           <FloatingObjects />
 
           <div className="relative z-10 max-w-5xl w-full">
-            {/* ✅ UPDATED BACK BUTTON */}
+            {/* ✅ FORCE REDIRECT TO PROGRAMS */}
             <Button
-              onClick={handleBack}
+              onClick={() =>
+                navigate("/", { state: { scrollTo: "programs" } })
+              }
               variant="outline"
               className="mb-8 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
@@ -90,16 +80,16 @@ const CuriosityCubs = () => {
               <div className="space-y-6 text-foreground/80">
                 <p className="font-body text-lg lg:text-xl leading-relaxed">
                   As children grow, they are eager to express themselves, form
-                  friendships, and explore the world around them. Curiosity Cubs
-                  offers a stimulating environment that balances play and
-                  discovery, encouraging language development, creativity, and
-                  social skills.
+                  friendships, and explore the world around them. Pre-KG offers
+                  a stimulating environment that balances play and discovery,
+                  encouraging language development, creativity, and social
+                  skills.
                 </p>
 
                 <p className="font-body text-lg lg:text-xl leading-relaxed">
                   Through stories, art, imaginative play, and early
                   problem-solving activities, children begin to make sense of
-                  their world while building independence.
+                  their world while learning independence.
                 </p>
 
                 {/* Key Focus Areas */}
@@ -133,7 +123,7 @@ const CuriosityCubs = () => {
 
                 <div className="bg-gradient-to-r from-yellow-400/20 to-yellow-500/20 rounded-2xl p-6 mt-8">
                   <p className="font-body text-lg lg:text-xl text-center font-semibold text-foreground">
-                    This stage gently prepares children for structured learning
+                    This stage gently prepares them for more structured learning
                     ahead.
                   </p>
                 </div>
