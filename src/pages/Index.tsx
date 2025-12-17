@@ -39,15 +39,16 @@ const Index = () => {
     };
   }, []);
 
-  /* ✅ HANDLE BACK REDIRECT FROM PROGRAM PAGES */
+  /* ✅ HANDLE PROGRAM PAGE REDIRECT */
   useEffect(() => {
-    if (location.state?.fromPrograms) {
+    if (location.state?.scrollTo === "programs") {
       setTimeout(() => {
         const el = document.getElementById("programs");
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 120);
+        el?.scrollIntoView({ behavior: "smooth" });
+
+        // ✅ clear state to prevent re-scroll on refresh
+        window.history.replaceState({}, document.title);
+      }, 150);
     }
   }, [location.state]);
 
@@ -58,7 +59,6 @@ const Index = () => {
 
   return (
     <>
-      {/* ✅ Header stays exactly the same */}
       <Header scrollProgress={scrollProgress} />
 
       <main className="pt-16 lg:pt-20 space-y-0">
@@ -67,7 +67,7 @@ const Index = () => {
         <VisionMissionSection />
         <ShipSection />
 
-        {/* ✅ IMPORTANT: Programs anchor */}
+        {/* ✅ PROGRAMS ANCHOR */}
         <section id="programs" className="scroll-mt-24 lg:scroll-mt-28">
           <ProgramsSection />
         </section>
