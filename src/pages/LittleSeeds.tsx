@@ -48,11 +48,11 @@ const LittleSeeds = () => {
           <FloatingObjects />
 
           <div className="relative z-10 max-w-5xl w-full">
-            {/* ✅ BACK BUTTON FIX */}
+            {/* ✅ FIXED BACK BUTTON */}
             <Button
-              onClick={() => {
-                navigate("/", { state: { fromPrograms: true } });
-              }}
+              onClick={() =>
+                navigate("/", { state: { scrollTo: "programs" } })
+              }
               variant="outline"
               className="mb-8 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
