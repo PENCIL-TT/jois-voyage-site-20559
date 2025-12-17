@@ -16,25 +16,22 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // If we are on the founders page (or any other page), we might not want transparent header
-  // logic can remain, but scrollProgress acts on the current window scroll
-  const isAtHero = scrollProgress < 8 && location.pathname === "/";
+  /* ❌ Hero transparency REMOVED */
+  const isAtHero = false;
 
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
 
-    // ✅ Special handling for Founder: Redirect to /founders path
     if (sectionId === "founder") {
       navigate("/founders");
       return;
     }
 
-      if (sectionId === "careers") {
+    if (sectionId === "careers") {
       navigate("/careers");
       return;
     }
 
-    // Default handling for other sections (Scroll)
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
@@ -49,14 +46,11 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header
-      className={`
-        fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 border-b
-        ${isAtHero 
-          ? "bg-transparent border-transparent text-white" 
-          : "bg-white border-gray-200 shadow-sm text-black"
-        }
-      `}
-      style={{ backgroundColor: isAtHero ? "transparent" : "white" }}
+      className="
+        fixed top-0 left-0 right-0 z-50
+        backdrop-blur-md transition-all duration-300
+        bg-white border-b border-gray-200 shadow-sm text-black
+      "
     >
       {/* Scroll progress bar */}
       <div
@@ -65,7 +59,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
       />
 
       <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
-
         {/* Logo */}
         <div
           className="flex items-center gap-3 cursor-pointer"
@@ -74,17 +67,12 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           <img src={logo} alt="JOIS Logo" className="h-10 lg:h-14 w-auto" />
 
           <div className="hidden sm:block">
-            <h1
-              className={`
-                font-heading text-lg lg:text-xl font-bold leading-tight
-                ${isAtHero ? "text-white" : "text-black"}
-              `}
-            >
+            <h1 className="font-heading text-lg lg:text-xl font-bold leading-tight text-black">
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
 
-            <p className={`text-xs ${isAtHero ? "text-white/80" : "text-gray-600"}`}>
+            <p className="text-xs text-gray-600">
               International School
             </p>
           </div>
@@ -98,46 +86,34 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             ["programs", "Programs"],
             ["curriculum", "Curriculum"],
             ["schedule", "Schedule"],
-            ["founder", "Founder"], // Will trigger route change now
+            ["founder", "Founder"],
             ["careers", "Careers"],
           ].map(([id, label]) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className={`
-                font-body text-sm lg:text-base transition-all duration-300 hover:scale-110
-                ${isAtHero ? "text-white hover:text-white/70" : "text-black hover:text-jois-blue"}
-              `}
+              className="
+                font-body text-sm lg:text-base transition-all duration-300
+                hover:scale-110 text-black hover:text-jois-blue
+              "
             >
               {label}
             </button>
           ))}
         </nav>
 
-        {/* Desktop Buttons: Apply Now + Contact Us */}
+        {/* Desktop Buttons */}
         <div className="hidden lg:flex items-center gap-4">
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className={`
-              px-5 py-2 font-semibold transition duration-300
-              ${isAtHero 
-                ? "bg-jois-green text-white hover:bg-jois-green/90" 
-                : "bg-jois-pink text-white hover:bg-jois-pink/90"
-              }
-            `}
+            className="px-5 py-2 font-semibold bg-jois-pink text-white hover:bg-jois-pink/90"
           >
             Apply Now
           </Button>
 
           <Button
             onClick={() => setIsContactOpen(true)}
-            className={`
-              px-5 py-2 font-semibold transition duration-300
-              ${isAtHero 
-                ? "bg-white text-black hover:bg-white/90" 
-                : "bg-jois-blue text-white hover:bg-jois-blue/90"
-              }
-            `}
+            className="px-5 py-2 font-semibold bg-jois-blue text-white hover:bg-jois-blue/90"
           >
             Contact Us
           </Button>
@@ -147,11 +123,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         <div className="flex items-center lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={isAtHero ? "text-white" : "text-black"}
-              >
+              <Button variant="ghost" size="icon" className="text-black">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
@@ -164,7 +136,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   ["programs", "Programs"],
                   ["curriculum", "Curriculum"],
                   ["schedule", "Schedule"],
-                  ["founder", "Founder"], // Will trigger route change now
+                  ["founder", "Founder"],
                   ["careers", "Careers"],
                 ].map(([id, label]) => (
                   <button
@@ -176,7 +148,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   </button>
                 ))}
 
-                {/* Apply Now (Mobile) */}
                 <Button
                   onClick={() => {
                     window.open("https://forms.gle/mPA5d7kh89iwaPTw8", "_blank");
@@ -187,7 +158,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   Apply Now
                 </Button>
 
-                {/* Contact Us (Mobile) */}
                 <Button
                   onClick={() => {
                     setIsContactOpen(true);
