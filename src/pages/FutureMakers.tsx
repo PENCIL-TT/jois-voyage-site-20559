@@ -1,13 +1,12 @@
 import { Header } from "@/components/layout/Header";
 import { FloatingObjects } from "@/components/sections/FloatingObjects";
 import { Button } from "@/components/ui/button";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const FutureMakers = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
@@ -30,15 +29,6 @@ const FutureMakers = () => {
     };
   }, []);
 
-  // ✅ SAME BACK LOGIC AS OTHER PROGRAM PAGES
-  const handleBack = () => {
-    if (location.state?.fromPrograms) {
-      navigate("/", { state: { scrollTo: "programs" } });
-    } else {
-      navigate(-1);
-    }
-  };
-
   return (
     <>
       <Header scrollProgress={scrollProgress} />
@@ -58,10 +48,11 @@ const FutureMakers = () => {
           <FloatingObjects />
 
           <div className="relative z-10 max-w-5xl w-full">
-            {/* ✅ UPDATED BACK BUTTON */}
+            {/* ✅ FORCE REDIRECT TO PROGRAMS */}
             <Button
-              onClick={() => navigate("/", { state: { scrollTo: "programs" } })}
-
+              onClick={() =>
+                navigate("/", { state: { scrollTo: "programs" } })
+              }
               variant="outline"
               className="mb-8 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
@@ -148,4 +139,3 @@ const FutureMakers = () => {
 };
 
 export default FutureMakers;
-
