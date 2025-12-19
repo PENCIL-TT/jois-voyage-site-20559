@@ -18,6 +18,8 @@ import ArtCraft from "./pages/ArtCraft";
 import Admission from "./pages/Admission";
 import Careers from "./pages/Careers";
 import EventLanding from "./pages/EventLanding";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -52,6 +54,9 @@ const App = () => (
           <Route path="/apply-now" element={<Admission />} />
           <Route path="/eventlanding" element={<EventLanding />} />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+         
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
