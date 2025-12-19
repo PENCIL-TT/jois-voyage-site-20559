@@ -170,8 +170,8 @@ export const ClosingSection = () => {
             </p>
 
             <div className="flex gap-4 text-xs text-white">
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms & Conditions</a>
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/terms-and-conditions">Terms & Conditions</a>
             </div>
           </div>
         </div>
