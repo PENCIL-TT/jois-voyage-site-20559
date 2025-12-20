@@ -151,4 +151,3 @@ export const ScheduleSection = () => {
 };
 
 export default ScheduleSection;
-
