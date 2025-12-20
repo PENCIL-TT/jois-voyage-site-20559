@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
 import logo from "@/assets/jois-logo.png";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ContactDialog } from "@/components/ContactDialog";
@@ -12,8 +14,11 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleNavClick = (sectionId: string) => {
+    setIsMenuOpen(false);
+
     if (sectionId === "founder") return navigate("/founders");
     if (sectionId === "careers") return navigate("/careers");
 
@@ -27,6 +32,16 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     }
   };
 
+  const navItems = [
+    ["hero", "Home"],
+    ["about", "About"],
+    ["programs", "Programs"],
+    ["curriculum", "Curriculum"],
+    ["schedule", "Schedule"],
+    ["founder", "Founder"],
+    ["careers", "Careers"],
+  ];
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
       {/* Scroll progress */}
@@ -35,11 +50,11 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center gap-4">
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
 
         {/* LOGO */}
         <div
-          className="flex items-center gap-2 cursor-pointer shrink-0"
+          className="flex items-center gap-2 cursor-pointer"
           onClick={() => navigate("/")}
         >
           <img src={logo} alt="JOIS Logo" className="h-10 w-auto" />
@@ -52,30 +67,22 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </div>
         </div>
 
-        {/* NAV LINKS (ALWAYS VISIBLE) */}
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 flex-1">
-          {[
-            ["hero", "Home"],
-            ["about", "About"],
-            ["programs", "Programs"],
-            ["curriculum", "Curriculum"],
-            ["schedule", "Schedule"],
-            ["founder", "Founder"],
-            ["careers", "Careers"],
-          ].map(([id, label]) => (
+        {/* INLINE MENU → ONLY XL */}
+        <nav className="hidden xl:flex items-center gap-6">
+          {navItems.map(([id, label]) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className="text-sm md:text-base font-medium hover:text-jois-blue transition"
+              className="text-base font-medium hover:text-jois-blue transition"
             >
               {label}
             </button>
           ))}
         </nav>
 
-        {/* BUTTONS */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Apply → mobile + xl only */}
+        {/* RIGHT SIDE BUTTONS */}
+        <div className="flex items-center gap-2">
+          {/* Apply → mobile + xl */}
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
             className="bg-jois-pink text-white h-9 px-4 lg:hidden xl:flex"
@@ -90,6 +97,31 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           >
             Contact Us
           </Button>
+
+          {/* HAMBURGER → mobile + tablet */}
+          <div className="xl:hidden">
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+
+              <SheetContent side="right" className="w-[280px]">
+                <nav className="flex flex-col gap-5 mt-8">
+                  {navItems.map(([id, label]) => (
+                    <button
+                      key={id}
+                      onClick={() => handleNavClick(id)}
+                      className="text-lg text-left hover:text-jois-blue"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
 
