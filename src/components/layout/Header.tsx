@@ -44,7 +44,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
-      {/* Scroll progress */}
+      {/* Scroll Progress Bar */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
         style={{ width: `${scrollProgress}%` }}
@@ -80,9 +80,10 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* RIGHT SIDE BUTTONS */}
+        {/* RIGHT SIDE BUTTONS + HAMBURGER */}
         <div className="flex items-center gap-2">
-          {/* Apply → mobile + xl */}
+
+          {/* APPLY → Mobile + XL only */}
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
             className="bg-jois-pink text-white h-9 px-4 lg:hidden xl:flex"
@@ -90,7 +91,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             Apply Now
           </Button>
 
-          {/* Contact → all sizes */}
+          {/* CONTACT → All sizes */}
           <Button
             onClick={() => setIsContactOpen(true)}
             className="bg-jois-blue text-white h-9 px-4"
@@ -98,7 +99,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             Contact Us
           </Button>
 
-          {/* HAMBURGER → mobile + tablet */}
+          {/* HAMBURGER → Mobile + Tablet + Small Laptop */}
           <div className="xl:hidden">
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
