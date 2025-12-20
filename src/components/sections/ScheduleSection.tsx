@@ -96,20 +96,20 @@ export const ScheduleSection = () => {
             className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
             style={{ minHeight: "260px" }}
           >
-            {/* Background image — desktop only & shifted left for medium screens */}
-            <div className="absolute inset-0 hidden lg:block">
+            {/* Background image — ONLY XL (>=1280px) */}
+            <div className="absolute inset-0 hidden xl:block">
               <img
                 src={item.img}
                 alt=""
                 className="w-full h-full object-cover object-left brightness-110 contrast-110"
                 loading={idx > 1 ? "lazy" : "eager"}
               />
-              <div className="absolute inset-y-0 left-0 w-[64%] xl:w-[60%] bg-gradient-to-r from-white/95 via-white/85 to-transparent" />
+              <div className="absolute inset-y-0 left-0 w-[60%] bg-gradient-to-r from-white/95 via-white/85 to-transparent" />
             </div>
 
             {/* Text Content */}
             <div
-              className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-full lg:max-w-[64%] transition-all duration-700 ${
+              className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-full xl:max-w-[60%] transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
               style={{ transitionDelay: `${idx * 120}ms` }}
@@ -123,9 +123,9 @@ export const ScheduleSection = () => {
                 </div>
               </div>
 
-              {/* Info Row */}
-              <div className="flex flex-wrap items-center gap-3 mb-3">
-                <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 backdrop-blur text-gray-900 text-sm font-semibold shadow-sm">
+              {/* Time */}
+              <div className="flex items-center gap-3 mb-3">
+                <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-white/90 text-gray-900 text-sm font-semibold shadow-sm">
                   {item.time}
                 </span>
               </div>
@@ -139,12 +139,14 @@ export const ScheduleSection = () => {
         ))}
       </div>
 
-      {/* Decorative Image — desktop only */}
+      {/* Decorative image — ONLY XL (>=1280px) */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}6.png`}
-        alt="Decorative character"
+        alt=""
         aria-hidden="true"
-        className="hidden lg:block pointer-events-none select-none absolute left-[-20px] bottom-[-8px] w-40 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl"
+        className={`pointer-events-none select-none absolute hidden xl:block left-[-20px] bottom-[-8px] w-72 drop-shadow-xl
+          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+        `}
       />
     </section>
   );
