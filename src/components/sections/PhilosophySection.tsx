@@ -48,8 +48,8 @@ export const PhilosophySection = () => {
             <p>
               Every child is on a unique journey. The{" "}
               <strong>Homer Eduship Curriculum</strong> fosters curiosity,
-              confidence, and independence—helping children grow in mind, body, and
-              heart. Rooted in EYFS, adapted for India, and enriched with
+              confidence, and independence—helping children grow in mind, body,
+              and heart. Rooted in EYFS, adapted for India, and enriched with
               international standards, it celebrates both global relevance and
               national meaning.
             </p>
@@ -57,12 +57,12 @@ export const PhilosophySection = () => {
         </div>
       </div>
 
-      {/* Decorative character (7.png) — desktop only */}
+      {/* Decorative character — ONLY on large desktop */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}7.png`}
         alt=""
         aria-hidden="true"
-        className={`pointer-events-none select-none absolute hidden lg:block left-[-10px] bottom-[-6px] w-36 sm:w-44 md:w-56 lg:w-64 drop-shadow-xl
+        className={`pointer-events-none select-none absolute hidden xl:block left-[-10px] bottom-[-6px] w-64 drop-shadow-xl
           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
         `}
         style={{
