@@ -33,7 +33,7 @@ export const CurriculumSection = () => {
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 lg:px-0 xl:px-0 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[70%_30%] gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
           
-          {/* LEFT: Pink Box */}
+          {/* LEFT: Curriculum Content */}
           <div className="flex">
             <div
               className={`relative flex flex-col justify-start w-full p-6 md:p-8 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
@@ -57,10 +57,10 @@ export const CurriculumSection = () => {
                 </div>
               </div>
 
-              {/* Cards Grid */}
+              {/* Cards */}
               <div
                 className={[
-                  "relative z-10 grid gap-4 md:gap-4",
+                  "relative z-10 grid gap-4",
                   "[grid-template-columns:repeat(auto-fit,minmax(230px,1fr))]",
                 ].join(" ")}
               >
@@ -72,14 +72,12 @@ export const CurriculumSection = () => {
                     }`}
                     style={{ transitionDelay: `${index * 60}ms` }}
                   >
-                    {/* dotted corner */}
                     <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-30">
                       {Array.from({ length: 9 }).map((_, i) => (
                         <span key={i} className="h-[3px] w-[3px] rounded-full bg-slate-400/70" />
                       ))}
                     </div>
 
-                    {/* content */}
                     <div className="flex items-start gap-4">
                       <div className="relative shrink-0">
                         <div
@@ -87,7 +85,9 @@ export const CurriculumSection = () => {
                         >
                           <span className="text-xl md:text-2xl">{item.icon}</span>
                         </div>
-                        <span className="absolute -top-2 -right-2 text-base md:text-lg">{item.emoji}</span>
+                        <span className="absolute -top-2 -right-2 text-base md:text-lg">
+                          {item.emoji}
+                        </span>
                       </div>
 
                       <div className="min-w-0">
@@ -105,7 +105,7 @@ export const CurriculumSection = () => {
             </div>
           </div>
 
-          {/* RIGHT: Vertical Image */}
+          {/* RIGHT: Image */}
           <div className="flex">
             <div
               className={`relative w-full h-full overflow-hidden transition-all duration-700 delay-150 ${
@@ -116,21 +116,20 @@ export const CurriculumSection = () => {
                 src="/montesseri.png"
                 alt="Teacher with students"
                 className="w-full h-full object-cover"
-                onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
+                onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* Decorative image (5.png) — desktop only */}
+      {/* Decorative image — ONLY on large desktop */}
       <img
         src={`${import.meta.env?.BASE_URL ?? "/"}5.png`}
         alt=""
         aria-hidden="true"
-        className={`pointer-events-none select-none absolute hidden lg:block right-[-12px] bottom-[-10px] w-36 sm:w-44 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
+        className={`pointer-events-none select-none absolute hidden xl:block right-[-12px] bottom-[-10px] w-72 drop-shadow-xl
           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
         `}
         style={{
@@ -142,25 +141,25 @@ export const CurriculumSection = () => {
         }}
       />
 
-      {/* Local keyframes */}
+      {/* Animations */}
       <style>{`
         @keyframes c_drift {
-          0%   { transform: translateY(0) }
-          20%  { transform: translateY(-8px) }
-          50%  { transform: translateY(0) }
-          75%  { transform: translateY(-5px) }
+          0% { transform: translateY(0) }
+          20% { transform: translateY(-8px) }
+          50% { transform: translateY(0) }
+          75% { transform: translateY(-5px) }
           100% { transform: translateY(0) }
         }
         @keyframes c_sway {
-          0%   { rotate: 1.2deg }
-          25%  { rotate: -1.2deg }
-          50%  { rotate: 0.6deg }
-          75%  { rotate: -1.6deg }
+          0% { rotate: 1.2deg }
+          25% { rotate: -1.2deg }
+          50% { rotate: 0.6deg }
+          75% { rotate: -1.6deg }
           100% { rotate: 1.2deg }
         }
         @keyframes c_pulse {
           0%, 100% { scale: 1 }
-          50%      { scale: 1.022 }
+          50% { scale: 1.022 }
         }
       `}</style>
     </section>
