@@ -44,7 +44,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
-      {/* Scroll Progress Bar */}
+      {/* Scroll Progress */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
         style={{ width: `${scrollProgress}%` }}
@@ -80,49 +80,71 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* RIGHT SIDE BUTTONS + HAMBURGER */}
-        <div className="flex items-center gap-2">
-
-          {/* APPLY → Mobile + XL only */}
+        {/* DESKTOP BUTTONS → XL ONLY */}
+        <div className="hidden xl:flex items-center gap-3">
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className="bg-jois-pink text-white h-9 px-4 lg:hidden xl:flex"
+            className="bg-jois-pink text-white px-5 h-9"
           >
             Apply Now
           </Button>
 
-          {/* CONTACT → All sizes */}
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="bg-jois-blue text-white h-9 px-4"
+            className="bg-jois-blue text-white px-5 h-9"
           >
             Contact Us
           </Button>
+        </div>
 
-          {/* HAMBURGER → Mobile + Tablet + Small Laptop */}
-          <div className="xl:hidden">
-            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
+        {/* HAMBURGER → MOBILE + TABLET + SMALL LAPTOP */}
+        <div className="xl:hidden">
+          <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+
+            <SheetContent side="right" className="w-[300px]">
+              <nav className="flex flex-col gap-5 mt-8">
+                {navItems.map(([id, label]) => (
+                  <button
+                    key={id}
+                    onClick={() => handleNavClick(id)}
+                    className="text-lg text-left hover:text-jois-blue"
+                  >
+                    {label}
+                  </button>
+                ))}
+
+                {/* DIVIDER */}
+                <div className="h-px bg-gray-200 my-4" />
+
+                {/* APPLY NOW */}
+                <Button
+                  onClick={() => {
+                    window.open("/apply-now", "_blank");
+                    setIsMenuOpen(false);
+                  }}
+                  className="bg-jois-pink text-white font-bold"
+                >
+                  Apply Now
                 </Button>
-              </SheetTrigger>
 
-              <SheetContent side="right" className="w-[280px]">
-                <nav className="flex flex-col gap-5 mt-8">
-                  {navItems.map(([id, label]) => (
-                    <button
-                      key={id}
-                      onClick={() => handleNavClick(id)}
-                      className="text-lg text-left hover:text-jois-blue"
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
+                {/* CONTACT US */}
+                <Button
+                  onClick={() => {
+                    setIsContactOpen(true);
+                    setIsMenuOpen(false);
+                  }}
+                  className="bg-jois-blue text-white font-bold"
+                >
+                  Contact Us
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
 
