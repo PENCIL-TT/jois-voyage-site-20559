@@ -96,12 +96,12 @@ export const ScheduleSection = () => {
             className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
             style={{ minHeight: "260px" }}
           >
-            {/* === Background image — desktop only === */}
+            {/* Background image — desktop only & shifted left for medium screens */}
             <div className="absolute inset-0 hidden lg:block">
               <img
                 src={item.img}
                 alt=""
-                className="w-full h-full object-cover object-center brightness-110 contrast-110"
+                className="w-full h-full object-cover object-left brightness-110 contrast-110"
                 loading={idx > 1 ? "lazy" : "eager"}
               />
               <div className="absolute inset-y-0 left-0 w-[64%] xl:w-[60%] bg-gradient-to-r from-white/95 via-white/85 to-transparent" />
@@ -144,39 +144,11 @@ export const ScheduleSection = () => {
         src={`${import.meta.env?.BASE_URL ?? "/"}6.png`}
         alt="Decorative character"
         aria-hidden="true"
-        className={`pointer-events-none select-none absolute hidden lg:block left-[-12px] bottom-[-8px] w-40 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl
-          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
-        `}
-        style={{
-          animation:
-            "joisFloat 6.5s ease-in-out infinite, joisTilt 9s ease-in-out infinite",
-          transformOrigin: "60% 90%",
-          zIndex: 5,
-          transition: "opacity 600ms ease, transform 600ms ease",
-          transform: "scaleX(-1)",
-        }}
+        className="hidden lg:block pointer-events-none select-none absolute left-[-20px] bottom-[-8px] w-40 md:w-56 lg:w-64 xl:w-72 drop-shadow-xl"
       />
-
-      {/* Keyframes */}
-      <style>{`
-        @keyframes joisFloat {
-          0%   { transform: translateY(0px); }
-          25%  { transform: translateY(-8px); }
-          50%  { transform: translateY(0px); }
-          75%  { transform: translateY(-5px); }
-          100% { transform: translateY(0px); }
-        }
-        @keyframes joisTilt {
-          0%   { rotate: -2deg; }
-          20%  { rotate: 1.2deg; }
-          40%  { rotate: -1deg; }
-          60%  { rotate: 1.6deg; }
-          80%  { rotate: -0.6deg; }
-          100% { rotate: -2deg; }
-        }
-      `}</style>
     </section>
   );
 };
 
 export default ScheduleSection;
+
