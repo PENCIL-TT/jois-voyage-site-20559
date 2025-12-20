@@ -19,15 +19,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
 
-    if (sectionId === "founder") {
-      navigate("/founders");
-      return;
-    }
-
-    if (sectionId === "careers") {
-      navigate("/careers");
-      return;
-    }
+    if (sectionId === "founder") return navigate("/founders");
+    if (sectionId === "careers") return navigate("/careers");
 
     if (location.pathname !== "/") {
       navigate("/");
@@ -41,14 +34,14 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
-      {/* Scroll bar */}
+      {/* Scroll progress */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
         style={{ width: `${scrollProgress}%` }}
       />
 
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        
+
         {/* LOGO */}
         <div
           className="flex items-center gap-2 cursor-pointer"
@@ -65,7 +58,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </div>
         </div>
 
-        {/* DESKTOP MENU (ONLY XL+) */}
+        {/* DESKTOP MENU (XL ONLY) */}
         <nav className="hidden xl:flex items-center gap-6">
           {[
             ["hero", "Home"],
@@ -86,7 +79,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* DESKTOP BUTTONS (ONLY XL+) */}
+        {/* APPLY BUTTON → ONLY XL */}
         <div className="hidden xl:flex items-center gap-4">
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
@@ -103,7 +96,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </Button>
         </div>
 
-        {/* MOBILE / SMALL DESKTOP MENU */}
+        {/* MOBILE + SMALL DESKTOP MENU */}
         <div className="xl:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -132,13 +125,20 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   </button>
                 ))}
 
-                <Button className="mt-6 bg-jois-pink text-white">
+                {/* APPLY → MOBILE ONLY */}
+                <Button
+                  onClick={() => window.open("/apply-now", "_blank")}
+                  className="mt-6 bg-jois-pink text-white font-bold lg:hidden"
+                >
                   Apply Now
                 </Button>
 
                 <Button
-                  onClick={() => setIsContactOpen(true)}
-                  className="bg-jois-blue text-white"
+                  onClick={() => {
+                    setIsContactOpen(true);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="bg-jois-blue text-white font-bold"
                 >
                   Contact Us
                 </Button>
