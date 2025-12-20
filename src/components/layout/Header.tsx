@@ -16,9 +16,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  /* ❌ Hero transparency REMOVED */
-  const isAtHero = false;
-
   const handleNavClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
 
@@ -35,51 +32,41 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
       }, 100);
     } else {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header
-      className="
-        fixed top-0 left-0 right-0 z-50
-        backdrop-blur-md transition-all duration-300
-        bg-white border-b border-gray-200 shadow-sm text-black
-      "
-    >
-      {/* Scroll progress bar */}
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
+      {/* Scroll bar */}
       <div
-        className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-all duration-300"
+        className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="container mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
-        {/* Logo */}
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        
+        {/* LOGO */}
         <div
-          className="flex items-center gap-3 cursor-pointer"
+          className="flex items-center gap-2 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img src={logo} alt="JOIS Logo" className="h-10 lg:h-14 w-auto" />
+          <img src={logo} alt="JOIS Logo" className="h-10 w-auto" />
 
           <div className="hidden sm:block">
-            <h1 className="font-heading text-lg lg:text-xl font-bold leading-tight text-black">
+            <h1 className="font-bold leading-tight">
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
             </h1>
-
-            <p className="text-xs text-gray-600">
-              International School
-            </p>
+            <p className="text-xs text-gray-600">International School</p>
           </div>
         </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+        {/* DESKTOP MENU (ONLY XL+) */}
+        <nav className="hidden xl:flex items-center gap-6">
           {[
             ["hero", "Home"],
             ["about", "About"],
@@ -92,38 +79,35 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className="
-                font-body text-sm lg:text-base transition-all duration-300
-                hover:scale-110 text-black hover:text-jois-blue
-              "
+              className="text-base font-medium hover:text-jois-blue transition"
             >
               {label}
             </button>
           ))}
         </nav>
 
-        {/* Desktop Buttons */}
-        <div className="hidden lg:flex items-center gap-4">
+        {/* DESKTOP BUTTONS (ONLY XL+) */}
+        <div className="hidden xl:flex items-center gap-4">
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className="px-5 py-2 font-semibold bg-jois-pink text-white hover:bg-jois-pink/90"
+            className="bg-jois-pink text-white px-5"
           >
             Apply Now
           </Button>
 
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="px-5 py-2 font-semibold bg-jois-blue text-white hover:bg-jois-blue/90"
+            className="bg-jois-blue text-white px-5"
           >
             Contact Us
           </Button>
         </div>
 
-        {/* Mobile Menu */}
-        <div className="flex items-center lg:hidden">
+        {/* MOBILE / SMALL DESKTOP MENU */}
+        <div className="xl:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-black">
+              <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
@@ -142,28 +126,19 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   <button
                     key={id}
                     onClick={() => handleNavClick(id)}
-                    className="text-lg p-2 text-left hover:text-jois-blue"
+                    className="text-lg text-left hover:text-jois-blue"
                   >
                     {label}
                   </button>
                 ))}
 
-                <Button
-                  onClick={() => {
-                    window.open("https://forms.gle/mPA5d7kh89iwaPTw8", "_blank");
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="mt-6 bg-jois-pink text-white font-bold w-full"
-                >
+                <Button className="mt-6 bg-jois-pink text-white">
                   Apply Now
                 </Button>
 
                 <Button
-                  onClick={() => {
-                    setIsContactOpen(true);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="bg-jois-blue text-white font-bold w-full"
+                  onClick={() => setIsContactOpen(true)}
+                  className="bg-jois-blue text-white"
                 >
                   Contact Us
                 </Button>
