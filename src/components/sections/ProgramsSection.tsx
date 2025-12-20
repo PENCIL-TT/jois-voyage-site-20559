@@ -55,7 +55,7 @@ export const ProgramsSection = () => {
     },
   ];
 
-  // ✅ Works in dev + production
+  // background image (works in dev + prod)
   const bgUrl = `${import.meta.env.BASE_URL}teacher-bg.jpg`;
 
   return (
@@ -72,7 +72,10 @@ export const ProgramsSection = () => {
         <div className="absolute inset-0 bg-white/40" />
       </div>
 
-      <FloatingObjects />
+      {/* Floating animation — ONLY on large desktop */}
+      <div className="hidden xl:block">
+        <FloatingObjects />
+      </div>
 
       <div className="relative z-10 max-w-7xl w-full">
         {/* Heading */}
@@ -101,7 +104,7 @@ export const ProgramsSection = () => {
               className={`
                 relative overflow-hidden p-6 lg:p-8 text-white rounded-2xl lg:rounded-3xl shadow-2xl
                 bg-gradient-to-br ${program.color}
-                transition-all duration-500 ease-springy cursor-pointer
+                transition-all duration-500 cursor-pointer
                 ${
                   hoveredIndex === index
                     ? "scale-110 z-20 shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
@@ -188,3 +191,4 @@ export const ProgramsSection = () => {
     </section>
   );
 };
+
