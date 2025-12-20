@@ -79,72 +79,60 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* APPLY BUTTON → ONLY XL */}
-        <div className="hidden xl:flex items-center gap-4">
+        {/* RIGHT SIDE BUTTONS */}
+        <div className="flex items-center gap-2">
+
+          {/* APPLY → mobile + xl only */}
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className="bg-jois-pink text-white px-5"
+            className="
+              bg-jois-pink text-white px-4 h-9
+              lg:hidden xl:flex
+            "
           >
             Apply Now
           </Button>
 
+          {/* CONTACT → all sizes */}
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="bg-jois-blue text-white px-5"
+            className="bg-jois-blue text-white px-4 h-9"
           >
             Contact Us
           </Button>
-        </div>
 
-        {/* MOBILE + SMALL DESKTOP MENU */}
-        <div className="xl:hidden">
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-
-            <SheetContent side="right" className="w-[280px]">
-              <nav className="flex flex-col gap-4 mt-8">
-                {[
-                  ["hero", "Home"],
-                  ["about", "About"],
-                  ["programs", "Programs"],
-                  ["curriculum", "Curriculum"],
-                  ["schedule", "Schedule"],
-                  ["founder", "Founder"],
-                  ["careers", "Careers"],
-                ].map(([id, label]) => (
-                  <button
-                    key={id}
-                    onClick={() => handleNavClick(id)}
-                    className="text-lg text-left hover:text-jois-blue"
-                  >
-                    {label}
-                  </button>
-                ))}
-
-                {/* APPLY → MOBILE ONLY */}
-                <Button
-                  onClick={() => window.open("/apply-now", "_blank")}
-                  className="mt-6 bg-jois-pink text-white font-bold lg:hidden"
-                >
-                  Apply Now
+          {/* HAMBURGER → mobile & small desktop */}
+          <div className="xl:hidden">
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
                 </Button>
+              </SheetTrigger>
 
-                <Button
-                  onClick={() => {
-                    setIsContactOpen(true);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="bg-jois-blue text-white font-bold"
-                >
-                  Contact Us
-                </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
+              <SheetContent side="right" className="w-[280px]">
+                <nav className="flex flex-col gap-4 mt-8">
+                  {[
+                    ["hero", "Home"],
+                    ["about", "About"],
+                    ["programs", "Programs"],
+                    ["curriculum", "Curriculum"],
+                    ["schedule", "Schedule"],
+                    ["founder", "Founder"],
+                    ["careers", "Careers"],
+                  ].map(([id, label]) => (
+                    <button
+                      key={id}
+                      onClick={() => handleNavClick(id)}
+                      className="text-lg text-left hover:text-jois-blue"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
 
