@@ -96,7 +96,7 @@ export const ScheduleSection = () => {
             className={`relative flex flex-col justify-center overflow-hidden rounded-3xl ${item.tone.bg} ${item.tone.text} ${item.tone.shadow} shadow-xl transition-all duration-500 hover:scale-[1.02]`}
             style={{ minHeight: "260px" }}
           >
-            {/* === Background image visible only on desktop === */}
+            {/* === Background image — desktop only === */}
             <div className="absolute inset-0 hidden lg:block">
               <img
                 src={item.img}
@@ -107,7 +107,7 @@ export const ScheduleSection = () => {
               <div className="absolute inset-y-0 left-0 w-[64%] xl:w-[60%] bg-gradient-to-r from-white/95 via-white/85 to-transparent" />
             </div>
 
-            {/* === Text Content === */}
+            {/* Text Content */}
             <div
               className={`relative z-10 p-7 sm:p-8 lg:p-10 max-w-full lg:max-w-[64%] transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
