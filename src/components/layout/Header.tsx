@@ -25,10 +25,14 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: "smooth" });
       }, 100);
     } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      document
+        .getElementById(sectionId)
+        ?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -44,7 +48,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
-      {/* Scroll Progress */}
+      {/* Scroll progress */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
         style={{ width: `${scrollProgress}%` }}
@@ -67,7 +71,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </div>
         </div>
 
-        {/* INLINE MENU → ONLY XL */}
+        {/* INLINE MENU → XL ONLY */}
         <nav className="hidden xl:flex items-center gap-6">
           {navItems.map(([id, label]) => (
             <button
@@ -80,71 +84,74 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* DESKTOP BUTTONS → XL ONLY */}
-        <div className="hidden xl:flex items-center gap-3">
+        {/* HEADER BUTTONS */}
+        <div className="flex items-center gap-2">
+
+          {/* APPLY → XL ONLY */}
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className="bg-jois-pink text-white px-5 h-9"
+            className="hidden xl:flex bg-jois-pink text-white h-9 px-5"
           >
             Apply Now
           </Button>
 
+          {/* CONTACT → Small desktop + XL */}
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="bg-jois-blue text-white px-5 h-9"
+            className="hidden lg:flex bg-jois-blue text-white h-9 px-5"
           >
             Contact Us
           </Button>
-        </div>
 
-        {/* HAMBURGER → MOBILE + TABLET + SMALL LAPTOP */}
-        <div className="xl:hidden">
-          <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-
-            <SheetContent side="right" className="w-[300px]">
-              <nav className="flex flex-col gap-5 mt-8">
-                {navItems.map(([id, label]) => (
-                  <button
-                    key={id}
-                    onClick={() => handleNavClick(id)}
-                    className="text-lg text-left hover:text-jois-blue"
-                  >
-                    {label}
-                  </button>
-                ))}
-
-                {/* DIVIDER */}
-                <div className="h-px bg-gray-200 my-4" />
-
-                {/* APPLY NOW */}
-                <Button
-                  onClick={() => {
-                    window.open("/apply-now", "_blank");
-                    setIsMenuOpen(false);
-                  }}
-                  className="bg-jois-pink text-white font-bold"
-                >
-                  Apply Now
+          {/* HAMBURGER → Mobile + Tablet + Small Desktop */}
+          <div className="xl:hidden">
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
                 </Button>
+              </SheetTrigger>
 
-                {/* CONTACT US */}
-                <Button
-                  onClick={() => {
-                    setIsContactOpen(true);
-                    setIsMenuOpen(false);
-                  }}
-                  className="bg-jois-blue text-white font-bold"
-                >
-                  Contact Us
-                </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
+              <SheetContent side="right" className="w-[300px]">
+                <nav className="flex flex-col gap-5 mt-8">
+                  {navItems.map(([id, label]) => (
+                    <button
+                      key={id}
+                      onClick={() => handleNavClick(id)}
+                      className="text-lg text-left hover:text-jois-blue"
+                    >
+                      {label}
+                    </button>
+                  ))}
+
+                  {/* BUTTONS → MOBILE & TABLET ONLY */}
+                  <div className="block lg:hidden">
+                    <div className="h-px bg-gray-200 my-4" />
+
+                    <Button
+                      onClick={() => {
+                        window.open("/apply-now", "_blank");
+                        setIsMenuOpen(false);
+                      }}
+                      className="bg-jois-pink text-white font-bold w-full"
+                    >
+                      Apply Now
+                    </Button>
+
+                    <Button
+                      onClick={() => {
+                        setIsContactOpen(true);
+                        setIsMenuOpen(false);
+                      }}
+                      className="bg-jois-blue text-white font-bold w-full mt-3"
+                    >
+                      Contact Us
+                    </Button>
+                  </div>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
 
