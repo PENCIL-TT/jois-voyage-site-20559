@@ -8,60 +8,55 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* 🌾 Pongal Color Palette */
-    --pongal-orange: 25 95% 53%;
-    --pongal-yellow: 43 96% 56%;
-    --pongal-green: 120 60% 35%;
-    --pongal-turmeric: 45 100% 50%;
-    --pongal-cream: 40 40% 96%;
-    --pongal-brown: 25 50% 30%;
-    --pongal-terracotta: 15 70% 45%;
-    --pongal-gold: 43 90% 55%;
-    --sun-yellow: 48 100% 50%;
+    /* JOIS Color Palette - Bright & Playful */
+    --jois-pink: 339 100% 64%;
+    --jois-yellow: 45 100% 50%;
+    --jois-green: 98 57% 56%;
+    --jois-blue: 203 100% 59%;
     --ink-black: 240 6% 9%;
+    --cloud-white: 0 0% 100%;
     
     /* Semantic Tokens */
-    --background: var(--pongal-cream);
+    --background: var(--cloud-white);
     --foreground: var(--ink-black);
 
-    --card: 0 0% 100%;
+    --card: var(--cloud-white);
     --card-foreground: var(--ink-black);
 
-    --popover: 0 0% 100%;
+    --popover: var(--cloud-white);
     --popover-foreground: var(--ink-black);
 
-    --primary: var(--pongal-orange);
-    --primary-foreground: 0 0% 100%;
+    --primary: var(--jois-pink);
+    --primary-foreground: var(--cloud-white);
 
-    --secondary: var(--pongal-yellow);
+    --secondary: var(--jois-yellow);
     --secondary-foreground: var(--ink-black);
 
-    --muted: 40 20% 92%;
-    --muted-foreground: 25 10% 40%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: var(--pongal-green);
-    --accent-foreground: 0 0% 100%;
+    --accent: var(--jois-green);
+    --accent-foreground: var(--cloud-white);
 
-    --destructive: var(--pongal-terracotta);
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--cloud-white);
 
-    --border: 40 20% 88%;
-    --input: 40 20% 88%;
-    --ring: var(--pongal-gold);
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: var(--jois-blue);
 
     --radius: 1rem;
 
-    /* 🌾 Pongal Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--pongal-orange)), hsl(var(--pongal-yellow)), hsl(var(--pongal-green)));
-    --gradient-festive: linear-gradient(135deg, hsl(var(--pongal-orange)), hsl(var(--pongal-terracotta)));
-    --gradient-gold: linear-gradient(135deg, hsl(var(--pongal-yellow)), hsl(var(--sun-yellow)));
-    --gradient-harvest: linear-gradient(135deg, hsl(var(--pongal-green)), hsl(120 50% 25%));
-    --gradient-sunrise: linear-gradient(180deg, hsl(var(--sun-yellow)), hsl(var(--pongal-orange)));
-    --gradient-earth: linear-gradient(180deg, hsl(var(--pongal-brown)), hsl(25 40% 20%));
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--jois-pink)), hsl(var(--jois-yellow)), hsl(var(--jois-green)), hsl(var(--jois-blue)));
+    --gradient-pink: linear-gradient(135deg, hsl(var(--jois-pink)), hsl(339 100% 75%));
+    --gradient-yellow: linear-gradient(135deg, hsl(var(--jois-yellow)), hsl(45 100% 70%));
+    --gradient-green: linear-gradient(135deg, hsl(var(--jois-green)), hsl(98 57% 70%));
+    --gradient-blue: linear-gradient(135deg, hsl(var(--jois-blue)), hsl(203 100% 75%));
+    --gradient-daynight: linear-gradient(180deg, hsl(45 100% 85%), hsl(240 50% 25%));
     
-    /* 🌾 Festive Shadows */
-    --shadow-festive: 0 10px 30px -10px hsl(var(--pongal-orange) / 0.3);
-    --shadow-gold: 0 4px 20px hsl(var(--pongal-yellow) / 0.4);
+    /* Shadows */
+    --shadow-playful: 0 10px 30px -10px hsl(var(--jois-pink) / 0.3);
     --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.1);
     
     /* Animations */
@@ -77,9 +72,10 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    -webkit-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%; /* ✅ NEW: prevent iOS zoom quirks */
   }
 
+  /* ✅ NEW: Ensure the app truly fills the viewport height */
   html, body, #root {
     height: 100%;
   }
@@ -92,13 +88,15 @@ All colors MUST be HSL.
     display: none;
   }
   .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
   }
 
+  /* ✅ NEW: Reliable viewport height units on mobile (use on slides/containers) */
   .h-screen-dvh { height: 100dvh; }
   .min-h-screen-dvh { min-height: 100dvh; }
 
+  /* ✅ NEW: One-class horizontal scroller (desktop). Use on your outer container. */
   .snap-container-x {
     display: flex;
     flex-direction: row;
@@ -110,6 +108,7 @@ All colors MUST be HSL.
     -webkit-overflow-scrolling: touch;
   }
 
+  /* ✅ NEW: Vertical snap container (mobile) */
   .snap-container-y {
     display: flex;
     flex-direction: column;
@@ -121,69 +120,11 @@ All colors MUST be HSL.
     -webkit-overflow-scrolling: touch;
   }
 
+  /* ✅ NEW: A panel/slide helper: full viewport panel that snaps */
   .snap-panel {
     width: 100vw;
-    height: 100dvh;
-    flex: 0 0 auto;
+    height: 100dvh;      /* dvh avoids mobile URL bar bugs */
+    flex: 0 0 auto;      /* flex-none */
     scroll-snap-align: start;
-  }
-
-  /* 🌾 Pongal Text Glow */
-  .text-glow-gold {
-    text-shadow: 0 0 20px hsl(var(--pongal-yellow) / 0.5), 0 0 40px hsl(var(--pongal-yellow) / 0.3);
-  }
-  
-  .text-glow-orange {
-    text-shadow: 0 0 20px hsl(var(--pongal-orange) / 0.5), 0 0 40px hsl(var(--pongal-orange) / 0.3);
-  }
-}
-
-/* 🌾 Rice Grain Animation */
-@keyframes riceFall {
-  0% {
-    transform: translateY(-10vh) translateX(0) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh) translateX(15px) rotate(360deg);
-    opacity: 0.3;
-  }
-}
-
-@keyframes riceFallSlow {
-  0% {
-    transform: translateY(-10vh) translateX(0) rotate(0deg);
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(100vh) translateX(-10px) rotate(180deg);
-    opacity: 0.2;
-  }
-}
-
-@keyframes sunPulse {
-  0%, 100% { 
-    opacity: 1; 
-    transform: scale(1);
-  }
-  50% { 
-    opacity: 0.8; 
-    transform: scale(1.05);
-  }
-}
-
-@keyframes gentle-sway {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
-}
-
-@keyframes steamRise {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(-30px) scale(1.5);
-    opacity: 0;
   }
 }
