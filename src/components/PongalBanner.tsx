@@ -5,12 +5,13 @@ export const PongalBanner = () => {
     <div
       className="text-white py-2 px-4 text-center relative overflow-hidden"
       style={{
-        background: "var(--gradient-pongal-hero)",
+        background:
+          "linear-gradient(90deg, hsl(var(--pongal-orange)), hsl(25 100% 62%), hsl(var(--pongal-orange)))",
       }}
     >
       {/* Floating sparkles */}
       <div className="absolute inset-0 opacity-20">
-        {[...Array(15)].map((_, i) => (
+        {[...Array(12)].map((_, i) => (
           <span
             key={i}
             className="absolute animate-sunPulse"
