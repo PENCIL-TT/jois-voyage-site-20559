@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import logo from "@/assets/jois-logo.png";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ContactDialog } from "@/components/ContactDialog";
+import { PongalBanner } from "@/components/PongalBanner";
 
 interface HeaderProps {
   scrollProgress: number;
@@ -48,6 +49,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
+    {/* Pongal Banner */}
+      <PongalBanner />
       {/* Scroll progress */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
