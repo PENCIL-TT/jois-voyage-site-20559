@@ -20,7 +20,6 @@ import Careers from "./pages/Careers";
 import EventLanding from "./pages/EventLanding";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
-import PongalDecorations from "@/components/PongalDecorations";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -39,7 +38,6 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <PongalDecorations />
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
