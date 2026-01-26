@@ -14,7 +14,6 @@ export const CurriculumSection = () => {
     return () => ref.current && observer.unobserve(ref.current);
   }, []);
 
-  // Updated content exactly as requested
   const highlights = [
     {
       title: "Communication and Language",
@@ -80,9 +79,6 @@ export const CurriculumSection = () => {
       id="curriculum"
       className="relative w-full scroll-mt-24 bg-white overflow-hidden"
     >
-      {/* Changed max-w-[1400px] to max-w-full and reduced horizontal padding 
-        to utilize the white blank space on left and right.
-      */}
       <div className="w-full px-2 md:px-4 py-8 md:py-12">
         <div className="grid grid-cols-1 xl:grid-cols-[70%_30%] 2xl:grid-cols-[75%_25%] gap-0 items-stretch rounded-[24px] overflow-hidden shadow-2xl min-h-[800px]">
           
@@ -110,17 +106,14 @@ export const CurriculumSection = () => {
                 </div>
               </div>
 
-              {/* Cards Grid - Adjusted for better spacing */}
+              {/* Cards Grid */}
               <div
-                className={[
-                  "relative z-10 grid gap-5",
-                  "[grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]", // Increased min-width for wider cards
-                ].join(" ")}
+                className={`relative z-10 grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
               >
                 {highlights.map((item, index) => (
                   <Card
                     key={index}
-                    className={`relative bg-white text-slate-900 rounded-2xl p-6 shadow-md hover:shadow-2xl border-0 transition-all duration-300 hover:-translate-y-1 group ${
+                    className={`relative bg-white text-slate-900 rounded-2xl p-5 shadow-md hover:shadow-2xl border-0 transition-all duration-300 hover:-translate-y-1 group ${
                       isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                     }`}
                     style={{ transitionDelay: `${index * 50}ms` }}
@@ -135,23 +128,23 @@ export const CurriculumSection = () => {
                       ))}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-start gap-4 pt-2">
+                    <div className="flex flex-col items-start gap-3 pt-2">
                       <div className="relative shrink-0">
                         <div
-                          className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300`}
+                          className={`h-12 w-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300`}
                         >
-                          <span className="text-2xl">{item.icon}</span>
+                          <span className="text-xl">{item.icon}</span>
                         </div>
-                        <span className="absolute -top-3 -right-3 text-xl animate-bounce duration-[2000ms]">
+                        <span className="absolute -top-2 -right-2 text-lg animate-bounce duration-[2000ms]">
                           {item.emoji}
                         </span>
                       </div>
 
                       <div className="min-w-0">
-                        <h3 className="font-heading text-lg font-bold leading-tight mb-2 text-slate-800">
+                        <h3 className="font-heading text-base font-bold leading-tight mb-2 text-slate-800">
                           {item.title}
                         </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed font-medium">
+                        <p className="text-xs text-slate-600 leading-relaxed font-medium">
                           {item.description}
                         </p>
                       </div>
@@ -177,7 +170,6 @@ export const CurriculumSection = () => {
                   ((e.currentTarget as HTMLImageElement).style.display = "none")
                 }
               />
-              {/* Overlay to ensure text readability if needed, though mostly image here */}
               <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black/5" />
             </div>
           </div>
