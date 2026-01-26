@@ -74,7 +74,7 @@ const LittleSeeds = () => {
                 </h1>
 
                 <p className="font-body text-xl lg:text-2xl text-foreground/70 font-semibold">
-                  2 – 3 years
+                  1.8 – 3 years
                 </p>
               </div>
 
