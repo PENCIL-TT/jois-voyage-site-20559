@@ -6,63 +6,6 @@ import { Palette, Home } from "lucide-react";
 const ArtCraft = () => {
   const navigate = useNavigate();
 
-  const benefits = [
-    {
-      title: "Boosts Creativity & Imagination",
-      icon: "🎨",
-      points: [
-        "Children learn to think outside the box by experimenting with colors, textures, and materials",
-        "They explore self-expression, turning simple shapes into stories or objects",
-      ],
-    },
-    {
-      title: "Develops Fine Motor Skills",
-      icon: "✂️",
-      points: [
-        "Activities like cutting, tearing, painting, or threading beads strengthen hand–eye coordination and finger muscles, preparing children for writing",
-      ],
-    },
-    {
-      title: "Builds Confidence & Independence",
-      icon: "⭐",
-      points: [
-        "Completing an art piece gives children pride in their work",
-        "Making choices (what color to use, what shape to create) fosters independence",
-      ],
-    },
-    {
-      title: "Encourages Cognitive Growth",
-      icon: "🧠",
-      points: [
-        "Sorting colors, recognizing patterns, and sequencing steps improve problem-solving and critical thinking",
-        "Crafts often involve counting, symmetry, and spatial awareness",
-      ],
-    },
-    {
-      title: "Strengthens Social & Emotional Development",
-      icon: "❤️",
-      points: [
-        "Group projects teach teamwork, patience, and sharing",
-        "Art is a safe way to express emotions—joy, curiosity, or even frustration",
-      ],
-    },
-    {
-      title: "Supports Language Development",
-      icon: "💬",
-      points: [
-        "While creating, children describe what they're making, improving vocabulary",
-        "Storytelling through art connects language and creativity",
-      ],
-    },
-    {
-      title: "Introduces Culture & Traditions",
-      icon: "🌍",
-      points: [
-        "Crafts around festivals, seasons, or community helpers connect children to heritage and the world around them",
-      ],
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-background">
       <Header scrollProgress={0} />
@@ -100,56 +43,49 @@ const ArtCraft = () => {
       </section>
 
       {/* Content Section */}
-      <section className="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <section className="max-w-5xl mx-auto px-6 py-16 lg:py-24">
         <div className="space-y-12">
-          {/* Introduction */}
-          <div className="text-center mb-12">
-            <p className="text-lg lg:text-xl text-foreground/80 leading-relaxed max-w-4xl mx-auto">
-              Art &amp; craft are not &quot;extra&quot;—they are essential. They help children learn,
-              grow, and express themselves holistically, making learning joyful and meaningful.
-            </p>
-          </div>
-
-          {/* Benefits Grid */}
-          <div className="space-y-8">
-            <h2 className="font-heading text-3xl lg:text-4xl font-bold text-center mb-10 text-foreground">
-              Why Art &amp; Craft Matter
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {benefits.map((benefit, index) => (
-                <div
-                  key={index}
-                  className="bg-gradient-to-br from-jois-blue/5 to-jois-blue/10 rounded-2xl p-6 lg:p-8 border border-jois-blue/20 hover:shadow-lg transition-shadow"
-                >
-                  <div className="flex items-start gap-4 mb-4">
-                    <span className="text-4xl">{benefit.icon}</span>
-                    <h3 className="font-heading text-xl lg:text-2xl font-bold text-foreground">
-                      {benefit.title}
-                    </h3>
-                  </div>
-                  <ul className="space-y-3">
-                    {benefit.points.map((point, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-foreground/80">
-                        <span className="text-jois-blue mt-1">•</span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          
+          {/* Main Content Blocks */}
+          <div className="grid gap-8 md:gap-12">
+            
+            {/* Exploration Block */}
+            <div className="flex flex-col md:flex-row items-center gap-6 p-8 rounded-2xl bg-gradient-to-br from-jois-blue/5 to-transparent border border-jois-blue/10">
+              <span className="text-5xl">🎨</span>
+              <p className="text-lg lg:text-xl text-foreground/80 leading-relaxed">
+                Children explore colours, textures, and materials to think creatively, express ideas, and transform 
+                simple shapes into meaningful stories and creations.
+              </p>
             </div>
+
+            {/* Development Block */}
+            <div className="flex flex-col md:flex-row-reverse items-center gap-6 p-8 rounded-2xl bg-gradient-to-bl from-jois-blue/5 to-transparent border border-jois-blue/10">
+              <span className="text-5xl">✂️</span>
+              <p className="text-lg lg:text-xl text-foreground/80 leading-relaxed md:text-right">
+                Hands-on activities such as cutting, painting, and threading strengthen hand–eye coordination and 
+                finger control while building confidence, pride, and independent decision-making.
+              </p>
+            </div>
+
+            {/* Connection Block */}
+            <div className="flex flex-col md:flex-row items-center gap-6 p-8 rounded-2xl bg-gradient-to-br from-jois-blue/5 to-transparent border border-jois-blue/10">
+              <span className="text-5xl">🌍</span>
+              <p className="text-lg lg:text-xl text-foreground/80 leading-relaxed">
+                Collaborative projects nurture teamwork and emotional expression, while crafts linked to festivals 
+                and community themes connect children to culture and the world around them.
+              </p>
+            </div>
+
           </div>
 
           {/* Closing Message */}
           <div className="bg-gradient-to-br from-jois-blue/20 to-jois-blue/10 rounded-2xl p-8 lg:p-12 text-center border border-jois-blue/30 mt-16">
-            <div className="text-5xl mb-4">🎨✨</div>
             <h3 className="font-heading text-2xl lg:text-3xl font-bold mb-4 text-foreground">
               The Power of Creative Expression
             </h3>
             <p className="text-lg text-foreground/80 leading-relaxed max-w-3xl mx-auto">
-              Art and craft activities at JOIS are thoughtfully integrated into our curriculum,
-              ensuring every child has the opportunity to explore, create, and grow through
+              Art and craft activities at JOIS are thoughtfully integrated into our curriculum, 
+              ensuring every child has the opportunity to explore, create, and grow through 
               hands-on creative experiences.
             </p>
           </div>
