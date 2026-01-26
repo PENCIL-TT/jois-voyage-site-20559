@@ -16,12 +16,12 @@ export const CurriculumSection = () => {
 
   const highlights = [
     {
-      title: "Communication and Language",
+      title: "Communication & Language",
       color: "from-pink-400 to-rose-500",
       icon: "💬",
       emoji: "🗣️",
       description:
-        "We emphasize the development of strong communication skills through interactive storytelling, songs, and conversations that enhance vocabulary and comprehension.",
+        "We emphasize strong communication skills through storytelling, songs, and conversations that enhance vocabulary.",
     },
     {
       title: "Physical Development",
@@ -29,15 +29,15 @@ export const CurriculumSection = () => {
       icon: "⚽",
       emoji: "🤸",
       description:
-        "Our curriculum includes activities that promote gross and fine motor skills, as well as health and well-being, through sports, dance, and outdoor play.",
+        "Activities that promote gross and fine motor skills, health and well-being through sports, dance, and outdoor play.",
     },
     {
-      title: "Personal, Social, and Emotional Development",
+      title: "Social & Emotional Growth",
       color: "from-rose-400 to-red-500",
       icon: "❤️",
       emoji: "🤗",
       description:
-        "We focus on building confidence, resilience, and social skills by encouraging teamwork, empathy, and positive behaviour.",
+        "Building confidence, resilience, and social skills by encouraging teamwork, empathy, and positive behaviour.",
     },
     {
       title: "Communication Skills",
@@ -45,7 +45,7 @@ export const CurriculumSection = () => {
       icon: "📚",
       emoji: "📖",
       description:
-        "Early reading and writing skills are developed through phonics, storytelling, and creative writing activities that foster a love for literature.",
+        "Early reading and writing skills developed through phonics and creative writing to foster a love for literature.",
     },
     {
       title: "Mathematics",
@@ -53,7 +53,7 @@ export const CurriculumSection = () => {
       icon: "🔢",
       emoji: "🧮",
       description:
-        "Children are introduced to numbers, counting, and problem-solving through engaging games and hands-on activities that make learning math fun and intuitive.",
+        "Introduction to numbers, counting, and problem-solving through engaging games that make math fun and intuitive.",
     },
     {
       title: "Understanding the World",
@@ -61,15 +61,15 @@ export const CurriculumSection = () => {
       icon: "🌍",
       emoji: "🔬",
       description:
-        "We cultivate curiosity about the environment and cultures through science experiments, nature exploration, and discussions about global diversity.",
+        "Cultivating curiosity about nature and cultures through science experiments and discussions on diversity.",
     },
     {
-      title: "Expressive Arts and Design",
+      title: "Expressive Arts & Design",
       color: "from-yellow-400 to-amber-500",
       icon: "🎨",
       emoji: "🖌️",
       description:
-        "Creativity is nurtured through art, music, and drama, allowing children to express themselves and explore their imagination.",
+        "Nurturing creativity through art, music, and drama, allowing children to express themselves and explore imagination.",
     },
   ];
 
@@ -79,72 +79,80 @@ export const CurriculumSection = () => {
       id="curriculum"
       className="relative w-full scroll-mt-24 bg-white overflow-hidden"
     >
-      <div className="w-full px-2 md:px-4 py-8 md:py-12">
-        <div className="grid grid-cols-1 xl:grid-cols-[70%_30%] 2xl:grid-cols-[75%_25%] gap-0 items-stretch rounded-[24px] overflow-hidden shadow-2xl min-h-[800px]">
-          
+      <div className="w-full px-2 md:px-4 py-6 md:py-8">
+        {/* Reduced min-height from 800px to 600px */}
+        <div className="grid grid-cols-1 xl:grid-cols-[70%_30%] 2xl:grid-cols-[75%_25%] gap-0 items-stretch rounded-[20px] overflow-hidden shadow-xl min-h-[600px]">
           {/* LEFT: Curriculum Content */}
           <div className="flex">
             <div
-              className={`relative flex flex-col justify-start w-full p-6 md:p-10 lg:p-12 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              className={`relative flex flex-col justify-center w-full p-5 md:p-8 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-6"
               }`}
             >
               {/* Header */}
-              <div className="mb-8">
-                <div className="flex items-center gap-5">
-                  <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/15 ring-1 ring-white/20 shadow-lg backdrop-blur-sm">
-                    <span className="text-3xl md:text-4xl">🎓</span>
+              <div className="mb-6">
+                <div className="flex items-center gap-4">
+                  <div className="inline-flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/15 ring-1 ring-white/20 shadow-lg backdrop-blur-sm">
+                    <span className="text-2xl md:text-3xl">🎓</span>
                   </div>
                   <div>
-                    <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                    <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight">
                       Our Curriculum
                     </h2>
-                    <p className="font-body text-base md:text-lg text-white/90 mt-2 max-w-2xl font-medium">
-                      Seven essential areas of learning designed to nurture confident, curious, and capable young minds
+                    <p className="font-body text-sm md:text-base text-white/90 mt-1 max-w-xl font-medium">
+                      Seven essential areas of learning designed to nurture
+                      confident young minds
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Cards Grid */}
+              {/* Cards Grid: 4 Cols on XL screens */}
               <div
-                className={`relative z-10 grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
+                className={`relative z-10 grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
               >
                 {highlights.map((item, index) => (
                   <Card
                     key={index}
-                    className={`relative bg-white text-slate-900 rounded-2xl p-5 shadow-md hover:shadow-2xl border-0 transition-all duration-300 hover:-translate-y-1 group ${
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                    // Reduced padding from p-5 to p-3.5
+                    className={`relative bg-white text-slate-900 rounded-xl p-3.5 shadow-sm hover:shadow-lg border-0 transition-all duration-300 hover:-translate-y-1 group ${
+                      isVisible
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-0 translate-y-8"
                     }`}
                     style={{ transitionDelay: `${index * 50}ms` }}
                   >
                     {/* Decorative dots */}
-                    <div className="absolute top-3 left-3 grid grid-cols-3 gap-1.5 opacity-20 group-hover:opacity-40 transition-opacity">
+                    <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-20 group-hover:opacity-40 transition-opacity">
                       {Array.from({ length: 9 }).map((_, i) => (
                         <span
                           key={i}
-                          className="h-1 w-1 rounded-full bg-slate-400"
+                          className="h-0.5 w-0.5 rounded-full bg-slate-400"
                         />
                       ))}
                     </div>
 
-                    <div className="flex flex-col items-start gap-3 pt-2">
+                    <div className="flex flex-col items-start gap-2 pt-1">
                       <div className="relative shrink-0">
+                        {/* Reduced Icon Size h-12 -> h-10 */}
                         <div
-                          className={`h-12 w-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300`}
+                          className={`h-10 w-10 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shadow-md transform group-hover:scale-110 transition-transform duration-300`}
                         >
-                          <span className="text-xl">{item.icon}</span>
+                          <span className="text-lg">{item.icon}</span>
                         </div>
-                        <span className="absolute -top-2 -right-2 text-lg animate-bounce duration-[2000ms]">
+                        <span className="absolute -top-1.5 -right-1.5 text-base animate-bounce duration-[2000ms]">
                           {item.emoji}
                         </span>
                       </div>
 
                       <div className="min-w-0">
-                        <h3 className="font-heading text-base font-bold leading-tight mb-2 text-slate-800">
+                        <h3 className="font-heading text-sm font-bold leading-tight mb-1 text-slate-800">
                           {item.title}
                         </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                        {/* Smaller text and tighter leading */}
+                        <p className="text-[11px] leading-snug text-slate-600 font-medium line-clamp-4">
                           {item.description}
                         </p>
                       </div>
@@ -163,8 +171,8 @@ export const CurriculumSection = () => {
               }`}
             >
               <img
-                src="/montesseri.png" 
-                alt="Teacher interacting with students in a classroom"
+                src="/montesseri.png"
+                alt="Teacher interacting with students"
                 className="w-full h-full object-cover"
                 onError={(e) =>
                   ((e.currentTarget as HTMLImageElement).style.display = "none")
@@ -175,27 +183,6 @@ export const CurriculumSection = () => {
           </div>
         </div>
       </div>
-
-      {/* Decorative floating elements */}
-      <img
-        src={`${import.meta.env?.BASE_URL ?? "/"}5.png`}
-        alt=""
-        aria-hidden="true"
-        className={`pointer-events-none select-none absolute hidden 2xl:block right-[1%] bottom-[-20px] w-80 drop-shadow-2xl z-20
-        ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}
-      `}
-        style={{
-          animation: "c_float 6s ease-in-out infinite",
-          transition: "opacity 800ms ease, transform 800ms ease",
-        }}
-      />
-
-      <style>{`
-        @keyframes c_float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-15px) rotate(2deg); }
-        }
-      `}</style>
     </section>
   );
 };
