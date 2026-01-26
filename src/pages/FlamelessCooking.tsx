@@ -54,8 +54,7 @@ const FlamelessCooking = () => {
           {/* Introduction */}
           <div className="prose prose-lg max-w-none">
             <p className="text-lg text-foreground/80 leading-relaxed">
-              At JOIS, we believe the kitchen can be a joyful classroom! Our flameless cooking
-              sessions introduce children to the world of food in a safe, engaging, and hands-on way.
+              Our flameless cooking sessions introduce children to the world of food in a safe, engaging, and hands-on way.
             </p>
           </div>
 
@@ -99,8 +98,7 @@ const FlamelessCooking = () => {
                   Healthy Eating &amp; Hygiene
                 </h3>
                 <p className="text-foreground/70">
-                  Enjoying fresh fruits, vegetables, and wholesome snacks while learning dining
-                  etiquette
+                  Enjoying fresh fruits, vegetables, and wholesome snacks while learning dining etiquette and essential life skills
                 </p>
               </div>
             </div>
@@ -112,8 +110,7 @@ const FlamelessCooking = () => {
               Essential Life Skills
             </h3>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              These sessions also give children a chance to explore traditional foods and understand
-              the value of avoiding junk food.
+              These sessions also give children a chance to explore traditional food and understand the value of healthy eating.
             </p>
           </div>
 
@@ -123,8 +120,7 @@ const FlamelessCooking = () => {
               More Than Just Cooking
             </h3>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              It's about building confidence, independence, and joy. Our little chefs at JOIS learn
-              that preparing food can be fun, healthy, and meaningful.
+              More than just cooking, it’s about building confidence, independence, and joy. Our little chefs at JOIS learn that preparing food can be fun, healthy, and meaningful.
             </p>
           </div>
 
