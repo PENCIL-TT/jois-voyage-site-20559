@@ -84,7 +84,7 @@ const LittleSeeds = () => {
                   At this tender stage, children take their very first steps into
                   structured learning, and we ensure the journey begins with
                   warmth, care, and joy. Little Seeds is designed as a gentle,
-                  secure environment where children feel safe to explore and
+                  secure environment where toddlers feel safe to explore and
                   connect.
                 </p>
 
