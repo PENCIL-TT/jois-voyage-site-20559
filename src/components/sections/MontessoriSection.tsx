@@ -7,7 +7,6 @@ export const MontessoriSection: React.FC = () => {
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
-      // Added 'mb-24' for space below the component and increased 'py' for better internal spacing
       className="relative w-full bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 py-16 lg:py-24 px-4 lg:px-8 mb-24 overflow-visible"
     >
       <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16">
@@ -67,13 +66,25 @@ export const MontessoriSection: React.FC = () => {
         </div>
       </div>
 
-      {/* DECORATIVE IMAGE 5.png - Positioned to slightly overlap the bottom edge */}
+      {/* DECORATIVE IMAGE 5.png - Animated and moved up */}
       <img
         src="/5.png"
         alt=""
         aria-hidden="true"
-        className="absolute -bottom-12 -right-4 w-40 md:w-56 lg:w-72 opacity-100 pointer-events-none select-none z-20 drop-shadow-lg"
+        // Changed bottom position from -12 to 4 to move it up
+        className="absolute bottom-4 right-0 w-40 md:w-56 lg:w-72 opacity-100 pointer-events-none select-none z-20 drop-shadow-lg"
+        style={{
+          animation: "c_float 4s ease-in-out infinite",
+        }}
       />
+
+      {/* Keyframes for the floating animation */}
+      <style>{`
+        @keyframes c_float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+        }
+      `}</style>
     </section>
   );
 };
