@@ -17,7 +17,7 @@ const ITEMS: Item[] = [
     num: "01",
     title: "Student-Centric",
     text:
-      "Every child's unique journey is honored and celebrated through personalized learning experiences.",
+      "Every child’s voice, needs, and interests steer the way.",
     icon: <Users className="w-14 h-14 md:w-16 md:h-16 text-white" />,
     img: "/11.png",
   },
@@ -25,7 +25,7 @@ const ITEMS: Item[] = [
     num: "02",
     title: "Holistic",
     text:
-      "We nurture the whole child—mind, body, and spirit—through comprehensive developmental support.",
+      "Nurturing the mind, body, heart, and spirit for balanced growth.",
     icon: <Anchor className="w-14 h-14 md:w-16 md:h-16 text-white" />,
     img: "/22.png",
   },
@@ -33,7 +33,7 @@ const ITEMS: Item[] = [
     num: "03",
     title: "Inquiry-Based",
     text:
-      "Curiosity drives learning as children explore, question, and discover through guided investigation.",
+      "Inspiring curiosity through questions, exploration, and discovery.",
     icon: <BookOpen className="w-14 h-14 md:w-16 md:h-16 text-white" />,
     img: "/33.png",
   },
@@ -41,7 +41,7 @@ const ITEMS: Item[] = [
     num: "04",
     title: "Play-Based",
     text:
-      "Learning through play fosters creativity, problem-solving, and social-emotional development.",
+      "Making play the heart of learning, where imagination leads to deep understanding.",
     icon: <Palette className="w-14 h-14 md:w-16 md:h-16 text-white" />,
     img: "/44.png",
   },
