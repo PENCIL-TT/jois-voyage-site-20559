@@ -79,80 +79,77 @@ export const CurriculumSection = () => {
       id="curriculum"
       className="relative w-full scroll-mt-24 bg-white overflow-hidden"
     >
-      <div className="w-full px-2 md:px-4 py-6 md:py-8">
-        {/* Reduced min-height from 800px to 600px */}
-        <div className="grid grid-cols-1 xl:grid-cols-[70%_30%] 2xl:grid-cols-[75%_25%] gap-0 items-stretch rounded-[20px] overflow-hidden shadow-xl min-h-[600px]">
+      {/* Increased padding for a larger feel */}
+      <div className="w-full px-4 md:px-8 py-12 md:py-20">
+        {/* Increased min-height to 850px for a taller, more robust component */}
+        <div className="grid grid-cols-1 xl:grid-cols-[70%_30%] 2xl:grid-cols-[75%_25%] gap-0 items-stretch rounded-[32px] overflow-hidden shadow-2xl min-h-[850px]">
+          
           {/* LEFT: Curriculum Content */}
           <div className="flex">
             <div
-              className={`relative flex flex-col justify-center w-full p-5 md:p-8 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
+              className={`relative flex flex-col justify-center w-full p-8 md:p-12 lg:p-16 bg-gradient-to-br from-[#fcb8d2] via-[#f78bc0] to-[#f46bab] text-white transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
             >
               {/* Header */}
-              <div className="mb-6">
-                <div className="flex items-center gap-4">
-                  <div className="inline-flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/15 ring-1 ring-white/20 shadow-lg backdrop-blur-sm">
-                    <span className="text-2xl md:text-3xl">🎓</span>
+              <div className="mb-10">
+                <div className="flex items-center gap-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/15 ring-1 ring-white/20 shadow-xl backdrop-blur-sm">
+                    <span className="text-3xl md:text-4xl">🎓</span>
                   </div>
                   <div>
-                    <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight">
+                    <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
                       Our Curriculum
                     </h2>
-                    <p className="font-body text-sm md:text-base text-white/90 mt-1 max-w-xl font-medium">
-                      Seven essential areas of learning designed to nurture
-                      confident young minds
+                    <p className="font-body text-base md:text-lg text-white/90 mt-2 max-w-2xl font-medium leading-relaxed">
+                      Seven essential areas of learning designed to nurture confident, curious, and capable young minds
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Cards Grid: 4 Cols on XL screens */}
+              {/* Cards Grid: Spacious Layout */}
               <div
-                className={`relative z-10 grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
+                className={`relative z-10 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
               >
                 {highlights.map((item, index) => (
                   <Card
                     key={index}
-                    // Reduced padding from p-5 to p-3.5
-                    className={`relative bg-white text-slate-900 rounded-xl p-3.5 shadow-sm hover:shadow-lg border-0 transition-all duration-300 hover:-translate-y-1 group ${
-                      isVisible
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-0 translate-y-8"
+                    // Increased padding to p-6 for breathing room
+                    className={`relative bg-white text-slate-900 rounded-2xl p-6 shadow-md hover:shadow-2xl border-0 transition-all duration-300 hover:-translate-y-2 group flex flex-col ${
+                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                     }`}
                     style={{ transitionDelay: `${index * 50}ms` }}
                   >
                     {/* Decorative dots */}
-                    <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-20 group-hover:opacity-40 transition-opacity">
+                    <div className="absolute top-3 left-3 grid grid-cols-3 gap-1.5 opacity-20 group-hover:opacity-40 transition-opacity">
                       {Array.from({ length: 9 }).map((_, i) => (
                         <span
                           key={i}
-                          className="h-0.5 w-0.5 rounded-full bg-slate-400"
+                          className="h-1 w-1 rounded-full bg-slate-400"
                         />
                       ))}
                     </div>
 
-                    <div className="flex flex-col items-start gap-2 pt-1">
+                    <div className="flex flex-col items-start gap-4 pt-2 h-full">
                       <div className="relative shrink-0">
-                        {/* Reduced Icon Size h-12 -> h-10 */}
+                        {/* Larger Icon Size */}
                         <div
-                          className={`h-10 w-10 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shadow-md transform group-hover:scale-110 transition-transform duration-300`}
+                          className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300`}
                         >
-                          <span className="text-lg">{item.icon}</span>
+                          <span className="text-2xl">{item.icon}</span>
                         </div>
-                        <span className="absolute -top-1.5 -right-1.5 text-base animate-bounce duration-[2000ms]">
+                        <span className="absolute -top-2.5 -right-2.5 text-xl animate-bounce duration-[2000ms]">
                           {item.emoji}
                         </span>
                       </div>
 
-                      <div className="min-w-0">
-                        <h3 className="font-heading text-sm font-bold leading-tight mb-1 text-slate-800">
+                      <div className="min-w-0 flex-grow">
+                        <h3 className="font-heading text-lg font-bold leading-tight mb-2 text-slate-800">
                           {item.title}
                         </h3>
-                        {/* Smaller text and tighter leading */}
-                        <p className="text-[11px] leading-snug text-slate-600 font-medium line-clamp-4">
+                        {/* Larger text size and relaxed leading */}
+                        <p className="text-sm leading-relaxed text-slate-600 font-medium">
                           {item.description}
                         </p>
                       </div>
@@ -171,7 +168,7 @@ export const CurriculumSection = () => {
               }`}
             >
               <img
-                src="/montesseri.png"
+                src="/montesseri.png" 
                 alt="Teacher interacting with students"
                 className="w-full h-full object-cover"
                 onError={(e) =>
