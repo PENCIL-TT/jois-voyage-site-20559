@@ -28,31 +28,42 @@ export const PhilosophySection = () => {
 
         {/* Text */}
         <div
-          className={`space-y-3 lg:space-y-4 transition-all duration-700 ${
+          className={`space-y-4 lg:space-y-6 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"
           }`}
         >
-          <div className="inline-block">
-            <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-1 text-foreground">
-              About JOIS
-            </h2>
-            <div className="h-1 bg-primary rounded-full w-24"></div>
+          <div>
+            <div className="inline-block">
+              <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-1 text-foreground">
+                About us
+              </h2>
+              <div className="h-1 bg-primary rounded-full w-20"></div>
+            </div>
+            <p className="mt-4 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
+              At <strong>Junior Odyssey International School (JOIS)</strong>, our Curriculum is designed to 
+              nurture young learners in their most formative years. Inspired by the UK’s Early 
+              Years Foundation Stage (EYFS) and enriched with global best practices, it blends 
+              play, inquiry, and creativity with a strong academic foundation.
+            </p>
           </div>
 
-          <div className="space-y-3 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
-            <p>
-              At <strong>JOIS</strong>, the Homer Eduship Curriculum is more than
-              education—it’s a voyage. From curiosity to confidence, from seeds to
-              soaring, every child is prepared to thrive in school and in life.
-            </p>
-            <p>
-              Every child is on a unique journey. The{" "}
-              <strong>Homer Eduship Curriculum</strong> fosters curiosity,
-              confidence, and independence—helping children grow in mind, body,
-              and heart. Rooted in EYFS, adapted for India, and enriched with
-              international standards, it celebrates both global relevance and
-              national meaning.
-            </p>
+          <div className="space-y-3">
+            <h3 className="font-heading text-2xl lg:text-2xl font-semibold text-primary">
+              Our Philosophy
+            </h3>
+            <div className="space-y-4 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
+              <p>
+                Every child is on a unique journey. The <strong>Ship approach</strong> fosters curiosity, confidence, 
+                and independence—helping children grow in mind, body, and heart. Rooted in 
+                EYFS, adapted for India, and enriched with international standards, it celebrates 
+                both global relevance and national meaning.
+              </p>
+              <p>
+                At <strong>JOIS</strong>, the schooling is more than education—it’s a voyage. From curiosity to 
+                confidence, from seeds to soaring, every child is prepared to thrive in school and in 
+                life.
+              </p>
+            </div>
           </div>
         </div>
       </div>
