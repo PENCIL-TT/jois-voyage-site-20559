@@ -15,13 +15,62 @@ export const CurriculumSection = () => {
   }, []);
 
   const highlights = [
-    { title: "Language & Communication", color: "from-pink-400 to-rose-500", icon: "💬", emoji: "🗣️", description: "Express, listen and connect" },
-    { title: "Physical Development", color: "from-amber-400 to-orange-500", icon: "⚽", emoji: "🤸", description: "Move, play and grow strong" },
-    { title: "Literacy & Reading", color: "from-emerald-400 to-teal-500", icon: "📚", emoji: "📖", description: "Discover stories and words" },
-    { title: "Mathematical Thinking", color: "from-blue-400 to-indigo-500", icon: "🔢", emoji: "🧮", description: "Count, solve and explore" },
-    { title: "Understanding the World", color: "from-purple-400 to-pink-500", icon: "🌍", emoji: "🔬", description: "Question, discover, wonder" },
-    { title: "Creative Arts", color: "from-yellow-400 to-amber-500", icon: "🎨", emoji: "🖌️", description: "Imagine, create, express" },
-    { title: "Social-Emotional Growth", color: "from-rose-400 to-red-500", icon: "❤️", emoji: "🤗", description: "Feel, share and care" },
+    {
+      title: "Communication and Language",
+      color: "from-pink-400 to-rose-500",
+      icon: "💬",
+      emoji: "🗣️",
+      description:
+        "We emphasize the development of strong communication skills through interactive storytelling, songs, and conversations that enhance vocabulary and comprehension.",
+    },
+    {
+      title: "Physical Development",
+      color: "from-amber-400 to-orange-500",
+      icon: "⚽",
+      emoji: "🤸",
+      description:
+        "Our curriculum includes activities that promote gross and fine motor skills, as well as health and well-being, through sports, dance, and outdoor play.",
+    },
+    {
+      title: "Personal, Social, and Emotional Development",
+      color: "from-rose-400 to-red-500",
+      icon: "❤️",
+      emoji: "🤗",
+      description:
+        "We focus on building confidence, resilience, and social skills by encouraging teamwork, empathy, and positive behaviour.",
+    },
+    {
+      title: "Communication Skills", // Literacy/Reading context
+      color: "from-emerald-400 to-teal-500",
+      icon: "📚",
+      emoji: "📖",
+      description:
+        "Early reading and writing skills are developed through phonics, storytelling, and creative writing activities that foster a love for literature.",
+    },
+    {
+      title: "Mathematics",
+      color: "from-blue-400 to-indigo-500",
+      icon: "🔢",
+      emoji: "🧮",
+      description:
+        "Children are introduced to numbers, counting, and problem-solving through engaging games and hands-on activities that make learning math fun and intuitive.",
+    },
+    {
+      title: "Understanding the World",
+      color: "from-purple-400 to-pink-500",
+      icon: "🌍",
+      emoji: "🔬",
+      description:
+        "We cultivate curiosity about the environment and cultures through science experiments, nature exploration, and discussions about global diversity.",
+    },
+    {
+      title: "Expressive Arts and Design",
+      color: "from-yellow-400 to-amber-500",
+      icon: "🎨",
+      emoji: "🖌️",
+      description:
+        "Creativity is nurtured through art, music, and drama, allowing children to express themselves and explore their imagination.",
+    },
   ];
 
   return (
@@ -32,7 +81,6 @@ export const CurriculumSection = () => {
     >
       <div className="mx-auto max-w-[1400px] px-4 md:px-6 lg:px-0 xl:px-0 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[70%_30%] gap-0 items-stretch rounded-[18px] overflow-hidden shadow-2xl">
-          
           {/* LEFT: Curriculum Content */}
           <div className="flex">
             <div
@@ -51,7 +99,8 @@ export const CurriculumSection = () => {
                       Our Curriculum
                     </h2>
                     <p className="font-body text-sm md:text-base text-white/85 mt-1 max-w-xl">
-                      Seven essential areas of learning designed to nurture confident, curious, and capable young minds
+                      Seven essential areas of learning designed to nurture
+                      confident, curious, and capable young minds
                     </p>
                   </div>
                 </div>
@@ -74,7 +123,10 @@ export const CurriculumSection = () => {
                   >
                     <div className="absolute top-2 left-2 grid grid-cols-3 gap-1 opacity-30">
                       {Array.from({ length: 9 }).map((_, i) => (
-                        <span key={i} className="h-[3px] w-[3px] rounded-full bg-slate-400/70" />
+                        <span
+                          key={i}
+                          className="h-[3px] w-[3px] rounded-full bg-slate-400/70"
+                        />
                       ))}
                     </div>
 
@@ -94,7 +146,7 @@ export const CurriculumSection = () => {
                         <h3 className="font-heading text-base md:text-lg font-bold leading-snug">
                           {item.title}
                         </h3>
-                        <p className="text-xs md:text-sm text-slate-600 mt-1">
+                        <p className="text-xs md:text-sm text-slate-600 mt-2 leading-relaxed">
                           {item.description}
                         </p>
                       </div>
@@ -116,7 +168,9 @@ export const CurriculumSection = () => {
                 src="/montesseri.png"
                 alt="Teacher with students"
                 className="w-full h-full object-cover"
-                onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
+                onError={(e) =>
+                  ((e.currentTarget as HTMLImageElement).style.display = "none")
+                }
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
             </div>
@@ -130,8 +184,8 @@ export const CurriculumSection = () => {
         alt=""
         aria-hidden="true"
         className={`pointer-events-none select-none absolute hidden xl:block right-[-12px] bottom-[-10px] w-72 drop-shadow-xl
-          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
-        `}
+        ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}
+      `}
         style={{
           animation:
             "c_drift 7.2s ease-in-out infinite, c_sway 9.4s ease-in-out infinite, c_pulse 5.6s ease-in-out infinite",
