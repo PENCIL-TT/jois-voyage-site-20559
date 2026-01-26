@@ -7,49 +7,46 @@ export const MontessoriSection: React.FC = () => {
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
-      className="w-full bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 py-10 px-4 lg:px-8"
+      className="relative w-full bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 py-10 px-4 lg:px-8 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-10">
+      <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-10">
         {/* TEXT SIDE */}
         <div
           className={`order-2 lg:order-1 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
           }`}
         >
-          <div className="mb-4">
+          <div className="mb-6">
             <h2 className="font-heading text-3xl lg:text-5xl font-bold text-gray-900 leading-tight">
-              Montessori Excellence
+              Montessori Influence
             </h2>
             <div className="mt-2 h-1 bg-rose-500 rounded-full w-28" />
           </div>
 
-          <div className="space-y-3 font-body text-base lg:text-lg leading-relaxed text-gray-700">
-            <p>
-              Our Montessori-inspired environment is carefully prepared to
-              support independence, concentration, and a love for learning. Each
-              material has a specific purpose and invites exploration.
-            </p>
-            <p>
-              <span className="font-semibold text-rose-500">
-                Prepared Environment:
-              </span>{" "}
-              Thoughtfully designed spaces that encourage self-directed learning
-              and discovery.
-            </p>
-            <p>
-              <span className="font-semibold text-yellow-500">
-                Hands-On Materials:
-              </span>{" "}
-              Concrete learning tools that make abstract concepts tangible and
-              accessible.
-            </p>
-            <p>
-              <span className="font-semibold text-green-600">
-                Mixed-Age Groups:
-              </span>{" "}
-              Collaborative learning across ages fosters mentorship, empathy,
-              and social skills.
-            </p>
+          <div className="space-y-6 font-body text-base lg:text-lg leading-relaxed text-gray-700">
+            {/* Subsection 1 */}
+            <div>
+              <h3 className="text-xl font-bold text-rose-500 mb-2">
+                Philosophy & Structure
+              </h3>
+              <p>
+                Emphasizes self-directed, hands-on learning in a prepared
+                environment. Children choose activities that interest them,
+                developing independence and concentration. Mixed-age classrooms
+                foster peer learning.
+              </p>
+            </div>
+
+            {/* Subsection 2 */}
+            <div>
+              <h3 className="text-xl font-bold text-amber-600 mb-2">
+                Teacher’s Role
+              </h3>
+              <p>
+                Guides through observation, introducing materials when
+                appropriate and supporting “help me to do it alone” moments.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -60,7 +57,7 @@ export const MontessoriSection: React.FC = () => {
           }`}
         >
           <img
-            src="/arts.png" // ✅ since image is inside /public
+            src="/arts.png"
             alt="Montessori learning activities"
             loading="lazy"
             decoding="async"
@@ -68,6 +65,14 @@ export const MontessoriSection: React.FC = () => {
           />
         </div>
       </div>
+
+      {/* DECORATIVE IMAGE 5.png */}
+      <img
+        src="/5.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute bottom-[-10px] right-[-10px] w-32 md:w-48 lg:w-64 opacity-100 pointer-events-none select-none z-0"
+      />
     </section>
   );
 };
