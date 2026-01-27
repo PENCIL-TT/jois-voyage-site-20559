@@ -7,7 +7,7 @@ export const ScheduleSection = () => {
 
   const scheduleItems = [
     {
-      time: "9:00 AM",
+      time: "9:30 AM",
       title: "Starting the Day with Smiles",
       description:
         "Circle time, greetings, settling in with morning songs and activities",
@@ -33,7 +33,7 @@ export const ScheduleSection = () => {
     },
     {
       time: "12:30 PM",
-      title: "Wrap-up Time (Play Group & Pre-KG)",
+      title: "Wrap-up Time (Toddlers & Pre-KG)",
       description: "Storytime, reflection, and getting ready to go home",
       tone: {
         bg: "bg-blue-100",
@@ -57,7 +57,7 @@ export const ScheduleSection = () => {
       img: "/003.png",
     },
     {
-      time: "1:00 PM",
+      time: "2:00 PM",
       title: "Time to Head Home",
       description:
         "Saying goodbye, heading home with smiles and stories to share",
