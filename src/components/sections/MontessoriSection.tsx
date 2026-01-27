@@ -66,13 +66,12 @@ export const MontessoriSection: React.FC = () => {
         </div>
       </div>
 
-      {/* DECORATIVE IMAGE 5.png - Animated and moved up */}
+      {/* DECORATIVE IMAGE 5.png - Hidden on Mobile and Tablet, Visible on Desktop (lg) */}
       <img
         src="/5.png"
         alt=""
         aria-hidden="true"
-        // Changed bottom position from -12 to 4 to move it up
-        className="absolute bottom-4 right-0 w-40 md:w-56 lg:w-72 opacity-100 pointer-events-none select-none z-20 drop-shadow-lg"
+        className="hidden lg:block absolute bottom-4 right-0 lg:w-72 opacity-100 pointer-events-none select-none z-20 drop-shadow-lg"
         style={{
           animation: "c_float 4s ease-in-out infinite",
         }}
