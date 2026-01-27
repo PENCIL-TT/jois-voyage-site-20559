@@ -1,5 +1,4 @@
 import { Sun, Moon, Heart, Shield, Clock, Users } from "lucide-react";
-import { Card } from "@/components/ui/card";
 
 export const DaycareSection = () => {
   const dayCareFeatures = [
@@ -24,91 +23,83 @@ export const DaycareSection = () => {
   ];
 
   return (
-    <section 
-      id="daycare"
-      className="w-full bg-gradient-to-b from-yellow-50 to-pink-50 px-6 lg:px-16 py-16 lg:py-20"
-    >
-      {/* Playful header */}
-      <div className="text-center mb-12">
-        <div className="flex justify-center gap-2 mb-4">
-          <div className="w-16 h-16 bg-yellow-300 rounded-full flex items-center justify-center rotate-12 animate-pulse">
-            <Sun className="w-10 h-10 text-yellow-600" />
+    <section id="daycare" className="w-full bg-slate-50 px-6 lg:px-16 py-16 lg:py-20 font-sans">
+      {/* Container to match the split-card look */}
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row shadow-2xl rounded-[40px] overflow-hidden bg-white">
+        
+        {/* Left Side: Day Care (Yellow) */}
+        <div className="relative flex-1 bg-[#FCD34D] p-10 md:p-16">
+          {/* Decorative Sun & Clouds */}
+          <div className="absolute top-[-20px] right-10 flex items-center">
+            <div className="bg-yellow-400 w-16 h-16 rounded-full blur-sm opacity-80" />
+            <div className="absolute -bottom-2 -left-4 bg-white/40 w-12 h-6 rounded-full blur-md" />
           </div>
-          <div className="w-16 h-16 bg-indigo-300 rounded-full flex items-center justify-center -rotate-12 animate-pulse" style={{ animationDelay: '0.5s' }}>
-            <Moon className="w-10 h-10 text-indigo-600" />
+
+          <div className="relative z-10">
+            <h2 className="text-[#1E3A8A] text-4xl font-black leading-tight mb-2">
+              Day Care
+            </h2>
+            <h3 className="text-[#1E3A8A] text-2xl font-bold mb-10">
+              Care Beyond School Hours
+            </h3>
+            
+            <ul className="space-y-6">
+              {dayCareFeatures.map((f, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <span className="text-[#1E3A8A] text-xl mt-1">•</span>
+                  <span className="text-[#1E3A8A] text-lg font-medium leading-snug">{f}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <h2 className="font-heading text-4xl md:text-5xl font-black text-slate-900 mb-3 tracking-tight">
-          Day Care & Extended Care at JOIS 🌟
-        </h2>
-        <p className="font-body text-lg text-slate-700 max-w-2xl mx-auto">
-          At JOIS, we understand that today’s family needs safe, nurturing, and flexible care options for 
-their children. Our Day Care and Extended Care programs are designed to provide a home-like 
-environment where children feel secure, loved, and engaged — no matter the hour.
-        </p>
-      </div>
 
-      {/* Colorful cards */}
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 mb-12">
-        <div className="bg-gradient-to-br from-yellow-200 to-orange-200 p-8 rounded-3xl shadow-lg border-4 border-white transform hover:scale-105 transition-transform">
-          <div className="bg-white w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-md">
-            <Sun className="w-8 h-8 text-orange-500" />
+        {/* Right Side: Extended Care (Deep Blue) */}
+        <div className="relative flex-1 bg-[#1E3A8A] p-10 md:p-16">
+          {/* Decorative Moon & Stars */}
+          <div className="absolute top-4 right-10 opacity-80">
+             <div className="w-12 h-12 bg-slate-200 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.5)]" />
+             {/* Small CSS Stars could go here */}
           </div>
-          <h3 className="font-heading text-3xl font-black text-orange-900 mb-3">
-            Day Care ☀️
-          </h3>
-          <p className="text-orange-800 font-bold mb-4">Care Beyond School Hours</p>
-          <ul className="space-y-2">
-            {dayCareFeatures.map((f, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <span className="text-2xl">•</span>
-                <span className="text-orange-900">{f}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
 
-        <div className="bg-gradient-to-br from-blue-200 to-purple-200 p-8 rounded-3xl shadow-lg border-4 border-white transform hover:scale-105 transition-transform">
-          <div className="bg-white w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-md">
-            <Moon className="w-8 h-8 text-indigo-500" />
+          <div className="relative z-10">
+            <h2 className="text-white text-4xl font-black leading-tight mb-2">
+              Extended Care
+            </h2>
+            <h3 className="text-white text-2xl font-bold mb-10">
+              Peace of Mind for Parents
+            </h3>
+            
+            <ul className="space-y-6">
+              {extendedCareFeatures.map((f, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <span className="text-white text-xl mt-1">•</span>
+                  <span className="text-white text-lg font-medium leading-snug">{f}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <h3 className="font-heading text-3xl font-black text-indigo-900 mb-3">
-            Extended Care 🌙
-          </h3>
-          <p className="text-indigo-800 font-bold mb-4">Peace of Mind for Parents</p>
-          <ul className="space-y-2">
-            {extendedCareFeatures.map((f, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <span className="text-2xl">•</span>
-                <span className="text-indigo-900">{f}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
-      {/* Fun benefits */}
-      <div className="max-w-5xl mx-auto">
-        <h3 className="font-heading text-3xl font-black text-center mb-8 text-slate-900">
+      {/* Benefits Section below the main graphic */}
+      <div className="max-w-5xl mx-auto mt-20">
+        <h3 className="text-3xl font-black text-center mb-10 text-slate-900">
           ✨ Why Parents Love JOIS Care ✨
         </h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {benefits.map((b, i) => (
             <div
               key={i}
-              className="bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 hover:border-slate-300 transition-all text-center transform hover:-rotate-1"
+              className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 text-center hover:shadow-md transition-shadow"
             >
-              <div className={`w-14 h-14 mx-auto mb-3 rounded-full ${b.color} flex items-center justify-center`}>
+              <div className={`w-14 h-14 mx-auto mb-4 rounded-2xl ${b.color} flex items-center justify-center`}>
                 <b.icon className="w-7 h-7" />
               </div>
-              <p className="font-body font-semibold text-slate-700 text-sm">{b.text}</p>
+              <p className="font-bold text-slate-800 text-sm leading-relaxed">{b.text}</p>
             </div>
           ))}
         </div>
-        
-        <p className="font-body text-base text-slate-700 mt-10 text-center max-w-3xl mx-auto">
-          At JOIS, both Day Care and Extended Care are about more than supervision—they are about creating a space where children feel happy, secure, and cared for while families balance their busy lives.
-        </p>
       </div>
     </section>
   );
