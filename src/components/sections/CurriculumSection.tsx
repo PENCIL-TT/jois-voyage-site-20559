@@ -21,7 +21,7 @@ export const CurriculumSection = () => {
       icon: "💬",
       emoji: "🗣️",
       description:
-        "We emphasize strong communication skills through storytelling, songs, and conversations that enhance vocabulary.",
+        "We emphasize the development of strong communication skills through interactive storytelling, songs, and conversations that enhance vocabulary and comprehension.",
     },
     {
       title: "Physical Development",
@@ -29,15 +29,15 @@ export const CurriculumSection = () => {
       icon: "⚽",
       emoji: "🤸",
       description:
-        "Activities that promote gross and fine motor skills, health and well-being through sports, dance, and outdoor play.",
+        "Our curriculum includes activities that promote gross and fine motor skills, as well as health and well-being, through sports, dance, and outdoor play.",
     },
     {
-      title: "Social & Emotional Growth",
+      title: "Personal, Social, and Emotional Development",
       color: "from-rose-400 to-red-500",
       icon: "❤️",
       emoji: "🤗",
       description:
-        "Building confidence, resilience, and social skills by encouraging teamwork, empathy, and positive behaviour.",
+        "We focus on building confidence, resilience, and social skills by encouraging teamwork, empathy, and positive behaviour.",
     },
     {
       title: "Communication Skills",
@@ -45,7 +45,7 @@ export const CurriculumSection = () => {
       icon: "📚",
       emoji: "📖",
       description:
-        "Early reading and writing skills developed through phonics and creative writing to foster a love for literature.",
+        "Early reading and writing skills are developed through phonics, storytelling, and creative writing activities that foster a love for literature.",
     },
     {
       title: "Mathematics",
@@ -53,7 +53,7 @@ export const CurriculumSection = () => {
       icon: "🔢",
       emoji: "🧮",
       description:
-        "Introduction to numbers, counting, and problem-solving through engaging games that make math fun and intuitive.",
+        "Children are introduced to numbers, counting, and problem-solving through engaging games and hands-on activities that make learning math fun and intuitive.",
     },
     {
       title: "Understanding the World",
@@ -61,7 +61,7 @@ export const CurriculumSection = () => {
       icon: "🌍",
       emoji: "🔬",
       description:
-        "Cultivating curiosity about nature and cultures through science experiments and discussions on diversity.",
+        "We cultivate curiosity about the environment and cultures through science experiments, nature exploration, and discussions about global diversity.",
     },
     {
       title: "Expressive Arts & Design",
@@ -69,7 +69,7 @@ export const CurriculumSection = () => {
       icon: "🎨",
       emoji: "🖌️",
       description:
-        "Nurturing creativity through art, music, and drama, allowing children to express themselves and explore imagination.",
+        "Creativity is nurtured through art, music, and drama, allowing children to express themselves and explore their imagination.",
     },
   ];
 
