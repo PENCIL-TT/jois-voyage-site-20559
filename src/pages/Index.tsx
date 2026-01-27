@@ -5,6 +5,7 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { Header } from "@/components/layout/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
+import UniqueSection from "@/components/sections/UniqueSection"; // ✅ NEW
 import { ShipSection } from "@/components/sections/ShipSection";
 import { VisionMissionSection } from "@/components/sections/VisionMissionSection";
 import { CurriculumSection } from "@/components/sections/CurriculumSection";
@@ -21,7 +22,7 @@ const Index = () => {
   const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
-  /* Scroll progress (Header + Back to Top button) */
+  /* Scroll progress */
   useEffect(() => {
     const updateProgress = () => {
       const el = document.scrollingElement || document.documentElement;
@@ -40,19 +41,17 @@ const Index = () => {
     };
   }, []);
 
-  /* ✅ HANDLE PROGRAM PAGE REDIRECT */
+  /* Program redirect */
   useEffect(() => {
     if (location.state?.scrollTo === "programs") {
       setTimeout(() => {
-        const el = document.getElementById("programs");
-        el?.scrollIntoView({ behavior: "smooth" });
-
-        // ✅ clear state to prevent re-scroll on refresh
+        document.getElementById("programs")?.scrollIntoView({
+          behavior: "smooth",
+        });
         window.history.replaceState({}, document.title);
       }, 150);
     }
   }, [location.state]);
-
 
   return (
     <>
@@ -61,6 +60,10 @@ const Index = () => {
       <main className="pt-16 lg:pt-20 space-y-0">
         <HeroSection />
         <PhilosophySection />
+
+        {/* ✅ WHAT MAKES US UNIQUE */}
+        <UniqueSection />
+
         <VisionMissionSection />
         <ShipSection />
 
