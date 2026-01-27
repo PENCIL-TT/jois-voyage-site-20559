@@ -16,9 +16,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Still calculate isScrolled for the background transition
-  const isScrolled = scrollProgress > 5 || location.pathname !== "/";
-
   const handleNavClick = (sectionId: string) => {
     setIsMenuOpen(false);
     if (sectionId === "founder") return navigate("/founders");
@@ -46,22 +43,17 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-white border-b shadow-sm" 
-          : "bg-transparent border-transparent"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm"
     >
       {/* Scroll progress bar */}
       <div
-        className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-opacity duration-300"
+        className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green"
         style={{ 
           width: `${scrollProgress}%`,
-          opacity: isScrolled ? 1 : 0 
+          opacity: scrollProgress > 0 ? 1 : 0 
         }}
       />
 
-      {/* Container width at 95% */}
       <div className="max-w-[95%] mx-auto px-2 sm:px-4 h-20 flex items-center justify-between">
 
         {/* LOGO SECTION */}
@@ -71,7 +63,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         >
           <img src={logo} alt="JOIS Logo" className="h-12 w-auto" />
           <div className="hidden sm:block">
-            {/* Text color set to permanent black */}
             <h1 className="font-bold text-lg leading-tight text-black">
               <span className="text-jois-pink">Junior</span>{" "}
               <span className="text-jois-green">Odyssey</span>
@@ -82,32 +73,31 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </div>
         </div>
 
-        {/* INLINE MENU */}
+        {/* INLINE MENU - Hover removed */}
         <nav className="hidden xl:flex items-center gap-8">
           {navItems.map(([id, label]) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              // Permanent black text color
-              className="text-base font-semibold text-black hover:text-jois-blue transition-colors"
+              className="text-base font-semibold text-black"
             >
               {label}
             </button>
           ))}
         </nav>
 
-        {/* BUTTONS */}
+        {/* BUTTONS - Hover opacity removed */}
         <div className="flex items-center gap-3">
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className="hidden xl:flex bg-jois-pink text-white h-10 px-6 hover:opacity-90 font-bold rounded-full"
+            className="hidden xl:flex bg-jois-pink text-white h-10 px-6 font-bold rounded-full"
           >
             Apply Now
           </Button>
 
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="hidden lg:flex bg-jois-blue text-white h-10 px-6 hover:opacity-90 font-bold rounded-full"
+            className="hidden lg:flex bg-jois-blue text-white h-10 px-6 font-bold rounded-full"
           >
             Contact Us
           </Button>
@@ -115,7 +105,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           <div className="xl:hidden">
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
-                {/* Menu icon set to black */}
                 <Button variant="ghost" size="icon" className="text-black">
                   <Menu className="h-7 w-7" />
                 </Button>
@@ -126,7 +115,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                     <button
                       key={id}
                       onClick={() => handleNavClick(id)}
-                      className="text-xl font-medium text-left text-black hover:text-jois-blue"
+                      className="text-xl font-medium text-left text-black"
                     >
                       {label}
                     </button>
