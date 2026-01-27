@@ -14,6 +14,7 @@ import { ProgramsSection } from "@/components/sections/ProgramsSection";
 import { ScheduleSection } from "@/components/sections/ScheduleSection";
 import { DaycareSection } from "@/components/sections/DaycareSection";
 import { SafetySection } from "@/components/sections/SafetySection";
+import { HealthSafetySection } from "@/components/sections/HealthSafetySection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 
 const Index = () => {
@@ -77,6 +78,7 @@ const Index = () => {
         <ActivitiesSection />
         <ScheduleSection />
         <DaycareSection />
+        <HealthSafetySection />
         <SafetySection />
         <ClosingSection />
       </main>
