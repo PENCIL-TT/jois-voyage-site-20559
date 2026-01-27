@@ -39,10 +39,12 @@ export const DaycareSection = () => {
           </div>
         </div>
         <h2 className="font-heading text-4xl md:text-5xl font-black text-slate-900 mb-3 tracking-tight">
-          Day Care & Extended Care 🌟
+          Day Care & Extended Care at JOIS 🌟
         </h2>
         <p className="font-body text-lg text-slate-700 max-w-2xl mx-auto">
-          Where happy kids and peace of mind come together!
+          At JOIS, we understand that today’s family needs safe, nurturing, and flexible care options for 
+their children. Our Day Care and Extended Care programs are designed to provide a home-like 
+environment where children feel secure, loved, and engaged—no ma er the hour.
         </p>
       </div>
 
