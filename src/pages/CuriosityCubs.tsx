@@ -72,7 +72,7 @@ const CuriosityCubs = () => {
                 </h1>
 
                 <p className="font-body text-xl lg:text-2xl text-foreground/70 font-semibold">
-                  3 – 4 years
+                 (3 - 4 years | Pre-KG)
                 </p>
               </div>
 
