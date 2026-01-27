@@ -26,7 +26,7 @@ export const HealthSafetySection = () => {
           {/* Card 1: Paediatrician On Call */}
           <div className="group bg-jois-blue rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 md:gap-10 overflow-hidden transition-all duration-300">
             {/* Image Container - Removed the white box/padding */}
-            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 overflow-hidden rounded-2xl shadow-lg">
+            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 overflow-hidden rounded-2xl ">
               <img
                 src={DoctorImg}
                 alt="Paediatrician"
@@ -56,7 +56,7 @@ export const HealthSafetySection = () => {
             </div>
 
             {/* Image Container - Removed the white box/padding */}
-            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 overflow-hidden rounded-2xl shadow-lg">
+            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 overflow-hidden rounded-2xl ">
               <img
                 src={NurseImg}
                 alt="Nurse"
