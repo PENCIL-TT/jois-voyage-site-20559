@@ -26,16 +26,14 @@ export const SafetySection = () => {
 
   const VIDEO_SRC = "/cctv.mp4";
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoError, setVideoError] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [videoLoaded, setVideoLoaded] = useState(false);
 
   return (
-    <section className="w-full bg-white px-6 lg:px-16 pt-24 pb-16 lg:pt-32 lg:pb-20"> {/* Increased top padding */}
+    <section className="w-full bg-white px-6 lg:px-16 pt-32 pb-16 lg:pt-40 lg:pb-24"> {/* Increased pt-32/pt-40 to move content down */}
       <div className="max-w-6xl mx-auto"> 
         
         {/* Header */}
-        <div className="text-center mb-20 md:mb-24"> {/* Increased bottom margin for header */}
+        <div className="text-center mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 px-5 py-2 bg-white rounded-full shadow-md mb-4 border border-blue-200">
             <Shield className="w-5 h-5 text-blue-500" />
             <span className="text-sm font-black text-blue-600 uppercase tracking-wider">Your Child’s Safety, Your Peace of Mind</span>
@@ -49,11 +47,11 @@ export const SafetySection = () => {
           </p>
         </div>
 
-        {/* Side-by-Side Content */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+        {/* Side-by-Side Content - items-center aligns left and right vertically */}
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           
-          {/* Left Column: Visuals - Kept exactly the same */}
-          <div className="space-y-4">
+          {/* Left Column: Visuals */}
+          <div className="w-full">
             <div className="bg-white rounded-3xl p-4 shadow-xl border border-slate-200">
               <div className="aspect-video bg-slate-100 rounded-2xl relative overflow-hidden group">
                 <video
@@ -78,14 +76,14 @@ export const SafetySection = () => {
                 </div>
               </div>
 
-              {/* Grid Gallery - Kept images as placeholders for your existing content */}
+              {/* Grid Gallery */}
               <div className="grid grid-cols-3 gap-3 mt-4">
                 {[
                   "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=80",
                   "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80",
                   "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&q=80",
                 ].map((src, i) => (
-                  <div key={i} className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-100 shadow-inner">
+                  <div key={i} className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-100">
                      <img 
                       src={src} 
                       className="w-full h-full object-cover" 
@@ -134,15 +132,6 @@ export const SafetySection = () => {
           </div>
 
         </div>
-
-        {/* Footer Note */}
-        <div className="mt-20 text-center border-t border-slate-100 pt-10">
-          <p className="text-slate-500 italic max-w-3xl mx-auto leading-relaxed">
-            At JOIS, CCTV live access isn’t just about security—it’s about building a trusting 
-            partnership with parents and ensuring every child grows in a space that is safe, open, and nurturing.
-          </p>
-        </div>
-
       </div>
     </section>
   );
