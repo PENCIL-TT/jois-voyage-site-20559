@@ -44,7 +44,7 @@ export const DaycareSection = () => {
         <p className="font-body text-lg text-slate-700 max-w-2xl mx-auto">
           At JOIS, we understand that today’s family needs safe, nurturing, and flexible care options for 
 their children. Our Day Care and Extended Care programs are designed to provide a home-like 
-environment where children feel secure, loved, and engaged—no ma er the hour.
+environment where children feel secure, loved, and engaged — no matter the hour.
         </p>
       </div>
 
