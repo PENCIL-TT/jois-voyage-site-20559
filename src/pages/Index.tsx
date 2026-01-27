@@ -5,8 +5,9 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { Header } from "@/components/layout/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
-import { ShipSection } from "@/components/sections/ShipSection";
+import { UniqueFeatures } from "@/components/sections/UniqueFeatures"; // ✅ New Component
 import { VisionMissionSection } from "@/components/sections/VisionMissionSection";
+import { ShipSection } from "@/components/sections/ShipSection";
 import { CurriculumSection } from "@/components/sections/CurriculumSection";
 import { MontessoriSection } from "@/components/sections/MontessoriSection";
 import { ActivitiesSection } from "@/components/sections/ActivitiesSection";
@@ -21,7 +22,7 @@ const Index = () => {
   const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
-  /* Scroll progress (Header + Back to Top button) */
+  /* Scroll progress logic */
   useEffect(() => {
     const updateProgress = () => {
       const el = document.scrollingElement || document.documentElement;
@@ -40,31 +41,36 @@ const Index = () => {
     };
   }, []);
 
-  /* ✅ HANDLE PROGRAM PAGE REDIRECT */
+  /* Handle Program Page Redirect */
   useEffect(() => {
     if (location.state?.scrollTo === "programs") {
       setTimeout(() => {
         const el = document.getElementById("programs");
         el?.scrollIntoView({ behavior: "smooth" });
-
-        // ✅ clear state to prevent re-scroll on refresh
         window.history.replaceState({}, document.title);
       }, 150);
     }
   }, [location.state]);
 
-
   return (
     <>
       <Header scrollProgress={scrollProgress} />
 
-      <main className="pt-16 lg:pt-20 space-y-0">
+      <main className="pt-16 lg:pt-20 space-y-0 overflow-hidden">
         <HeroSection />
-        <PhilosophySection />
+        
+        <section className="bg-white">
+          <PhilosophySection />
+        </section>
+
+        {/* ✅ ADDED UNIQUE FEATURES SECTION HERE */}
+        <UniqueFeatures />
+
         <VisionMissionSection />
+        
         <ShipSection />
 
-        {/* ✅ PROGRAMS ANCHOR */}
+        {/* PROGRAMS ANCHOR */}
         <section id="programs" className="scroll-mt-24 lg:scroll-mt-28">
           <ProgramsSection />
         </section>
