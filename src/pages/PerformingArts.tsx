@@ -1,14 +1,29 @@
+import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Music, Home } from "lucide-react";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const PerformingArts = () => {
   const navigate = useNavigate();
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const el = document.scrollingElement || document.documentElement;
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      const progress = maxScroll > 0 ? (el.scrollTop / maxScroll) * 100 : 0;
+      setScrollProgress(progress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    return () => window.removeEventListener("scroll", updateProgress);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
-      <Header scrollProgress={0} />
+      <Header scrollProgress={scrollProgress} />
 
       {/* Hero Section (same finish as Art & Craft) */}
       <section
@@ -135,6 +150,8 @@ const PerformingArts = () => {
           </div>
         </div>
       </section>
+
+      <ScrollToTopButton scrollProgress={scrollProgress} />
     </div>
   );
 };

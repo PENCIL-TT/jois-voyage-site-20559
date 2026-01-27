@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const OdysseyOwls = () => {
   const navigate = useNavigate();
@@ -139,6 +140,8 @@ const OdysseyOwls = () => {
           </div>
         </section>
       </main>
+
+      <ScrollToTopButton scrollProgress={scrollProgress} />
     </>
   );
 };

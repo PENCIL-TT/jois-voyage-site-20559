@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { ClosingSection } from "@/components/sections/ClosingSection";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Briefcase } from "lucide-react";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 // The Hiring Form URL
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMCc8_TbeNV_imO6nE93-kDbQsO04b84hi7NcA8fwfG9iCAg/viewform";
@@ -64,6 +65,8 @@ const SimpleFormLanding: React.FC = () => {
 
       {/* 3. FOOTER */}
       <ClosingSection />
+
+      <ScrollToTopButton scrollProgress={scrollProgress} />
     </div>
   );
 };
