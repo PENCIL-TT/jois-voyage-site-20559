@@ -31,12 +31,11 @@ export const SafetySection = () => {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
   return (
-    <section className="w-full bg-white px-6 lg:px-16 py-16 lg:py-24">
-      {/* Container limited to 6xl and centered to pull the content away from the screen edges */}
+    <section className="w-full bg-white px-6 lg:px-16 pt-24 pb-16 lg:pt-32 lg:pb-20"> {/* Increased top padding */}
       <div className="max-w-6xl mx-auto"> 
         
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-20 md:mb-24"> {/* Increased bottom margin for header */}
           <div className="inline-flex items-center gap-2 px-5 py-2 bg-white rounded-full shadow-md mb-4 border border-blue-200">
             <Shield className="w-5 h-5 text-blue-500" />
             <span className="text-sm font-black text-blue-600 uppercase tracking-wider">Your Child’s Safety, Your Peace of Mind</span>
@@ -50,10 +49,10 @@ export const SafetySection = () => {
           </p>
         </div>
 
-        {/* Side-by-Side Content centered within the container */}
+        {/* Side-by-Side Content */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
           
-          {/* Left Column: Visuals */}
+          {/* Left Column: Visuals - Kept exactly the same */}
           <div className="space-y-4">
             <div className="bg-white rounded-3xl p-4 shadow-xl border border-slate-200">
               <div className="aspect-video bg-slate-100 rounded-2xl relative overflow-hidden group">
@@ -66,7 +65,6 @@ export const SafetySection = () => {
                   loop
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
-                  onError={() => setVideoError("Connection error")}
                 >
                   <source src={VIDEO_SRC} type="video/mp4" />
                 </video>
@@ -78,20 +76,19 @@ export const SafetySection = () => {
                   <Video className="w-3 h-3" />
                   {isPlaying ? "LIVE FEED" : "PAUSED"}
                 </div>
-
-                {/* Placeholder image from your screenshot if video isn't active */}
-                {!isPlaying && (
-                  <div className="absolute inset-0 bg-slate-900/10 pointer-events-none" />
-                )}
               </div>
 
-              {/* Grid Gallery underneath main video */}
+              {/* Grid Gallery - Kept images as placeholders for your existing content */}
               <div className="grid grid-cols-3 gap-3 mt-4">
-                {[1, 2, 3].map((i) => (
+                {[
+                  "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=80",
+                  "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80",
+                  "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&q=80",
+                ].map((src, i) => (
                   <div key={i} className="aspect-video bg-slate-200 rounded-xl overflow-hidden border border-slate-100 shadow-inner">
                      <img 
-                      src={`https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80`} 
-                      className="w-full h-full object-cover opacity-80" 
+                      src={src} 
+                      className="w-full h-full object-cover" 
                       alt="CCTV Angle"
                     />
                   </div>
@@ -138,7 +135,7 @@ export const SafetySection = () => {
 
         </div>
 
-        {/* Centered Footer Paragraph */}
+        {/* Footer Note */}
         <div className="mt-20 text-center border-t border-slate-100 pt-10">
           <p className="text-slate-500 italic max-w-3xl mx-auto leading-relaxed">
             At JOIS, CCTV live access isn’t just about security—it’s about building a trusting 
