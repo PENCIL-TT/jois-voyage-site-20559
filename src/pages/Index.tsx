@@ -62,7 +62,6 @@ const Index = () => {
         <PhilosophySection />
 
         {/* ✅ WHAT MAKES US UNIQUE */}
-        <UniqueSection />
 
         <VisionMissionSection />
         <ShipSection />
@@ -78,6 +77,7 @@ const Index = () => {
         <ScheduleSection />
         <DaycareSection />
         <HealthSafetySection />
+        <UniqueSection />
         <SafetySection />
         <ClosingSection />
       </main>
