@@ -1,7 +1,6 @@
-import heroImage from "@/assets/hero-children.jpg";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import React from "react";
-import { Globe, Balloon, BookOpen, Leaf } from "lucide-react"; // Using Lucide for clean icons
+import { Globe, Leaf, Sparkles } from "lucide-react";
 
 export const PhilosophySection = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
@@ -9,26 +8,49 @@ export const PhilosophySection = () => {
   const uniqueFeatures = [
     {
       title: "Joyful Learning",
-      icon: <Balloon className="w-10 h-10 lg:w-12 lg:h-12" />,
-      bgColor: "bg-[#4285F4]", // Blue
+      // Custom Balloon SVG to match the image precisely
+      icon: (
+        <svg 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          strokeWidth="2" 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+          className="w-10 h-10 lg:w-12 lg:h-12"
+        >
+          <path d="M12 2a7 7 0 0 1 7 7c0 2.3-1.2 4.3-3 5.4V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4.6A7 7 0 0 1 5 9a7 7 0 0 1 7-7Z" />
+          <path d="M12 21v-3" />
+        </svg>
+      ),
+      bgColor: "bg-[#4285F4]",
       rounded: "rounded-tl-[40px] rounded-br-[40px] lg:rounded-tl-[60px]",
     },
     {
       title: "Global Standards, local roots",
       icon: <Globe className="w-10 h-10 lg:w-12 lg:h-12" />,
-      bgColor: "bg-[#4FB346]", // Green
+      bgColor: "bg-[#4FB346]",
       rounded: "rounded-tr-[40px] rounded-bl-[40px] lg:rounded-tr-[60px]",
     },
     {
       title: "Montessori & Nature Blend",
-      icon: <div className="text-2xl font-bold border-2 border-white p-1 rounded">ABC</div>,
-      bgColor: "bg-[#E91E63]", // Pink/Red
+      // Custom ABC Blocks
+      icon: (
+        <div className="flex flex-col items-center gap-1">
+          <div className="bg-white text-[#E91E63] text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-sm">A</div>
+          <div className="flex gap-1">
+            <div className="bg-white text-[#E91E63] text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-sm">B</div>
+            <div className="bg-white text-[#E91E63] text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-sm">C</div>
+          </div>
+        </div>
+      ),
+      bgColor: "bg-[#E91E63]",
       rounded: "rounded-bl-[40px] rounded-tr-[40px] lg:rounded-bl-[60px]",
     },
     {
       title: "Holistic Growth",
       icon: <Leaf className="w-10 h-10 lg:w-12 lg:h-12" />,
-      bgColor: "bg-[#F4B400]", // Yellow/Gold
+      bgColor: "bg-[#F4B400]",
       rounded: "rounded-br-[40px] rounded-tl-[40px] lg:rounded-br-[60px]",
     },
   ];
@@ -59,50 +81,54 @@ export const PhilosophySection = () => {
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"
           }`}
         >
-          {/* About & Philosophy */}
-          <div className="space-y-6">
-            <div>
-              <div className="inline-block">
-                <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-1 text-foreground">
-                  About us
-                </h2>
-                <div className="h-1 bg-primary rounded-full w-20"></div>
-              </div>
-              <p className="mt-4 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
-                At <strong>Junior Odyssey International School (JOIS)</strong>, our Curriculum is designed to 
-                nurture young learners in their most formative years. Inspired by the UK’s Early 
-                Years Foundation Stage (EYFS) and enriched with global best practices, it blends 
-                play, inquiry, and creativity with a strong academic foundation.
-              </p>
+          <div>
+            <div className="inline-block">
+              <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-1 text-foreground">
+                About us
+              </h2>
+              <div className="h-1 bg-primary rounded-full w-20"></div>
             </div>
+            <p className="mt-4 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
+              At <strong>Junior Odyssey International School (JOIS)</strong>, our Curriculum is designed to 
+              nurture young learners in their most formative years. Inspired by the UK’s Early 
+              Years Foundation Stage (EYFS) and enriched with global best practices, it blends 
+              play, inquiry, and creativity with a strong academic foundation.
+            </p>
+          </div>
 
-            <div className="space-y-3">
-              <h3 className="font-heading text-2xl font-semibold text-primary">
-                Our Philosophy
-              </h3>
-              <p className="font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
+          <div className="space-y-3">
+            <h3 className="font-heading text-2xl font-semibold text-primary">
+              Our Philosophy
+            </h3>
+            <div className="space-y-4 font-body text-[15.5px] lg:text-[17px] text-foreground/80 leading-[1.65]">
+              <p>
                 Every child is on a unique journey. The <strong>Ship approach</strong> fosters curiosity, confidence, 
                 and independence—helping children grow in mind, body, and heart. Rooted in 
                 EYFS, adapted for India, and enriched with international standards.
               </p>
+              <p>
+                At <strong>JOIS</strong>, the schooling is more than education—it’s a voyage. From curiosity to 
+                confidence, from seeds to soaring, every child is prepared to thrive in school and in 
+                life.
+              </p>
             </div>
           </div>
 
-          {/* NEW: What Makes Us Unique Section */}
+          {/* Unique Features Grid */}
           <div className="pt-4">
             <h3 className="font-heading text-xl font-bold text-foreground mb-6 flex items-center gap-2">
               What Makes Us Unique?
               <span className="h-px flex-1 bg-muted-foreground/20"></span>
             </h3>
             
-            <div className="grid grid-cols-2 gap-3 md:gap-4">
+            <div className="grid grid-cols-2 gap-3 md:gap-4 max-w-md lg:max-w-full">
               {uniqueFeatures.map((feature, idx) => (
                 <div
                   key={idx}
-                  className={`${feature.bgColor} ${feature.rounded} p-6 flex flex-col items-center justify-center text-center text-white shadow-lg transition-transform hover:scale-[1.02] duration-300 min-h-[160px] md:min-h-[180px]`}
+                  className={`${feature.bgColor} ${feature.rounded} p-6 flex flex-col items-center justify-center text-center text-white shadow-lg transition-transform hover:scale-[1.03] duration-300 min-h-[150px] md:min-h-[170px]`}
                 >
-                  <div className="mb-3 opacity-90">{feature.icon}</div>
-                  <h4 className="font-heading font-bold text-sm md:text-lg leading-tight">
+                  <div className="mb-3 opacity-95">{feature.icon}</div>
+                  <h4 className="font-heading font-bold text-sm md:text-base lg:text-lg leading-tight">
                     {feature.title}
                   </h4>
                 </div>
@@ -129,9 +155,21 @@ export const PhilosophySection = () => {
       />
 
       <style>{`
-        @keyframes p_bob { 0%, 50%, 100% { transform: translateY(0) } 25% { transform: translateY(-7px) } 75% { transform: translateY(-4px) } }
-        @keyframes p_swing { 0%, 100% { rotate: -1.6deg } 25% { rotate: 1deg } 50% { rotate: -0.8deg } 75% { rotate: 1.4deg } }
-        @keyframes p_breathe { 0%, 100% { scale: 1 } 50% { scale: 1.025 } }
+        @keyframes p_bob { 
+          0%, 50%, 100% { transform: translateY(0) } 
+          25% { transform: translateY(-7px) } 
+          75% { transform: translateY(-4px) } 
+        }
+        @keyframes p_swing { 
+          0%, 100% { rotate: -1.6deg } 
+          25% { rotate: 1deg } 
+          50% { rotate: -0.8deg } 
+          75% { rotate: 1.4deg } 
+        }
+        @keyframes p_breathe { 
+          0%, 100% { scale: 1 } 
+          50% { scale: 1.025 } 
+        }
       `}</style>
     </section>
   );
