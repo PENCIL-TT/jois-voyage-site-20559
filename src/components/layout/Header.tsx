@@ -16,6 +16,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Still calculate isScrolled for the background transition
   const isScrolled = scrollProgress > 5 || location.pathname !== "/";
 
   const handleNavClick = (sectionId: string) => {
@@ -51,6 +52,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           : "bg-transparent border-transparent"
       }`}
     >
+      {/* Scroll progress bar */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-opacity duration-300"
         style={{ 
@@ -59,8 +61,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         }}
       />
 
-      {/* --- WIDTH UPDATED HERE --- */}
-      {/* Changed max-w-7xl to max-w-[95%] for a wider feel, or use max-w-full px-8 */}
+      {/* Container width at 95% */}
       <div className="max-w-[95%] mx-auto px-2 sm:px-4 h-20 flex items-center justify-between">
 
         {/* LOGO SECTION */}
@@ -70,25 +71,25 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         >
           <img src={logo} alt="JOIS Logo" className="h-12 w-auto" />
           <div className="hidden sm:block">
-            <h1 className={`font-bold text-lg leading-tight transition-colors ${!isScrolled ? "text-white" : ""}`}>
-              <span className={!isScrolled ? "text-white" : "text-jois-pink"}>Junior</span>{" "}
-              <span className={!isScrolled ? "text-white" : "text-jois-green"}>Odyssey</span>
+            {/* Text color set to permanent black */}
+            <h1 className="font-bold text-lg leading-tight text-black">
+              <span className="text-jois-pink">Junior</span>{" "}
+              <span className="text-jois-green">Odyssey</span>
             </h1>
-            <p className={`text-xs transition-colors ${!isScrolled ? "text-white/80" : "text-gray-600"}`}>
+            <p className="text-xs text-black/70">
               International School
             </p>
           </div>
         </div>
 
-        {/* INLINE MENU (Wider spacing gap-8) */}
+        {/* INLINE MENU */}
         <nav className="hidden xl:flex items-center gap-8">
           {navItems.map(([id, label]) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className={`text-base font-semibold transition-colors ${
-                !isScrolled ? "text-white hover:text-white/70" : "text-gray-700 hover:text-jois-blue"
-              }`}
+              // Permanent black text color
+              className="text-base font-semibold text-black hover:text-jois-blue transition-colors"
             >
               {label}
             </button>
@@ -114,7 +115,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           <div className="xl:hidden">
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className={!isScrolled ? "text-white" : "text-black"}>
+                {/* Menu icon set to black */}
+                <Button variant="ghost" size="icon" className="text-black">
                   <Menu className="h-7 w-7" />
                 </Button>
               </SheetTrigger>
@@ -124,7 +126,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                     <button
                       key={id}
                       onClick={() => handleNavClick(id)}
-                      className="text-xl font-medium text-left hover:text-jois-blue"
+                      className="text-xl font-medium text-left text-black hover:text-jois-blue"
                     >
                       {label}
                     </button>
