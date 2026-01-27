@@ -12,18 +12,18 @@ export const ProgramsSection = () => {
     {
       emoji: "🌱",
       title: "Little Seeds",
-      age: "1.8 - 3 years | Toddlers",
+      age: "1.8 - 3 years",
       description:
         "Gentle introduction to learning through sensory play and exploration.",
       color: "from-pink-400 to-pink-500",
-      badge: "Play Group",
+      badge: "Toddlers",
       features: ["Sensory Play", "Music & Movement", "Safe Exploration"],
       route: "/little-seeds",
     },
     {
       emoji: "🦊",
       title: "Curiosity Cubs",
-      age: "3 - 4 years | Pre-KG",
+      age: "3 - 4 years",
       description:
         "Building independence and social skills through structured play.",
       color: "from-yellow-400 to-yellow-500",
@@ -34,7 +34,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🦉",
       title: "Odyssey Owls",
-      age: "4 - 5 years | Kindergarten 1",
+      age: "4 - 5 years",
       description:
         "Developing literacy, numeracy, and critical thinking foundations.",
       color: "from-green-400 to-green-500",
@@ -45,7 +45,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🚀",
       title: "Future Makers",
-      age: "5 - 6 years | Kindergarten 2",
+      age: "5 - 6 years",
       description:
         "School readiness with advanced inquiry and project-based learning.",
       color: "from-blue-400 to-blue-500",
