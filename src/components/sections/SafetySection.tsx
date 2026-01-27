@@ -1,6 +1,6 @@
 // src/components/sections/SafetySection.tsx
 import { useRef, useState } from "react";
-import { Camera, Shield, Clock, Eye, Lock, Monitor, Video, Star, Smartphone } from "lucide-react";
+import { Shield, Lock, Video, Star, Smartphone } from "lucide-react";
 
 export const SafetySection = () => {
   const features = [
@@ -119,11 +119,6 @@ export const SafetySection = () => {
                   </div>
                 ))}
               </div>
-            </div>
-            
-            {/* Floating Badge */}
-            <div className="absolute -bottom-6 -right-6 hidden md:flex w-24 h-24 bg-blue-600 rounded-2xl items-center justify-center shadow-2xl rotate-12">
-               <Monitor className="w-12 h-12 text-white -rotate-12" />
             </div>
           </div>
 
