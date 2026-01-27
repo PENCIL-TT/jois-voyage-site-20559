@@ -12,7 +12,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🌱",
       title: "Little Seeds",
-      age: "2 - 3 years",
+      age: "1.8 - 3 years | Toddlers",
       description:
         "Gentle introduction to learning through sensory play and exploration.",
       color: "from-pink-400 to-pink-500",
