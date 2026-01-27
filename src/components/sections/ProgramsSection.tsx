@@ -23,7 +23,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🦊",
       title: "Curiosity Cubs",
-      age: "3 - 4 years",
+      age: "3 - 4 years | Pre-KG",
       description:
         "Building independence and social skills through structured play.",
       color: "from-yellow-400 to-yellow-500",
@@ -34,7 +34,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🦉",
       title: "Odyssey Owls",
-      age: "4 - 5 years",
+      age: "4 - 5 years | Kindergarten 1",
       description:
         "Developing literacy, numeracy, and critical thinking foundations.",
       color: "from-green-400 to-green-500",
@@ -45,7 +45,7 @@ export const ProgramsSection = () => {
     {
       emoji: "🚀",
       title: "Future Makers",
-      age: "5 - 6 years",
+      age: "5 - 6 years | Kindergarten 2",
       description:
         "School readiness with advanced inquiry and project-based learning.",
       color: "from-blue-400 to-blue-500",
