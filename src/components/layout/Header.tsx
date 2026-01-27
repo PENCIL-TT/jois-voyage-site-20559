@@ -16,7 +16,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Check if we have scrolled or if we are on a sub-page
   const isScrolled = scrollProgress > 5 || location.pathname !== "/";
 
   const handleNavClick = (sectionId: string) => {
@@ -52,7 +51,6 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           : "bg-transparent border-transparent"
       }`}
     >
-      {/* Scroll progress bar - only show when scrolled */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-jois-pink via-jois-yellow to-jois-green transition-opacity duration-300"
         style={{ 
@@ -61,15 +59,18 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* LOGO */}
+      {/* --- WIDTH UPDATED HERE --- */}
+      {/* Changed max-w-7xl to max-w-[95%] for a wider feel, or use max-w-full px-8 */}
+      <div className="max-w-[95%] mx-auto px-2 sm:px-4 h-20 flex items-center justify-between">
+
+        {/* LOGO SECTION */}
         <div
-          className="flex items-center gap-2 cursor-pointer"
+          className="flex items-center gap-3 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img src={logo} alt="JOIS Logo" className="h-10 w-auto" />
+          <img src={logo} alt="JOIS Logo" className="h-12 w-auto" />
           <div className="hidden sm:block">
-            <h1 className={`font-bold leading-tight transition-colors ${!isScrolled ? "text-white" : ""}`}>
+            <h1 className={`font-bold text-lg leading-tight transition-colors ${!isScrolled ? "text-white" : ""}`}>
               <span className={!isScrolled ? "text-white" : "text-jois-pink"}>Junior</span>{" "}
               <span className={!isScrolled ? "text-white" : "text-jois-green"}>Odyssey</span>
             </h1>
@@ -79,13 +80,13 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           </div>
         </div>
 
-        {/* INLINE MENU */}
-        <nav className="hidden xl:flex items-center gap-6">
+        {/* INLINE MENU (Wider spacing gap-8) */}
+        <nav className="hidden xl:flex items-center gap-8">
           {navItems.map(([id, label]) => (
             <button
               key={id}
               onClick={() => handleNavClick(id)}
-              className={`text-base font-medium transition-colors ${
+              className={`text-base font-semibold transition-colors ${
                 !isScrolled ? "text-white hover:text-white/70" : "text-gray-700 hover:text-jois-blue"
               }`}
             >
@@ -94,18 +95,18 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
           ))}
         </nav>
 
-        {/* HEADER BUTTONS */}
-        <div className="flex items-center gap-2">
+        {/* BUTTONS */}
+        <div className="flex items-center gap-3">
           <Button
             onClick={() => window.open("/apply-now", "_blank")}
-            className="hidden xl:flex bg-jois-pink text-white h-9 px-5 hover:opacity-90"
+            className="hidden xl:flex bg-jois-pink text-white h-10 px-6 hover:opacity-90 font-bold rounded-full"
           >
             Apply Now
           </Button>
 
           <Button
             onClick={() => setIsContactOpen(true)}
-            className="hidden lg:flex bg-jois-blue text-white h-9 px-5 hover:opacity-90"
+            className="hidden lg:flex bg-jois-blue text-white h-10 px-6 hover:opacity-90 font-bold rounded-full"
           >
             Contact Us
           </Button>
@@ -114,31 +115,31 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className={!isScrolled ? "text-white" : "text-black"}>
-                  <Menu className="h-6 w-6" />
+                  <Menu className="h-7 w-7" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px]">
+              <SheetContent side="right" className="w-[320px]">
                 <nav className="flex flex-col gap-5 mt-8">
                   {navItems.map(([id, label]) => (
                     <button
                       key={id}
                       onClick={() => handleNavClick(id)}
-                      className="text-lg text-left hover:text-jois-blue"
+                      className="text-xl font-medium text-left hover:text-jois-blue"
                     >
                       {label}
                     </button>
                   ))}
-                  <div className="block lg:hidden">
-                    <div className="h-px bg-gray-200 my-4" />
+                  <div className="block lg:hidden mt-4">
+                    <div className="h-px bg-gray-200 my-6" />
                     <Button
                       onClick={() => { window.open("/apply-now", "_blank"); setIsMenuOpen(false); }}
-                      className="bg-jois-pink text-white font-bold w-full"
+                      className="bg-jois-pink text-white font-bold w-full py-6 text-lg"
                     >
                       Apply Now
                     </Button>
                     <Button
                       onClick={() => { setIsContactOpen(true); setIsMenuOpen(false); }}
-                      className="bg-jois-blue text-white font-bold w-full mt-3"
+                      className="bg-jois-blue text-white font-bold w-full mt-4 py-6 text-lg"
                     >
                       Contact Us
                     </Button>
