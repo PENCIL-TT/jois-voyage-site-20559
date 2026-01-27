@@ -1,7 +1,21 @@
 import React from 'react';
 
-const UniqueFeatures = () => {
-  const features = [
+// 1. Define the shape of a single feature
+interface Feature {
+  title: string;
+  color: string;
+  icon: React.ReactNode;
+  className: string;
+  tabRight?: boolean;
+  tabBottom?: boolean;
+  tabTop?: boolean;
+  socketLeft?: boolean;
+  socketTop?: boolean;
+}
+
+const UniqueFeatures: React.FC = () => {
+  // 2. Apply the Feature[] type to the array
+  const features: Feature[] = [
     {
       title: "Joyful Learning",
       color: "bg-[#3498db]",
