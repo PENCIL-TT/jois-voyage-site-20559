@@ -1,3 +1,4 @@
+// src/components/sections/HealthSafetySection.tsx
 import { Quote } from "lucide-react";
 import DoctorImg from "/1.png";
 import NurseImg from "/2.png";
@@ -23,12 +24,13 @@ export const HealthSafetySection = () => {
         <div className="flex flex-col gap-6">
 
           {/* Card 1: Paediatrician On Call */}
-          <div className="bg-jois-blue rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 md:gap-10 overflow-hidden">
-            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60">
+          <div className="group bg-jois-blue rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 md:gap-10 overflow-hidden transition-all duration-300">
+            {/* Image Container - Removed the white box/padding */}
+            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 overflow-hidden rounded-2xl shadow-lg">
               <img
                 src={DoctorImg}
                 alt="Paediatrician"
-                className="w-full h-full object-cover rounded-2xl shadow-lg"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
             </div>
 
@@ -43,7 +45,7 @@ export const HealthSafetySection = () => {
           </div>
 
           {/* Card 2: Full-Time Nurse on Campus */}
-          <div className="bg-emerald-500 rounded-3xl p-6 sm:p-8 flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 overflow-hidden">
+          <div className="group bg-emerald-500 rounded-3xl p-6 sm:p-8 flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 overflow-hidden transition-all duration-300">
             <div className="text-center md:text-left flex-1">
               <h3 className="font-heading text-2xl sm:text-3xl font-black text-white mb-3">
                 Full-Time Nurse on Campus
@@ -53,11 +55,12 @@ export const HealthSafetySection = () => {
               </p>
             </div>
 
-            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60">
+            {/* Image Container - Removed the white box/padding */}
+            <div className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 overflow-hidden rounded-2xl shadow-lg">
               <img
                 src={NurseImg}
                 alt="Nurse"
-                className="w-full h-full object-cover rounded-2xl shadow-lg"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
             </div>
           </div>
