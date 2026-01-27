@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { FoundersSection } from "@/components/sections/FoundersSection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const Index = () => {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -29,10 +30,11 @@ const Index = () => {
       <Header scrollProgress={scrollProgress} />
 
       <main className="pt-16 lg:pt-20 space-y-0">
-        
         <FoundersSection />
         <ClosingSection />
       </main>
+
+      <ScrollToTopButton scrollProgress={scrollProgress} />
     </>
   );
 };

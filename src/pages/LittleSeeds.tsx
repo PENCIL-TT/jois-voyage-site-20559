@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const LittleSeeds = () => {
   const navigate = useNavigate();
@@ -134,6 +135,8 @@ const LittleSeeds = () => {
           </div>
         </section>
       </main>
+
+      <ScrollToTopButton scrollProgress={scrollProgress} />
     </>
   );
 };
