@@ -9,7 +9,8 @@ export const HeroSection = () => {
     <section
       ref={ref as React.RefObject<HTMLElement>}
       id="home"
-      className="relative w-full min-h-[100dvh] overflow-hidden bg-black isolate"
+      // Added 'top-0' and 'block' to ensure it anchors to the very top of the parent
+      className="relative w-full min-h-[100dvh] top-0 block overflow-hidden bg-black isolate"
     >
       {/* --- MOBILE VIDEO --- */}
       <video
@@ -40,8 +41,6 @@ export const HeroSection = () => {
       {/* Content Container */}
       <div className="absolute inset-0 z-20 flex justify-center items-end">
         <div
-          // UPDATED HERE: Changed 'pb-32' to 'pb-20'
-          // 'pb-20' means less padding at the bottom, so the box sits lower.
           className={`w-full max-w-2xl px-4 sm:px-6 pb-20 md:pb-14 transition-all duration-700 ${
             isVisible
               ? "opacity-100 translate-y-0"
@@ -89,8 +88,15 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Reduced Motion Support */}
+      {/* --- CSS RESET BLOCK --- */}
       <style>{`
+        /* Forces the body and html to have no spacing */
+        :global(body), :global(html) {
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow-x: hidden;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           #home video {
             display: none;
