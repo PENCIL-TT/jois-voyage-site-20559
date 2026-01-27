@@ -82,7 +82,7 @@ const OdysseyOwls = () => {
                 </h1>
 
                 <p className="font-body text-xl lg:text-2xl text-foreground/70 font-semibold">
-                  4 – 5 years
+                 (4–5 years | Kindergarten 1)
                 </p>
               </div>
 
