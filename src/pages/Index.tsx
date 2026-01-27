@@ -16,6 +16,7 @@ import { DaycareSection } from "@/components/sections/DaycareSection";
 import { SafetySection } from "@/components/sections/SafetySection";
 import { HealthSafetySection } from "@/components/sections/HealthSafetySection";
 import { ClosingSection } from "@/components/sections/ClosingSection";
+import { UniqueFeatures } from "@/components/sections/UniqueFeatures";
 
 const Index = () => {
   const location = useLocation();
@@ -61,6 +62,7 @@ const Index = () => {
       <main className="pt-16 lg:pt-20 space-y-0">
         <HeroSection />
         <PhilosophySection />
+         <UniqueFeatures />
         <VisionMissionSection />
         <ShipSection />
 
