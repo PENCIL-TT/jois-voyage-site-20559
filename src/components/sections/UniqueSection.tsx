@@ -8,7 +8,7 @@ const UniqueSection: React.FC = () => {
         
         {/* Title Section */}
         <div className="mb-12 md:mb-20 text-center">
-          <span className="text-pink-500 font-bold tracking-wider uppercase text-xs md:text-sm">Why Choose Us</span>
+          
           <h2 className="text-3xl md:text-5xl font-black text-slate-800 mt-2 relative inline-block">
             What Makes us <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-pink-500">Unique?</span>
             {/* Decorative underline */}
