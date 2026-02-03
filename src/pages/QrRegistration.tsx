@@ -68,20 +68,21 @@ const QrRegistration = () => {
               Registration Form Reference
             </h3>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <img
                 src="/form1.png"
                 alt="Form 1"
-                className="w-full h-40 object-cover border rounded-lg shadow"
+                className="w-full object-contain border rounded-lg shadow"
               />
 
               <img
                 src="/form2.png"
                 alt="Form 2"
-                className="w-full h-40 object-cover border rounded-lg shadow"
+                className="w-full object-contain border rounded-lg shadow"
               />
             </div>
           </section>
+
         </div>
       </main>
 
