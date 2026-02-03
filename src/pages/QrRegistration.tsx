@@ -4,7 +4,7 @@ const QrRegistration = () => {
   const [qrImage, setQrImage] = useState<string | null>(null);
   const [screenshots, setScreenshots] = useState<string[]>([]);
 
-  // QR Image upload
+  // Upload QR Image
   const handleQrUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -14,8 +14,10 @@ const QrRegistration = () => {
     reader.readAsDataURL(file);
   };
 
-  // Screenshots upload (max 3)
-  const handleScreenshotsUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Upload Screenshots (Max 3)
+  const handleScreenshotsUpload = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const files = Array.from(e.target.files || []).slice(0, 3);
 
     Promise.all(
@@ -30,6 +32,7 @@ const QrRegistration = () => {
     ).then((images) => setScreenshots(images));
   };
 
+  // Download Image
   const downloadImage = (image: string, name: string) => {
     const link = document.createElement("a");
     link.href = image;
@@ -43,12 +46,15 @@ const QrRegistration = () => {
 
         {/* Greeting */}
         <section className="text-center space-y-2">
-          <h1 className="text-xl font-semibold">Greetings from JOIS</h1>
+          <h1 className="text-xl font-semibold">
+            Greetings from JOIS
+          </h1>
           <p className="text-sm text-gray-600">
             Junior Odyssey International School
           </p>
           <p className="text-sm text-gray-500">
-            Thank you for being a part of <strong>TCS Chennai Family Day 2026</strong>.
+            Thank you for being a part of{" "}
+            <strong>TCS Chennai Family Day 2026</strong>.
           </p>
         </section>
 
@@ -57,15 +63,18 @@ const QrRegistration = () => {
           <h2 className="text-sm font-semibold text-gray-800">
             Instructions
           </h2>
+
           <ol className="text-sm text-gray-600 space-y-1 list-decimal list-inside">
             <li>Please upload the QR image.</li>
             <li>Upload up to three screenshots/images.</li>
-            <li>Ensure all images are clear before uploading.</li>
+            <li>Ensure the images are clear before uploading.</li>
             <li>You may download each uploaded image after preview.</li>
           </ol>
+
           <p className="text-xs text-gray-500 pt-2">
-            If you have more than one child registered with the same mobile number,
-            please repeat the process using the same number through the QR code.
+            If you have more than one child registered with the same mobile
+            number, please repeat the process using the same number through
+            the QR code.
           </p>
         </section>
 
@@ -74,6 +83,7 @@ const QrRegistration = () => {
           <label className="font-medium text-gray-700">
             Upload QR Image
           </label>
+
           <input
             type="file"
             accept="image/*"
@@ -88,8 +98,11 @@ const QrRegistration = () => {
                 alt="QR Preview"
                 className="w-32 h-32 mx-auto object-contain border rounded"
               />
+
               <button
-                onClick={() => downloadImage(qrImage, "qr-image.png")}
+                onClick={() =>
+                  downloadImage(qrImage, "qr-image.png")
+                }
                 className="text-xs text-indigo-600 underline"
               >
                 Download QR Image
@@ -98,11 +111,12 @@ const QrRegistration = () => {
           )}
         </section>
 
-        {/* Screenshots Upload */}
+        {/* Screenshot Upload */}
         <section className="space-y-2">
           <label className="font-medium text-gray-700">
             Upload Screenshots (Maximum 3)
           </label>
+
           <input
             type="file"
             accept="image/*"
@@ -112,7 +126,7 @@ const QrRegistration = () => {
           />
         </section>
 
-        {/* Screenshots Preview */}
+        {/* Screenshot Preview */}
         {screenshots.length > 0 && (
           <section className="grid grid-cols-3 gap-3">
             {screenshots.map((img, index) => (
@@ -122,9 +136,13 @@ const QrRegistration = () => {
                   alt={`Screenshot ${index + 1}`}
                   className="w-full h-24 object-cover rounded border"
                 />
+
                 <button
                   onClick={() =>
-                    downloadImage(img, `screenshot-${index + 1}.png`)
+                    downloadImage(
+                      img,
+                      `screenshot-${index + 1}.png`
+                    )
                   }
                   className="text-[10px] text-indigo-600 underline"
                 >
@@ -136,7 +154,7 @@ const QrRegistration = () => {
         )}
 
         {/* Footer */}
-        <p className="text-xs text-center text-gray-500 leading-relaxed">
+        <p className="text-xs text-center text-gray-500">
           For any assistance, please contact the event help desk.
         </p>
       </div>
