@@ -1,38 +1,49 @@
 import { useState } from "react";
+import { Header } from "@/components/layout/Header";
 
 const QrRegistration = () => {
+  const [scrollProgress] = useState<number>(0);
+
+  const [selfie, setSelfie] = useState<string | null>(null);
   const [qrImage, setQrImage] = useState<string | null>(null);
   const [screenshots, setScreenshots] = useState<string[]>([]);
 
-  // Upload QR Image
-  const handleQrUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => setQrImage(reader.result as string);
-    reader.readAsDataURL(file);
+  // Convert file to base64
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.readAsDataURL(file);
+    });
   };
 
-  // Upload Screenshots (Max 3)
-  const handleScreenshotsUpload = (
+  // Selfie Upload
+  const handleSelfieUpload = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
-    const files = Array.from(e.target.files || []).slice(0, 3);
-
-    Promise.all(
-      files.map(
-        (file) =>
-          new Promise<string>((resolve) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result as string);
-            reader.readAsDataURL(file);
-          })
-      )
-    ).then((images) => setScreenshots(images));
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setSelfie(await fileToBase64(file));
   };
 
-  // Download Image
+  // QR Upload
+  const handleQrUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setQrImage(await fileToBase64(file));
+  };
+
+  // Screenshot Upload
+  const handleScreenshotUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = Array.from(e.target.files || []).slice(0, 2);
+    const images = await Promise.all(files.map(fileToBase64));
+    setScreenshots(images);
+  };
+
   const downloadImage = (image: string, name: string) => {
     const link = document.createElement("a");
     link.href = image;
@@ -41,124 +52,155 @@ const QrRegistration = () => {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-900 via-slate-900 to-black flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 space-y-6">
+    <>
+      {/* Header */}
+      <Header scrollProgress={scrollProgress} />
 
-        {/* Greeting */}
-        <section className="text-center space-y-2">
-          <h1 className="text-xl font-semibold">
-            Greetings from JOIS
-          </h1>
-          <p className="text-sm text-gray-600">
-            Junior Odyssey International School
-          </p>
-          <p className="text-sm text-gray-500">
-            Thank you for being a part of{" "}
-            <strong>TCS Chennai Family Day 2026</strong>.
-          </p>
-        </section>
+      <main className="min-h-screen bg-gradient-to-br from-indigo-900 via-slate-900 to-black pt-24 pb-16 px-4 flex justify-center">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 space-y-6">
 
-        {/* Instructions */}
-        <section className="bg-gray-50 border rounded-xl p-4 space-y-2">
-          <h2 className="text-sm font-semibold text-gray-800">
-            Instructions
-          </h2>
+          {/* Greeting */}
+          <section className="text-center space-y-2">
+            <h1 className="text-xl font-semibold">
+              Greetings from JOIS
+            </h1>
+            <p className="text-sm text-gray-600">
+              Junior Odyssey International School
+            </p>
+            <p className="text-sm text-gray-500">
+              Thank you for being part of{" "}
+              <strong>TCS Chennai Family Day 2026</strong>.
+            </p>
+          </section>
 
-          <ol className="text-sm text-gray-600 space-y-1 list-decimal list-inside">
-            <li>Please upload the QR image.</li>
-            <li>Upload up to three screenshots/images.</li>
-            <li>Ensure the images are clear before uploading.</li>
-            <li>You may download each uploaded image after preview.</li>
-          </ol>
+          {/* Instructions */}
+          <section className="bg-gray-50 border rounded-xl p-4 space-y-2">
+            <h2 className="font-semibold text-gray-800">
+              Instructions
+            </h2>
 
-          <p className="text-xs text-gray-500 pt-2">
-            If you have more than one child registered with the same mobile
-            number, please repeat the process using the same number through
-            the QR code.
-          </p>
-        </section>
+            <ol className="text-sm text-gray-600 list-decimal list-inside space-y-1">
+              <li>Please take a selfie.</li>
+              <li>
+                Kindly fill in the required details (Email is optional).
+              </li>
+              <li>Click the View button.</li>
+              <li>You may then download the images.</li>
+            </ol>
 
-        {/* QR Upload */}
-        <section className="space-y-2">
-          <label className="font-medium text-gray-700">
-            Upload QR Image
-          </label>
+            <p className="text-xs text-gray-500 pt-2">
+              If multiple children are registered using the same mobile
+              number, please repeat registration using the same number
+              by scanning the QR code again.
+            </p>
+          </section>
 
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleQrUpload}
-            className="w-full text-sm"
-          />
+          {/* Selfie Section */}
+          <section className="space-y-2">
+            <label className="font-medium text-gray-700">
+              Upload Selfie
+            </label>
 
-          {qrImage && (
-            <div className="text-center space-y-2">
-              <img
-                src={qrImage}
-                alt="QR Preview"
-                className="w-32 h-32 mx-auto object-contain border rounded"
-              />
+            <input
+              type="file"
+              accept="image/*"
+              capture="user"
+              onChange={handleSelfieUpload}
+              className="w-full text-sm"
+            />
 
-              <button
-                onClick={() =>
-                  downloadImage(qrImage, "qr-image.png")
-                }
-                className="text-xs text-indigo-600 underline"
-              >
-                Download QR Image
-              </button>
-            </div>
-          )}
-        </section>
-
-        {/* Screenshot Upload */}
-        <section className="space-y-2">
-          <label className="font-medium text-gray-700">
-            Upload Screenshots (Maximum 3)
-          </label>
-
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleScreenshotsUpload}
-            className="w-full text-sm"
-          />
-        </section>
-
-        {/* Screenshot Preview */}
-        {screenshots.length > 0 && (
-          <section className="grid grid-cols-3 gap-3">
-            {screenshots.map((img, index) => (
-              <div key={index} className="text-center space-y-1">
+            {selfie && (
+              <div className="text-center space-y-2">
                 <img
-                  src={img}
-                  alt={`Screenshot ${index + 1}`}
-                  className="w-full h-24 object-cover rounded border"
+                  src={selfie}
+                  className="w-36 h-36 object-cover rounded border mx-auto"
                 />
-
                 <button
                   onClick={() =>
-                    downloadImage(
-                      img,
-                      `screenshot-${index + 1}.png`
-                    )
+                    downloadImage(selfie, "selfie.png")
                   }
-                  className="text-[10px] text-indigo-600 underline"
+                  className="text-xs text-indigo-600 underline"
                 >
-                  Download
+                  Download Selfie
                 </button>
               </div>
-            ))}
+            )}
           </section>
-        )}
 
-        {/* Footer */}
-        <p className="text-xs text-center text-gray-500">
-          For any assistance, please contact the event help desk.
-        </p>
-      </div>
-    </main>
+          {/* QR Section */}
+          <section className="space-y-2">
+            <label className="font-medium text-gray-700">
+              Upload QR Code
+            </label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleQrUpload}
+              className="w-full text-sm"
+            />
+
+            {qrImage && (
+              <div className="text-center space-y-2">
+                <img
+                  src={qrImage}
+                  className="w-36 h-36 object-contain border rounded mx-auto"
+                />
+                <button
+                  onClick={() =>
+                    downloadImage(qrImage, "qr-code-tcs.png")
+                  }
+                  className="text-xs text-indigo-600 underline"
+                >
+                  Download QR
+                </button>
+              </div>
+            )}
+          </section>
+
+          {/* Screenshot Section */}
+          <section className="space-y-2">
+            <label className="font-medium text-gray-700">
+              Upload Form Screenshots
+            </label>
+
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleScreenshotUpload}
+              className="w-full text-sm"
+            />
+
+            {screenshots.length > 0 && (
+              <div className="grid grid-cols-2 gap-3">
+                {screenshots.map((img, index) => (
+                  <div key={index} className="text-center">
+                    <img
+                      src={img}
+                      className="w-full h-28 object-cover rounded border"
+                    />
+                    <button
+                      onClick={() =>
+                        downloadImage(img, `form${index + 1}.png`)
+                      }
+                      className="text-xs text-indigo-600 underline"
+                    >
+                      Download
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-black text-white text-center py-4 text-sm">
+        © 2026 JOIS – Junior Odyssey International School. All Rights Reserved.
+      </footer>
+    </>
   );
 };
 
