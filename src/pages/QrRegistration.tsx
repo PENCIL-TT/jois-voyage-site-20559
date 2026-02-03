@@ -56,7 +56,7 @@ const QrRegistration = () => {
             </h3>
 
             <img
-              src="/images/qr-code-tcs.png"
+              src="/qr-code-tcs.png"
               alt="QR Code"
               className="w-40 h-40 object-contain mx-auto border rounded-lg shadow"
             />
@@ -70,13 +70,13 @@ const QrRegistration = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <img
-                src="/images/form1.png"
+                src="/form1.png"
                 alt="Form 1"
                 className="w-full h-40 object-cover border rounded-lg shadow"
               />
 
               <img
-                src="/images/form2.png"
+                src="/form2.png"
                 alt="Form 2"
                 className="w-full h-40 object-cover border rounded-lg shadow"
               />
