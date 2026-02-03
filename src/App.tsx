@@ -14,6 +14,7 @@ import PerformingArts from "./pages/PerformingArts";
 import PhysicalEducation from "./pages/PhysicalEducation";
 import FlamelessCooking from "./pages/FlamelessCooking";
 import Founder from "./pages/Founder";
+import QrRegistration from "./pages/QrRegistration";
 import ArtCraft from "./pages/ArtCraft";
 import Admission from "./pages/Admission";
 import Careers from "./pages/Careers";
@@ -49,6 +50,7 @@ const App = () => (
           <Route path="/performing-arts" element={<PerformingArts />} />
           <Route path="/physical-education" element={<PhysicalEducation />} />
           <Route path="/flameless-cooking" element={<FlamelessCooking />} />
+          <Route path="/tcs-family-day-2026" element={<QrRegistration />} />
           <Route path="/founders" element={<Founder />} />
           <Route path="/art-craft" element={<ArtCraft />} />
           <Route path="/apply-now" element={<Admission />} />
