@@ -1,55 +1,8 @@
-import { useState } from "react";
 import { Header } from "@/components/layout/Header";
+import { useState } from "react";
 
 const QrRegistration = () => {
   const [scrollProgress] = useState<number>(0);
-
-  const [selfie, setSelfie] = useState<string | null>(null);
-  const [qrImage, setQrImage] = useState<string | null>(null);
-  const [screenshots, setScreenshots] = useState<string[]>([]);
-
-  // Convert file to base64
-  const fileToBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.readAsDataURL(file);
-    });
-  };
-
-  // Selfie Upload
-  const handleSelfieUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setSelfie(await fileToBase64(file));
-  };
-
-  // QR Upload
-  const handleQrUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setQrImage(await fileToBase64(file));
-  };
-
-  // Screenshot Upload
-  const handleScreenshotUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const files = Array.from(e.target.files || []).slice(0, 2);
-    const images = await Promise.all(files.map(fileToBase64));
-    setScreenshots(images);
-  };
-
-  const downloadImage = (image: string, name: string) => {
-    const link = document.createElement("a");
-    link.href = image;
-    link.download = name;
-    link.click();
-  };
 
   return (
     <>
@@ -80,6 +33,7 @@ const QrRegistration = () => {
             </h2>
 
             <ol className="text-sm text-gray-600 list-decimal list-inside space-y-1">
+              <li>Scan QR Code</li>
               <li>Please take a selfie.</li>
               <li>
                 Kindly fill in the required details (Email is optional).
@@ -95,103 +49,38 @@ const QrRegistration = () => {
             </p>
           </section>
 
-          {/* Selfie Section */}
-          <section className="space-y-2">
-            <label className="font-medium text-gray-700">
-              Upload Selfie
-            </label>
+          {/* QR Code Display */}
+          <section className="space-y-2 text-center">
+            <h3 className="font-medium text-gray-700">
+              Scan QR Code
+            </h3>
 
-            <input
-              type="file"
-              accept="image/*"
-              capture="user"
-              onChange={handleSelfieUpload}
-              className="w-full text-sm"
+            <img
+              src="/images/qr-code-tcs.png"
+              alt="QR Code"
+              className="w-40 h-40 object-contain mx-auto border rounded-lg shadow"
             />
-
-            {selfie && (
-              <div className="text-center space-y-2">
-                <img
-                  src={selfie}
-                  className="w-36 h-36 object-cover rounded border mx-auto"
-                />
-                <button
-                  onClick={() =>
-                    downloadImage(selfie, "selfie.png")
-                  }
-                  className="text-xs text-indigo-600 underline"
-                >
-                  Download Selfie
-                </button>
-              </div>
-            )}
           </section>
 
-          {/* QR Section */}
-          <section className="space-y-2">
-            <label className="font-medium text-gray-700">
-              Upload QR Code
-            </label>
+          {/* Form Screenshots */}
+          <section className="space-y-3">
+            <h3 className="font-medium text-gray-700 text-center">
+              Registration Form Reference
+            </h3>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleQrUpload}
-              className="w-full text-sm"
-            />
+            <div className="grid grid-cols-2 gap-3">
+              <img
+                src="/images/form1.png"
+                alt="Form 1"
+                className="w-full h-40 object-cover border rounded-lg shadow"
+              />
 
-            {qrImage && (
-              <div className="text-center space-y-2">
-                <img
-                  src={qrImage}
-                  className="w-36 h-36 object-contain border rounded mx-auto"
-                />
-                <button
-                  onClick={() =>
-                    downloadImage(qrImage, "qr-code-tcs.png")
-                  }
-                  className="text-xs text-indigo-600 underline"
-                >
-                  Download QR
-                </button>
-              </div>
-            )}
-          </section>
-
-          {/* Screenshot Section */}
-          <section className="space-y-2">
-            <label className="font-medium text-gray-700">
-              Upload Form Screenshots
-            </label>
-
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={handleScreenshotUpload}
-              className="w-full text-sm"
-            />
-
-            {screenshots.length > 0 && (
-              <div className="grid grid-cols-2 gap-3">
-                {screenshots.map((img, index) => (
-                  <div key={index} className="text-center">
-                    <img
-                      src={img}
-                      className="w-full h-28 object-cover rounded border"
-                    />
-                    <button
-                      onClick={() =>
-                        downloadImage(img, `form${index + 1}.png`)
-                      }
-                      className="text-xs text-indigo-600 underline"
-                    >
-                      Download
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+              <img
+                src="/images/form2.png"
+                alt="Form 2"
+                className="w-full h-40 object-cover border rounded-lg shadow"
+              />
+            </div>
           </section>
         </div>
       </main>
