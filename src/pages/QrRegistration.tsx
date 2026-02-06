@@ -50,20 +50,34 @@ const QrRegistration = () => {
           </section>
 
           {/* QR Code Display */}
-          <section className="space-y-2 text-center">
+          <section className="space-y-4 text-center">
             <h3 className="font-medium text-gray-700">
-              Scan QR Code
+              Scan QR Code or Click Below
             </h3>
 
-            <img
-              src="/qr-code-tcs.png"
-              alt="QR Code"
-              className="w-40 h-40 object-contain mx-auto border rounded-lg shadow"
-            />
+            {/* Clickable QR Code */}
+            <a
+              href="https://www.jioaicloud.com/events/sign-up?event_id=c03d1ae4-aa1f-4327-af0a-e47e44eeac5f"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/qr-code-tcs.png"
+                alt="QR Code"
+                className="w-40 h-40 object-contain mx-auto border rounded-lg shadow cursor-pointer hover:scale-105 transition"
+              />
+            </a>
+
+            {/* Visit Button */}
+            <a
+              href="https://www.jioaicloud.com/events/sign-up?event_id=c03d1ae4-aa1f-4327-af0a-e47e44eeac5f"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-indigo-600 text-white px-5 py-2 rounded-lg shadow hover:bg-indigo-700 transition"
+            >
+              Click Here to Register
+            </a>
           </section>
-
-          {/* Form Screenshots */}
-
 
         </div>
       </main>
