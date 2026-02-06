@@ -76,7 +76,7 @@ const QrRegistration = () => {
               rel="noopener noreferrer"
               className="inline-block bg-indigo-600 text-white px-5 py-2 rounded-lg shadow hover:bg-indigo-700 transition"
             >
-              Click Here to Register
+              Click Here
             </a>
           </section>
 
