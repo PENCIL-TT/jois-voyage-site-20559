@@ -38,7 +38,7 @@ const QrRegistration = () => {
               <li>
                 Kindly fill in the required details (Email is optional).
               </li>
-              <li>Click the View button.</li>
+              <li>Click "My Photos" button.</li>
               <li>You may then download the images.</li>
             </ol>
 
