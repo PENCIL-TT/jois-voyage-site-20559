@@ -34,6 +34,7 @@ const QrRegistration = () => {
 
             <ol className="text-sm text-gray-600 list-decimal list-inside space-y-1">
               <li>Scan QR Code</li>
+              <li>Register With Mobile Number</li>
               <li>Kindly take a selfie of the child.</li>
               <li>
                 Kindly fill in the required details (Email is optional).
