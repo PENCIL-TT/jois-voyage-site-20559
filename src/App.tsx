@@ -13,6 +13,7 @@ import FutureMakers from "./pages/FutureMakers";
 import PerformingArts from "./pages/PerformingArts";
 import PhysicalEducation from "./pages/PhysicalEducation";
 import FlamelessCooking from "./pages/FlamelessCooking";
+import AdmissionPopup from "@/components/AdmissionPopup";
 import Founder from "./pages/Founder";
 import QrRegistration from "./pages/QrRegistration";
 import ArtCraft from "./pages/ArtCraft";
@@ -40,6 +41,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AdmissionPopup />
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
