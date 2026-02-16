@@ -6,7 +6,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
-import admissionImage from "@/assets/admission-popup.jpg";
+import admissionImage from "@/assets/admission-popup.jpeg";
 
 export const AdmissionPopup = () => {
   const [open, setOpen] = useState(false);
