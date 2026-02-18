@@ -1,0 +1,325 @@
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { isAdminLoggedIn, adminLogout } from "@/lib/adminAuth";
+import { getEvents, addEvent, updateEvent, deleteEvent } from "@/lib/adminStore";
+import { getBlogs, addBlog, updateBlog, deleteBlog } from "@/lib/adminStore";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Event } from "@/pages/Events";
+import { BlogPost } from "@/pages/Blog";
+import { LogOut, Plus, Pencil, Trash2, Calendar, BookOpen, X, Upload } from "lucide-react";
+import { toast } from "sonner";
+
+const fileToDataUrl = (file: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+type Tab = "events" | "blogs";
+
+const AdminDashboard = () => {
+  const navigate = useNavigate();
+  const [tab, setTab] = useState<Tab>("events");
+  const [events, setEvents] = useState<Event[]>([]);
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [editingEvent, setEditingEvent] = useState<Partial<Event> | null>(null);
+  const [editingBlog, setEditingBlog] = useState<Partial<BlogPost> | null>(null);
+
+  useEffect(() => {
+    if (!isAdminLoggedIn()) { navigate("/admin/login", { replace: true }); return; }
+    setEvents(getEvents());
+    setBlogs(getBlogs());
+  }, [navigate]);
+
+  const handleLogout = () => { adminLogout(); navigate("/admin/login"); };
+
+  // ─── Event CRUD ───
+  const openNewEvent = () => setEditingEvent({ title: "", description: "", date: "", time: "", location: "", images: [], category: "" });
+  const saveEvent = () => {
+    if (!editingEvent?.title || !editingEvent?.date) { toast.error("Title and date are required"); return; }
+    if (editingEvent.id) {
+      updateEvent(editingEvent.id, editingEvent);
+      toast.success("Event updated");
+    } else {
+      addEvent(editingEvent as Omit<Event, "id">);
+      toast.success("Event created");
+    }
+    setEditingEvent(null);
+    setEvents(getEvents());
+  };
+  const removeEvent = (id: number) => { deleteEvent(id); setEvents(getEvents()); toast.success("Event deleted"); };
+
+  // ─── Blog CRUD ───
+  const openNewBlog = () => setEditingBlog({ title: "", excerpt: "", content: "", author: "", image_url: "", published_at: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) });
+  const saveBlog = () => {
+    if (!editingBlog?.title) { toast.error("Title is required"); return; }
+    if (editingBlog.id) {
+      updateBlog(editingBlog.id, editingBlog);
+      toast.success("Blog updated");
+    } else {
+      addBlog(editingBlog as Omit<BlogPost, "id">);
+      toast.success("Blog created");
+    }
+    setEditingBlog(null);
+    setBlogs(getBlogs());
+  };
+  const removeBlog = (id: number) => { deleteBlog(id); setBlogs(getBlogs()); toast.success("Blog deleted"); };
+
+  // ─── Image upload for events ───
+  const handleEventImages = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!editingEvent || !e.target.files) return;
+    const files = Array.from(e.target.files);
+    const newImages: string[] = [];
+    for (const file of files) {
+      newImages.push(await fileToDataUrl(file));
+    }
+    setEditingEvent({ ...editingEvent, images: [...(editingEvent.images || []), ...newImages] });
+    e.target.value = "";
+  };
+  const removeImage = (index: number) => {
+    if (!editingEvent) return;
+    setEditingEvent({ ...editingEvent, images: (editingEvent.images || []).filter((_, i) => i !== index) });
+  };
+
+  // ─── Blog cover image upload ───
+  const handleBlogImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!editingBlog || !e.target.files?.[0]) return;
+    setEditingBlog({ ...editingBlog, image_url: await fileToDataUrl(e.target.files[0]) });
+    e.target.value = "";
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Top Bar */}
+      <header className="bg-card border-b border-border sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+          <h1 className="font-bold text-lg text-foreground">JOIS Admin</h1>
+          <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2 text-muted-foreground">
+            <LogOut className="w-4 h-4" /> Logout
+          </Button>
+        </div>
+      </header>
+
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        {/* Tabs */}
+        <div className="flex gap-2 mb-8">
+          <Button variant={tab === "events" ? "default" : "outline"} onClick={() => setTab("events")} className="gap-2">
+            <Calendar className="w-4 h-4" /> Events ({events.length})
+          </Button>
+          <Button variant={tab === "blogs" ? "default" : "outline"} onClick={() => setTab("blogs")} className="gap-2">
+            <BookOpen className="w-4 h-4" /> Blogs ({blogs.length})
+          </Button>
+        </div>
+
+        {/* ═══ EVENTS TAB ═══ */}
+        {tab === "events" && (
+          <div>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-xl font-bold text-foreground">Manage Events</h2>
+              <Button onClick={openNewEvent} className="gap-2"><Plus className="w-4 h-4" /> Add Event</Button>
+            </div>
+
+            {/* Event Form Modal */}
+            {editingEvent && (
+              <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+                <div className="bg-card rounded-2xl border border-border w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+                  <div className="flex justify-between items-center mb-6">
+                    <h3 className="text-lg font-bold text-foreground">{editingEvent.id ? "Edit Event" : "New Event"}</h3>
+                    <Button variant="ghost" size="icon" onClick={() => setEditingEvent(null)}><X className="w-4 h-4" /></Button>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label>Title *</Label>
+                      <Input value={editingEvent.title || ""} onChange={e => setEditingEvent({ ...editingEvent, title: e.target.value })} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Description</Label>
+                      <Textarea value={editingEvent.description || ""} onChange={e => setEditingEvent({ ...editingEvent, description: e.target.value })} rows={3} />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Date *</Label>
+                        <Input value={editingEvent.date || ""} onChange={e => setEditingEvent({ ...editingEvent, date: e.target.value })} placeholder="March 20, 2026" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Time</Label>
+                        <Input value={editingEvent.time || ""} onChange={e => setEditingEvent({ ...editingEvent, time: e.target.value })} placeholder="9:00 AM - 12:30 PM" />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Location</Label>
+                        <Input value={editingEvent.location || ""} onChange={e => setEditingEvent({ ...editingEvent, location: e.target.value })} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Category</Label>
+                        <Input value={editingEvent.category || ""} onChange={e => setEditingEvent({ ...editingEvent, category: e.target.value })} placeholder="Sports, Academic, etc." />
+                      </div>
+                    </div>
+                    {/* Images Upload */}
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Label>Event Images</Label>
+                        <label className="cursor-pointer">
+                          <input type="file" accept="image/*" multiple onChange={handleEventImages} className="hidden" />
+                          <span className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors">
+                            <Upload className="w-3 h-3" /> Upload Images
+                          </span>
+                        </label>
+                      </div>
+                      {(editingEvent.images || []).length > 0 && (
+                        <div className="grid grid-cols-4 gap-2">
+                          {(editingEvent.images || []).map((img, idx) => (
+                            <div key={idx} className="relative group rounded-lg overflow-hidden border border-border">
+                              <img src={img} alt={`Event ${idx + 1}`} className="w-full h-20 object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => removeImage(idx)}
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex gap-3 pt-4">
+                      <Button onClick={saveEvent} className="flex-1">Save Event</Button>
+                      <Button variant="outline" onClick={() => setEditingEvent(null)} className="flex-1">Cancel</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Events List */}
+            <div className="space-y-4">
+              {events.map(event => (
+                <div key={event.id} className="bg-card rounded-xl border border-border p-4 flex items-start gap-4">
+                  {event.images?.[0] && (
+                    <img src={event.images[0]} alt="" className="w-20 h-20 rounded-lg object-cover flex-shrink-0" />
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-semibold text-foreground">{event.title}</h4>
+                    <p className="text-sm text-muted-foreground line-clamp-1">{event.description}</p>
+                    <div className="flex gap-3 text-xs text-muted-foreground mt-1">
+                      <span>{event.date}</span>
+                      <span>{event.category}</span>
+                      <span>{event.images?.length || 0} images</span>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 flex-shrink-0">
+                    <Button variant="ghost" size="icon" onClick={() => setEditingEvent(event)}><Pencil className="w-4 h-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => removeEvent(event.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ═══ BLOGS TAB ═══ */}
+        {tab === "blogs" && (
+          <div>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-xl font-bold text-foreground">Manage Blogs</h2>
+              <Button onClick={openNewBlog} className="gap-2"><Plus className="w-4 h-4" /> Add Blog</Button>
+            </div>
+
+            {/* Blog Form Modal */}
+            {editingBlog && (
+              <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+                <div className="bg-card rounded-2xl border border-border w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+                  <div className="flex justify-between items-center mb-6">
+                    <h3 className="text-lg font-bold text-foreground">{editingBlog.id ? "Edit Blog" : "New Blog"}</h3>
+                    <Button variant="ghost" size="icon" onClick={() => setEditingBlog(null)}><X className="w-4 h-4" /></Button>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label>Title *</Label>
+                      <Input value={editingBlog.title || ""} onChange={e => setEditingBlog({ ...editingBlog, title: e.target.value })} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Excerpt</Label>
+                      <Textarea value={editingBlog.excerpt || ""} onChange={e => setEditingBlog({ ...editingBlog, excerpt: e.target.value })} rows={2} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Content (HTML)</Label>
+                      <Textarea value={editingBlog.content || ""} onChange={e => setEditingBlog({ ...editingBlog, content: e.target.value })} rows={6} />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Author</Label>
+                        <Input value={editingBlog.author || ""} onChange={e => setEditingBlog({ ...editingBlog, author: e.target.value })} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Published Date</Label>
+                        <Input value={editingBlog.published_at || ""} onChange={e => setEditingBlog({ ...editingBlog, published_at: e.target.value })} />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Cover Image</Label>
+                      <label className="cursor-pointer">
+                        <input type="file" accept="image/*" onChange={handleBlogImage} className="hidden" />
+                        <span className="inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors">
+                          <Upload className="w-3 h-3" /> Upload Cover Image
+                        </span>
+                      </label>
+                      {editingBlog.image_url && (
+                        <div className="relative w-full h-32 rounded-lg overflow-hidden border border-border mt-2">
+                          <img src={editingBlog.image_url} alt="Cover" className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => setEditingBlog({ ...editingBlog, image_url: "" })}
+                            className="absolute top-2 right-2 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex gap-3 pt-4">
+                      <Button onClick={saveBlog} className="flex-1">Save Blog</Button>
+                      <Button variant="outline" onClick={() => setEditingBlog(null)} className="flex-1">Cancel</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Blogs List */}
+            <div className="space-y-4">
+              {blogs.map(blog => (
+                <div key={blog.id} className="bg-card rounded-xl border border-border p-4 flex items-start gap-4">
+                  {blog.image_url && (
+                    <img src={blog.image_url} alt="" className="w-20 h-20 rounded-lg object-cover flex-shrink-0" />
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-semibold text-foreground">{blog.title}</h4>
+                    <p className="text-sm text-muted-foreground line-clamp-1">{blog.excerpt}</p>
+                    <div className="flex gap-3 text-xs text-muted-foreground mt-1">
+                      <span>{blog.published_at}</span>
+                      <span>{blog.author}</span>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 flex-shrink-0">
+                    <Button variant="ghost" size="icon" onClick={() => setEditingBlog(blog)}><Pencil className="w-4 h-4" /></Button>
+                    <Button variant="ghost" size="icon" onClick={() => removeBlog(blog.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AdminDashboard;
