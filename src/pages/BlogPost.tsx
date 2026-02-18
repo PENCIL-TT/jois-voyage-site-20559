@@ -1,0 +1,122 @@
+import React, { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { Header } from "@/components/layout/Header";
+import { Calendar, User, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BlogPost } from "./Blog";
+import { getBlogs } from "@/lib/adminStore";
+
+const BlogPostPage = () => {
+  const { id } = useParams();
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const post = getBlogs().find((b) => b.id === Number(id));
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      setScrollProgress((totalScroll / windowHeight) * 100);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Dynamic meta tags for social sharing
+  useEffect(() => {
+    if (!post) return;
+    const originalTitle = document.title;
+    document.title = `${post.title} | JOIS Blog`;
+
+    const setMeta = (property: string, content: string) => {
+      let el = document.querySelector(`meta[property="${property}"]`) || document.querySelector(`meta[name="${property}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        if (property.startsWith("og:") || property.startsWith("twitter:")) {
+          el.setAttribute("property", property);
+        } else {
+          el.setAttribute("name", property);
+        }
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    const excerpt = post.content?.replace(/<[^>]*>/g, "").slice(0, 155) + "...";
+    setMeta("og:title", post.title);
+    setMeta("og:description", excerpt);
+    setMeta("og:image", post.image_url || "/favc.jpeg");
+    setMeta("og:type", "article");
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", post.title);
+    setMeta("twitter:description", excerpt);
+    setMeta("twitter:image", post.image_url || "/favc.jpeg");
+    setMeta("description", excerpt);
+
+    return () => { document.title = originalTitle; };
+  }, [post]);
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header scrollProgress={scrollProgress} />
+        <div className="container mx-auto px-4 py-24 text-center">
+          <h1 className="text-3xl font-bold mb-4">Post Not Found</h1>
+          <p className="text-muted-foreground mb-8">The article you are looking for does not exist.</p>
+          <Link to="/blog">
+            <Button>Back to Blog</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header scrollProgress={scrollProgress} />
+
+      <article className="pt-24 pb-16">
+        {/* Hero Image */}
+        <div className="w-full h-[40vh] md:h-[50vh] relative overflow-hidden mb-8">
+          <img
+            src={post.image_url || "/placeholder.svg"}
+            alt={post.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 text-white">
+            <div className="container mx-auto">
+              <Link to="/blog" className="inline-flex items-center text-white/80 hover:text-white mb-4 transition-colors">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Blog
+              </Link>
+              <h1 className="text-3xl md:text-5xl font-bold mb-4">{post.title}</h1>
+              <div className="flex flex-wrap items-center gap-6 text-sm md:text-base text-white/90">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>{post.published_at}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <User className="h-4 w-4" />
+                  <span>{post.author}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div 
+            className="prose prose-lg max-w-none text-foreground/80"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+        </div>
+      </article>
+    </div>
+  );
+};
+
+export default BlogPostPage;
