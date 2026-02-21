@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useMemo, useRef } from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { supabase } from '@/lib/supabaseClient';
+import { toast } from 'sonner';
 
 interface RichTextEditorProps {
   value: string;
@@ -9,26 +11,73 @@ interface RichTextEditorProps {
 }
 
 export default function RichTextEditor({ value, onChange, placeholder }: RichTextEditorProps) {
-  const modules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-      [{ list: 'ordered' }, { list: 'bullet' }],
-      ['link'],
-      ['clean'],
-    ],
-  };
+  const quillRef = useRef<ReactQuill>(null);
 
   const formats = [
     'header',
     'bold', 'italic', 'underline', 'strike', 'blockquote',
     'list', 'bullet',
-    'link',
+    'link', 'image', // Add image format
   ];
+
+  const imageHandler = () => {
+    const editor = quillRef.current?.getEditor();
+    if (!editor) return;
+
+    const input = document.createElement('input');
+    input.setAttribute('type', 'file');
+    input.setAttribute('accept', 'image/*');
+    input.click();
+
+    input.onchange = async () => {
+      if (!input.files) return;
+      const file = input.files[0];
+      const range = editor.getSelection(true);
+
+      editor.insertText(range.index, ' [Uploading image...] ', 'user');
+
+      try {
+        const fileName = `${Date.now()}_${file.name}`;
+        const { data, error } = await supabase.storage
+          .from('blog_images') // The bucket name from Step 1
+          .upload(`public/${fileName}`, file);
+
+        if (error) throw error;
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('blog_images')
+          .getPublicUrl(data.path);
+
+        editor.deleteText(range.index, ' [Uploading image...] '.length);
+        editor.insertEmbed(range.index, 'image', publicUrl);
+        editor.setSelection(range.index + 1, 0);
+      } catch (err: any) {
+        console.error("Image upload error: ", err);
+        editor.deleteText(range.index, ' [Uploading image...] '.length);
+        toast.error("Image upload failed: " + err.message);
+      }
+    };
+  };
+
+  const modules = useMemo(() => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['link', 'image'], // Add image button
+        ['clean'],
+      ],
+      handlers: {
+        image: imageHandler,
+      },
+    },
+  }), []);
 
   return (
     <div className="rich-text-editor">
       <ReactQuill
+        ref={quillRef}
         theme="snow"
         value={value}
         onChange={onChange}
@@ -46,6 +95,10 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
           background: #f3f4f6;
           border-top-left-radius: 0.375rem;
           border-top-right-radius: 0.375rem;
+        }
+        .ql-editor img {
+          max-width: 100%;
+          border-radius: 0.5rem;
         }
       `}</style>
     </div>

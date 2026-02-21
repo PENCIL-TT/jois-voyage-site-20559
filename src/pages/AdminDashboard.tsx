@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { LogOut, Plus, Pencil, Trash2, Calendar, BookOpen, X, Upload } from "lucide-react";
+import RichTextEditor from "@/components/ui/RichTextEditor";
 import { toast } from "sonner";
 
 const fileToDataUrl = (file: File): Promise<string> =>
@@ -309,8 +310,11 @@ const AdminDashboard = () => {
                       <Textarea value={editingBlog.excerpt || ""} onChange={e => setEditingBlog({ ...editingBlog, excerpt: e.target.value })} rows={2} />
                     </div>
                     <div className="space-y-2">
-                      <Label>Content (HTML)</Label>
-                      <Textarea value={editingBlog.content || ""} onChange={e => setEditingBlog({ ...editingBlog, content: e.target.value })} rows={6} />
+                      <Label>Content</Label>
+                      <RichTextEditor
+                        value={editingBlog.content || ""}
+                        onChange={content => setEditingBlog({ ...editingBlog, content })}
+                      />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
