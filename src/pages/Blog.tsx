@@ -74,6 +74,24 @@ export const MOCK_BLOGS: BlogPost[] = [
 
 const Blog = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const data = await getStoredBlogs();
+        setBlogs(data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load blogs");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchBlogs();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -88,10 +106,6 @@ const Blog = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const blogs = getStoredBlogs();
-  const isLoading = false;
-  const error = null;
 
   return (
     <div className="min-h-screen bg-background">

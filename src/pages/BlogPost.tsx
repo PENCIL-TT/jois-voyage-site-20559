@@ -9,8 +9,22 @@ import { getBlogs } from "@/lib/adminStore";
 const BlogPostPage = () => {
   const { id } = useParams();
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [post, setPost] = useState<BlogPost | undefined>();
+  const [loading, setLoading] = useState(true);
 
-  const post = getBlogs().find((b) => b.id === Number(id));
+  useEffect(() => {
+    const fetchPost = async () => {
+      try {
+        const blogs = await getBlogs();
+        setPost(blogs.find((b) => b.id === Number(id)));
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPost();
+  }, [id]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,6 +71,10 @@ const BlogPostPage = () => {
 
     return () => { document.title = originalTitle; };
   }, [post]);
+
+  if (loading) {
+    return <div className="min-h-screen bg-background pt-32 text-center">Loading...</div>;
+  }
 
   if (!post) {
     return (
