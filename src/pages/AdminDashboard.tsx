@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { isAdminLoggedIn, adminLogout } from "@/lib/adminAuth";
-import { getEvents, addEvent, updateEvent, deleteEvent } from "@/lib/adminStore";
-import { getBlogs, addBlog, updateBlog, deleteBlog } from "@/lib/adminStore";
+import {
+  getEvents, addEvent, updateEvent, deleteEvent,
+  getBlogs, addBlog, updateBlog, deleteBlog,
+  Event, BlogPost,
+} from "@/lib/adminStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Event } from "@/pages/Events";
-import { BlogPost } from "@/pages/Blog";
 import { LogOut, Plus, Pencil, Trash2, Calendar, BookOpen, X, Upload } from "lucide-react";
 import { toast } from "sonner";
 
@@ -22,6 +23,8 @@ const fileToDataUrl = (file: File): Promise<string> =>
 
 type Tab = "events" | "blogs";
 
+const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '');
+
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("events");
@@ -29,46 +32,102 @@ const AdminDashboard = () => {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [editingEvent, setEditingEvent] = useState<Partial<Event> | null>(null);
   const [editingBlog, setEditingBlog] = useState<Partial<BlogPost> | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  const refreshData = async () => {
+    // Fetch events
+    try {
+      const e = await getEvents();
+      setEvents(e);
+    } catch (error) {
+      console.error("Failed to load events:", error);
+      toast.error("Failed to load events");
+    }
+    // Fetch blogs
+    try {
+      const b = await getBlogs();
+      setBlogs(b);
+    } catch (error) {
+      console.error("Failed to load blogs:", error);
+      toast.error("Failed to load blogs");
+    }
+  };
 
   useEffect(() => {
     if (!isAdminLoggedIn()) { navigate("/admin/login", { replace: true }); return; }
-    setEvents(getEvents());
-    setBlogs(getBlogs());
+    refreshData();
   }, [navigate]);
 
   const handleLogout = () => { adminLogout(); navigate("/admin/login"); };
 
   // ─── Event CRUD ───
   const openNewEvent = () => setEditingEvent({ title: "", description: "", date: "", time: "", location: "", images: [], category: "" });
-  const saveEvent = () => {
+  const saveEvent = async () => {
     if (!editingEvent?.title || !editingEvent?.date) { toast.error("Title and date are required"); return; }
-    if (editingEvent.id) {
-      updateEvent(editingEvent.id, editingEvent);
-      toast.success("Event updated");
-    } else {
-      addEvent(editingEvent as Omit<Event, "id">);
-      toast.success("Event created");
+    setSaving(true);
+    try {
+      if (editingEvent.id) {
+        await updateEvent(editingEvent.id, editingEvent);
+        toast.success("Event updated");
+      } else {
+        const newEvent = await addEvent(editingEvent as Omit<Event, "id">);
+        toast.success("Event created", {
+          action: {
+            label: "View Page",
+            onClick: () => navigate(`/events/${slugify(newEvent.title)}`),
+          },
+        });
+      }
+      setEditingEvent(null);
+      await refreshData();
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.message || "Failed to save event");
     }
-    setEditingEvent(null);
-    setEvents(getEvents());
+    setSaving(false);
   };
-  const removeEvent = (id: number) => { deleteEvent(id); setEvents(getEvents()); toast.success("Event deleted"); };
+  const removeEvent = async (id: number) => {
+    try {
+      await deleteEvent(id);
+      await refreshData();
+      toast.success("Event deleted");
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.message || "Failed to delete event");
+    }
+  };
 
   // ─── Blog CRUD ───
-  const openNewBlog = () => setEditingBlog({ title: "", excerpt: "", content: "", author: "", image_url: "", published_at: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) });
-  const saveBlog = () => {
+  const openNewBlog = () => setEditingBlog({ title: "", excerpt: "", content: "", author: "", image_url: "", published_at: new Date().toISOString().split("T")[0] });
+  const saveBlog = async () => {
     if (!editingBlog?.title) { toast.error("Title is required"); return; }
-    if (editingBlog.id) {
-      updateBlog(editingBlog.id, editingBlog);
-      toast.success("Blog updated");
-    } else {
-      addBlog(editingBlog as Omit<BlogPost, "id">);
-      toast.success("Blog created");
+    setSaving(true);
+    try {
+      if (editingBlog.id) {
+        await updateBlog(editingBlog.id, editingBlog);
+        toast.success("Blog updated");
+      } else {
+        await addBlog(editingBlog as Omit<BlogPost, "id">);
+        toast.success("Blog created");
+      }
+      setEditingBlog(null);
+      await refreshData();
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.message || "Failed to save blog");
     }
-    setEditingBlog(null);
-    setBlogs(getBlogs());
+    setSaving(false);
   };
-  const removeBlog = (id: number) => { deleteBlog(id); setBlogs(getBlogs()); toast.success("Blog deleted"); };
+  const removeBlog = async (id: number) => {
+    try {
+      await deleteBlog(id);
+      await refreshData();
+      toast.success("Blog deleted");
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.message || "Failed to delete blog");
+    }
+  };
 
   // ─── Image upload for events ───
   const handleEventImages = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -144,7 +203,7 @@ const AdminDashboard = () => {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label>Date *</Label>
-                        <Input value={editingEvent.date || ""} onChange={e => setEditingEvent({ ...editingEvent, date: e.target.value })} placeholder="March 20, 2026" />
+                        <Input type="date" value={editingEvent.date || ""} onChange={e => setEditingEvent({ ...editingEvent, date: e.target.value })} />
                       </div>
                       <div className="space-y-2">
                         <Label>Time</Label>
@@ -190,7 +249,7 @@ const AdminDashboard = () => {
                       )}
                     </div>
                     <div className="flex gap-3 pt-4">
-                      <Button onClick={saveEvent} className="flex-1">Save Event</Button>
+                      <Button onClick={saveEvent} disabled={saving} className="flex-1">{saving ? "Saving..." : "Save Event"}</Button>
                       <Button variant="outline" onClick={() => setEditingEvent(null)} className="flex-1">Cancel</Button>
                     </div>
                   </div>
@@ -209,7 +268,7 @@ const AdminDashboard = () => {
                     <h4 className="font-semibold text-foreground">{event.title}</h4>
                     <p className="text-sm text-muted-foreground line-clamp-1">{event.description}</p>
                     <div className="flex gap-3 text-xs text-muted-foreground mt-1">
-                      <span>{event.date}</span>
+                      <span>{event.date ? new Date(event.date).toLocaleDateString() : ""}</span>
                       <span>{event.category}</span>
                       <span>{event.images?.length || 0} images</span>
                     </div>
@@ -260,7 +319,7 @@ const AdminDashboard = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>Published Date</Label>
-                        <Input value={editingBlog.published_at || ""} onChange={e => setEditingBlog({ ...editingBlog, published_at: e.target.value })} />
+                        <Input type="date" value={editingBlog.published_at || ""} onChange={e => setEditingBlog({ ...editingBlog, published_at: e.target.value })} />
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -285,7 +344,7 @@ const AdminDashboard = () => {
                       )}
                     </div>
                     <div className="flex gap-3 pt-4">
-                      <Button onClick={saveBlog} className="flex-1">Save Blog</Button>
+                      <Button onClick={saveBlog} disabled={saving} className="flex-1">{saving ? "Saving..." : "Save Blog"}</Button>
                       <Button variant="outline" onClick={() => setEditingBlog(null)} className="flex-1">Cancel</Button>
                     </div>
                   </div>
@@ -304,7 +363,7 @@ const AdminDashboard = () => {
                     <h4 className="font-semibold text-foreground">{blog.title}</h4>
                     <p className="text-sm text-muted-foreground line-clamp-1">{blog.excerpt}</p>
                     <div className="flex gap-3 text-xs text-muted-foreground mt-1">
-                      <span>{blog.published_at}</span>
+                      <span>{blog.published_at ? new Date(blog.published_at).toLocaleDateString() : ""}</span>
                       <span>{blog.author}</span>
                     </div>
                   </div>
