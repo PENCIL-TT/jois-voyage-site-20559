@@ -1,67 +1,96 @@
-import { Event, MOCK_EVENTS } from "@/pages/Events";
-import { BlogPost, MOCK_BLOGS } from "@/pages/Blog";
+import { supabase } from "@/integrations/supabase/client";
 
-const EVENTS_KEY = "jois_events";
-const BLOGS_KEY = "jois_blogs";
+export interface Event {
+  id: number;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  location: string;
+  images: string[];
+  category: string;
+}
+
+export interface BlogPost {
+  id: number;
+  title: string;
+  excerpt: string;
+  content: string;
+  author: string;
+  image_url: string;
+  published_at: string;
+}
 
 // ─── Events ───
 
-export const getEvents = (): Event[] => {
-  const stored = localStorage.getItem(EVENTS_KEY);
-  if (stored) {
-    try { return JSON.parse(stored); } catch { /* fall through */ }
-  }
-  return MOCK_EVENTS;
+export const getEvents = async (): Promise<Event[]> => {
+  const { data, error } = await supabase
+    .from("events")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) { console.error("Error fetching events:", error.message, error); throw error; }
+  return data as Event[];
 };
 
-export const saveEvents = (events: Event[]) => {
-  localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+export const addEvent = async (event: Omit<Event, "id">): Promise<Event> => {
+  const { data, error } = await supabase
+    .from("events")
+    .insert([event])
+    .select()
+    .single();
+  if (error) { console.error("Error adding event:", error.message, error); throw error; }
+  return data as Event;
 };
 
-export const addEvent = (event: Omit<Event, "id">): Event => {
-  const events = getEvents();
-  const newEvent: Event = { ...event, id: Date.now() };
-  events.unshift(newEvent);
-  saveEvents(events);
-  return newEvent;
+export const updateEvent = async (id: number, updates: Partial<Event>) => {
+  const { error } = await supabase
+    .from("events")
+    .update(updates)
+    .eq("id", id);
+  if (error) { console.error("Error updating event:", error.message, error); throw error; }
 };
 
-export const updateEvent = (id: number, updates: Partial<Event>) => {
-  const events = getEvents().map(e => e.id === id ? { ...e, ...updates } : e);
-  saveEvents(events);
-};
-
-export const deleteEvent = (id: number) => {
-  saveEvents(getEvents().filter(e => e.id !== id));
+export const deleteEvent = async (id: number) => {
+  const { error } = await supabase
+    .from("events")
+    .delete()
+    .eq("id", id);
+  if (error) { console.error("Error deleting event:", error.message, error); throw error; }
 };
 
 // ─── Blogs ───
 
-export const getBlogs = (): BlogPost[] => {
-  const stored = localStorage.getItem(BLOGS_KEY);
-  if (stored) {
-    try { return JSON.parse(stored); } catch { /* fall through */ }
-  }
-  return MOCK_BLOGS;
+export const getBlogs = async (): Promise<BlogPost[]> => {
+  const { data, error } = await supabase
+    .from("blog_posts")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) { console.error("Error fetching blogs:", error.message, error); throw error; }
+  return data as BlogPost[];
 };
 
-export const saveBlogs = (blogs: BlogPost[]) => {
-  localStorage.setItem(BLOGS_KEY, JSON.stringify(blogs));
+export const addBlog = async (blog: Omit<BlogPost, "id">): Promise<BlogPost> => {
+  const { data, error } = await supabase
+    .from("blog_posts")
+    .insert([blog])
+    .select()
+    .single();
+  if (error) { console.error("Error adding blog:", error.message, error); throw error; }
+  return data as BlogPost;
 };
 
-export const addBlog = (blog: Omit<BlogPost, "id">): BlogPost => {
-  const blogs = getBlogs();
-  const newBlog: BlogPost = { ...blog, id: Date.now() };
-  blogs.unshift(newBlog);
-  saveBlogs(blogs);
-  return newBlog;
+export const updateBlog = async (id: number, updates: Partial<BlogPost>) => {
+  const { error } = await supabase
+    .from("blog_posts")
+    .update(updates)
+    .eq("id", id);
+  if (error) { console.error("Error updating blog:", error.message, error); throw error; }
 };
 
-export const updateBlog = (id: number, updates: Partial<BlogPost>) => {
-  const blogs = getBlogs().map(b => b.id === id ? { ...b, ...updates } : b);
-  saveBlogs(blogs);
-};
-
-export const deleteBlog = (id: number) => {
-  saveBlogs(getBlogs().filter(b => b.id !== id));
+export const deleteBlog = async (id: number) => {
+  const { error } = await supabase
+    .from("blog_posts")
+    .delete()
+    .eq("id", id);
+  if (error) { console.error("Error deleting blog:", error.message, error); throw error; }
 };
