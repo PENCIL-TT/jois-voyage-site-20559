@@ -16,7 +16,8 @@ const BlogPostPage = () => {
     const fetchPost = async () => {
       try {
         const blogs = await getBlogs();
-        setPost(blogs.find((b) => b.id === Number(id)));
+        const blogList = Array.isArray(blogs) ? blogs : [];
+        setPost(blogList.find((b) => b.id === Number(id)));
       } catch (error) {
         console.error(error);
       } finally {
@@ -32,7 +33,11 @@ const BlogPostPage = () => {
       const windowHeight =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
-      setScrollProgress((totalScroll / windowHeight) * 100);
+      if (windowHeight > 0) {
+        setScrollProgress((totalScroll / windowHeight) * 100);
+      } else {
+        setScrollProgress(0);
+      }
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -58,7 +63,8 @@ const BlogPostPage = () => {
       el.setAttribute("content", content);
     };
 
-    const excerpt = post.content?.replace(/<[^>]*>/g, "").slice(0, 155) + "...";
+    const contentText = post.content || "";
+    const excerpt = contentText.replace(/<[^>]*>/g, "").slice(0, 155) + "...";
     setMeta("og:title", post.title);
     setMeta("og:description", excerpt);
     setMeta("og:image", post.image_url || "/favc.jpeg");
@@ -129,7 +135,7 @@ const BlogPostPage = () => {
         <div className="container mx-auto px-4 max-w-3xl">
           <div 
             className="prose prose-lg max-w-none text-foreground/80"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: post.content || "" }}
           />
         </div>
       </article>
