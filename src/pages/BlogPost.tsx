@@ -17,7 +17,7 @@ const BlogPostPage = () => {
       try {
         const blogs = await getBlogs();
         const blogList = Array.isArray(blogs) ? blogs : [];
-        setPost(blogList.find((b) => b.id === Number(id)));
+        setPost(blogList.find((b) => String(b.id) === id));
       } catch (error) {
         console.error(error);
       } finally {
@@ -132,7 +132,7 @@ const BlogPostPage = () => {
         </div>
 
         {/* Content */}
-        <div className="container mx-auto px-4 max-w-3xl">
+        <div className="container mx-auto px-4 max-w-3xl min-h-[300px]">
           <div 
             className="prose prose-lg max-w-none text-foreground/80"
             dangerouslySetInnerHTML={{ __html: post.content || "" }}
