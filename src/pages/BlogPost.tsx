@@ -134,7 +134,7 @@ const BlogPostPage = () => {
         {/* Content */}
         <div className="container mx-auto px-4 max-w-3xl min-h-[300px] py-8 md:py-12">
           <div 
-            className="prose prose-lg max-w-none text-foreground/80 prose-p:mb-6 prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2"
+            className="prose prose-lg max-w-none text-foreground/80 prose-p:mb-6 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:mb-2"
             dangerouslySetInnerHTML={{ __html: post.content || "" }}
           />
         </div>
