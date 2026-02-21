@@ -101,31 +101,23 @@ const BlogPostPage = () => {
     <div className="min-h-screen bg-background">
       <Header scrollProgress={scrollProgress} />
 
-      <article className="pt-24 pb-20">
-        {/* Hero Image */}
-        <div className="w-full h-[40vh] md:h-[50vh] relative overflow-hidden mb-8">
-          <img
-            src={post.image_url || "/placeholder.svg"}
-            alt={post.title}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/40" />
-          <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 text-white">
-            <div className="container mx-auto">
-              <Link to="/blog" className="inline-flex items-center text-white/80 hover:text-white mb-4 transition-colors">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Blog
-              </Link>
-              <h1 className="text-3xl md:text-5xl font-bold mb-4">{post.title}</h1>
-              <div className="flex flex-wrap items-center gap-6 text-sm md:text-base text-white/90">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  <span>{post.published_at}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <User className="h-4 w-4" />
-                  <span>{post.author}</span>
-                </div>
+      <article className="pt-20 pb-20">
+        {/* Title Header with Blue Gradient */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-400 py-16 text-white">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <Link to="/blog" className="inline-flex items-center text-white/90 hover:text-white mb-6 transition-colors">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Blog
+            </Link>
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">{post.title}</h1>
+            <div className="flex flex-wrap items-center gap-6 text-sm md:text-base text-white/90">
+              <div className="flex items-center gap-2">
+                <Calendar className="h-4 w-4" />
+                <span>{post.published_at}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <User className="h-4 w-4" />
+                <span>{post.author}</span>
               </div>
             </div>
           </div>
@@ -133,6 +125,17 @@ const BlogPostPage = () => {
 
         {/* Content */}
         <div className="container mx-auto px-4 max-w-3xl min-h-[300px] py-8 md:py-12">
+          {/* Image before blog starts */}
+          {post.image_url && (
+            <div className="rounded-2xl overflow-hidden mb-10 shadow-lg">
+              <img
+                src={post.image_url}
+                alt={post.title}
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          )}
+
           <div 
             className="prose prose-lg max-w-none text-foreground/80 prose-headings:font-bold prose-headings:text-foreground prose-headings:mb-4 prose-headings:mt-8 prose-p:mb-6 prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-6 prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-6 prose-li:mb-2 prose-li:marker:text-primary prose-img:rounded-xl prose-img:w-full prose-img:my-8 prose-a:text-primary prose-a:underline hover:prose-a:text-primary/80 prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:italic"
             dangerouslySetInnerHTML={{ __html: post.content || "" }}
