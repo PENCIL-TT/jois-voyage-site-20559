@@ -186,7 +186,7 @@ const AdminDashboard = () => {
 
             {/* Event Form Modal */}
             {editingEvent && (
-              <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+              <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
                 <div className="bg-card rounded-2xl border border-border w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
                   <div className="flex justify-between items-center mb-6">
                     <h3 className="text-lg font-bold text-foreground">{editingEvent.id ? "Edit Event" : "New Event"}</h3>
@@ -294,7 +294,7 @@ const AdminDashboard = () => {
 
             {/* Blog Form Modal */}
             {editingBlog && (
-              <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+              <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
                 <div className="bg-card rounded-2xl border border-border w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
                   <div className="flex justify-between items-center mb-6">
                     <h3 className="text-lg font-bold text-foreground">{editingBlog.id ? "Edit Blog" : "New Blog"}</h3>
@@ -310,7 +310,7 @@ const AdminDashboard = () => {
                       <Textarea value={editingBlog.excerpt || ""} onChange={e => setEditingBlog({ ...editingBlog, excerpt: e.target.value })} rows={2} />
                     </div>
                     <div className="space-y-2">
-                      <Label>Content</Label>
+                      <Label>Content (Rich Text)</Label>
                       <RichTextEditor
                         value={editingBlog.content || ""}
                         onChange={content => setEditingBlog({ ...editingBlog, content })}
