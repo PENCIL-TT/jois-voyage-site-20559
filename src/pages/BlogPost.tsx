@@ -101,7 +101,7 @@ const BlogPostPage = () => {
     <div className="min-h-screen bg-background">
       <Header scrollProgress={scrollProgress} />
 
-      <article className="pt-24 pb-16">
+      <article className="pt-24 pb-20">
         {/* Hero Image */}
         <div className="w-full h-[40vh] md:h-[50vh] relative overflow-hidden mb-8">
           <img
@@ -132,9 +132,9 @@ const BlogPostPage = () => {
         </div>
 
         {/* Content */}
-        <div className="container mx-auto px-4 max-w-3xl min-h-[300px]">
+        <div className="container mx-auto px-4 max-w-3xl min-h-[300px] py-8 md:py-12">
           <div 
-            className="prose prose-lg max-w-none text-foreground/80"
+            className="prose prose-lg max-w-none text-foreground/80 prose-p:mb-6 prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2"
             dangerouslySetInnerHTML={{ __html: post.content || "" }}
           />
         </div>
