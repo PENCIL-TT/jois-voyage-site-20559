@@ -30,14 +30,14 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
     input.click();
 
     input.onchange = async () => {
-      if (!input.files) return;
+      if (!input.files || input.files.length === 0) return;
       const file = input.files[0];
       const range = editor.getSelection(true);
 
       editor.insertText(range.index, ' [Uploading image...] ', 'user');
 
       try {
-        const fileName = `${Date.now()}_${file.name}`;
+        const fileName = `${Date.now()}_${file.name.replace(/\s+/g, '-')}`;
         const { data, error } = await supabase.storage
           .from('blog_images') // The bucket name from Step 1
           .upload(`public/${fileName}`, file);
@@ -51,6 +51,7 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
         editor.deleteText(range.index, ' [Uploading image...] '.length);
         editor.insertEmbed(range.index, 'image', publicUrl);
         editor.setSelection(range.index + 1, 0);
+        toast.success("Image uploaded successfully");
       } catch (err: any) {
         console.error("Image upload error: ", err);
         editor.deleteText(range.index, ' [Uploading image...] '.length);
@@ -99,6 +100,7 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
         .ql-editor img {
           max-width: 100%;
           border-radius: 0.5rem;
+          margin: 1rem 0;
         }
       `}</style>
     </div>
