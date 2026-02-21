@@ -76,7 +76,7 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
   }), []);
 
   return (
-    <div className="rich-text-editor">
+    <div className="rich-text-editor border rounded-md overflow-hidden shadow-sm">
       <ReactQuill
         ref={quillRef}
         theme="snow"
@@ -85,17 +85,20 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
         modules={modules}
         formats={formats}
         placeholder={placeholder}
-        className="bg-white text-black rounded-md"
+        className="bg-white text-black"
       />
       <style>{`
         .ql-editor {
           min-height: 200px;
           font-size: 16px;
+          background-color: white;
         }
         .ql-toolbar {
           background: #f3f4f6;
-          border-top-left-radius: 0.375rem;
-          border-top-right-radius: 0.375rem;
+          border-bottom: 1px solid #e5e7eb;
+        }
+        .ql-container {
+          border: none !important;
         }
         .ql-editor img {
           max-width: 100%;

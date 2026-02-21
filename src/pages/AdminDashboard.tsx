@@ -310,7 +310,7 @@ const AdminDashboard = () => {
                       <Textarea value={editingBlog.excerpt || ""} onChange={e => setEditingBlog({ ...editingBlog, excerpt: e.target.value })} rows={2} />
                     </div>
                     <div className="space-y-2">
-                      <Label>Content (Rich Text with Images)</Label>
+                      <Label className="text-base font-semibold">Content (Rich Text Editor)</Label>
                       <RichTextEditor
                         value={editingBlog.content || ""}
                         onChange={content => setEditingBlog({ ...editingBlog, content })}
