@@ -20,6 +20,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     setIsMenuOpen(false);
     if (sectionId === "founder") return navigate("/founders");
     if (sectionId === "careers") return navigate("/careers");
+    if (sectionId === "events") return navigate("/events");
+    if (sectionId === "blog") return navigate("/blog");
 
     if (location.pathname !== "/") {
       navigate("/");
@@ -36,7 +38,8 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
     ["about", "About"],
     ["programs", "Programs"],
     ["curriculum", "Curriculum"],
-    ["schedule", "Schedule"],
+    ["events", "Events"],
+    ["blog", "Blog"],
     ["founder", "Founder"],
     ["careers", "Careers"],
   ];
