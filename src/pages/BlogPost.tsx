@@ -6,6 +6,12 @@ import { Button } from "@/components/ui/button";
 import { BlogPost } from "./Blog";
 import { getBlogs } from "@/lib/adminStore";
 
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^\w\-]+/g, "");
+
 const BlogPostPage = () => {
   const { id } = useParams();
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -17,7 +23,7 @@ const BlogPostPage = () => {
       try {
         const blogs = await getBlogs();
         const blogList = Array.isArray(blogs) ? blogs : [];
-        setPost(blogList.find((b) => String(b.id) === id));
+        setPost(blogList.find((b) => slugify(b.title) === id));
       } catch (error) {
         console.error(error);
       } finally {

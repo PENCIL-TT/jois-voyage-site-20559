@@ -5,6 +5,12 @@ import { getBlogs as getStoredBlogs } from "@/lib/adminStore";
 import { Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^\w\-]+/g, "");
+
 export interface BlogPost {
   id: number;
   title: string;
@@ -166,7 +172,7 @@ const Blog = () => {
                     <p className="text-muted-foreground mb-4 line-clamp-3 text-sm flex-1">
                       {post.excerpt}
                     </p>
-                    <Link to={`/blog/${post.id}`} className="w-full mt-auto">
+                    <Link to={`/blog/${slugify(post.title)}`} className="w-full mt-auto">
                       <Button variant="outline" className="w-full">
                         Read More
                       </Button>
