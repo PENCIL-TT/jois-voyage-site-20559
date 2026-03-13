@@ -144,6 +144,7 @@ const BlogPostPage = () => {
 
           <div 
             className="prose prose-lg max-w-none text-foreground/80 prose-headings:font-bold prose-headings:text-foreground prose-headings:mb-4 prose-headings:mt-8 prose-p:mb-6 prose-p:leading-relaxed prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-6 prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-6 prose-li:mb-2 prose-li:marker:text-primary prose-img:rounded-xl prose-img:w-full prose-img:my-8 prose-a:text-primary prose-a:underline hover:prose-a:text-primary/80 prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:italic"
+            className="text-foreground/80 text-lg leading-relaxed max-w-none [&_h1]:font-bold [&_h1]:text-3xl [&_h1]:text-foreground [&_h1]:mb-4 [&_h1]:mt-8 [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-foreground [&_h2]:mb-4 [&_h2]:mt-8 [&_h3]:font-bold [&_h3]:text-xl [&_h3]:text-foreground [&_h3]:mb-4 [&_h3]:mt-8 [&_p]:mb-6 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_li]:pl-1 [&_li]:marker:text-primary [&_img]:rounded-xl [&_img]:max-w-full [&_img]:h-auto [&_img]:my-8 [&_img]:block [&_a]:text-primary [&_a]:underline hover:[&_a]:text-primary/80 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_blockquote]:italic"
             dangerouslySetInnerHTML={{ __html: post.content || "" }}
           />
         </div>
