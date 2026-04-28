@@ -92,12 +92,7 @@ const LinkTree = () => {
           >
             Whatsapp
           </a>
-          <a
-            href="tel:+919940455580"
-            className="mt-3 flex h-12 w-full items-center justify-center rounded-full border border-foreground font-semibold text-foreground transition hover:bg-foreground hover:text-background"
-          >
-            Call: +91 99404 55580
-          </a>
+
           <a
             href="mailto:admin@joischools.com"
             className="mt-3 flex h-12 w-full items-center justify-center rounded-full border border-foreground font-semibold text-foreground transition hover:bg-foreground hover:text-background"
