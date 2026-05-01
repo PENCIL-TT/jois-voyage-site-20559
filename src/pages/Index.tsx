@@ -16,7 +16,7 @@ import { ScheduleSection } from "@/components/sections/ScheduleSection";
 import { DaycareSection } from "@/components/sections/DaycareSection";
 import { SafetySection } from "@/components/sections/SafetySection";
 import { HealthSafetySection } from "@/components/sections/HealthSafetySection";
-import { ContactSection } from "@/components/ContactSection";
+import  ContactSection  from "@/components/ContactSection";
 
 
 import { ClosingSection } from "@/components/sections/ClosingSection";
