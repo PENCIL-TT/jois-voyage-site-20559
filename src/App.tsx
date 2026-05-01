@@ -92,11 +92,7 @@ const App = () => (
             </Routes>
           </main>
 
-          {/* GLOBAL PRE-FOOTER: Contact Section */}
-          <div className="bg-gray-50 py-16 px-4">
-            <ContactSection />
-          </div>
-
+        
           {/* GLOBAL FOOTER */}
           {/* <Footer /> */}
           
