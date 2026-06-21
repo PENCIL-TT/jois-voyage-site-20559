@@ -19,7 +19,7 @@ export const Herofos = () => {
   return (
     <section
       id="home"
-      className="relative w-full aspect-[16/9] overflow-hidden bg-white"
+      className="relative w-full aspect-video bg-white overflow-hidden"
     >
       {images.map((image, index) => (
         <img
