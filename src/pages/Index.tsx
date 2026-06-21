@@ -4,6 +4,7 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 import { Header } from "@/components/layout/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { Herofos } from "@/components/sections/Herofos";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
 import UniqueSection from "@/components/sections/UniqueSection"; // ✅ NEW
 import { ShipSection } from "@/components/sections/ShipSection";
@@ -61,7 +62,7 @@ const Index = () => {
       <Header scrollProgress={scrollProgress} />
 
       <main className="pt-16 lg:pt-20 space-y-0">
-        <HeroSection />
+        <Herofos />
         <PhilosophySection />
 
         {/* ✅ WHAT MAKES US UNIQUE */}
