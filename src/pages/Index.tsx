@@ -62,7 +62,7 @@ const Index = () => {
       <Header scrollProgress={scrollProgress} />
 
       <main className="pt-16 lg:pt-20 space-y-0">
-        <Herofos />
+        <HeroSection/>
         <PhilosophySection />
 
         {/* ✅ WHAT MAKES US UNIQUE */}
