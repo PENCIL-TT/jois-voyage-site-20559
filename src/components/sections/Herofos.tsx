@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 
 const images = [
-  "/about.png",
-  "/about.png",
+  "/school.png",
+  "/fos.jpeg‎",
 ];
 
 export const HeroSection = () => {
