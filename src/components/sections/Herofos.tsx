@@ -19,14 +19,14 @@ export const Herofos = () => {
   return (
     <section
       id="home"
-      className="relative w-full h-screen overflow-hidden"
+      className="relative w-full aspect-[16/9] overflow-hidden bg-white"
     >
       {images.map((image, index) => (
         <img
           key={index}
           src={image}
           alt={`Hero ${index + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+          className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 ${
             current === index ? "opacity-100" : "opacity-0"
           }`}
         />
