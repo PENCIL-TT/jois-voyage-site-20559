@@ -4,7 +4,7 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 import { Header } from "@/components/layout/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
-import Herofos from "@/components/sections/Herofos";
+import { Herofos } from "@/components/sections/Herofos";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
 import UniqueSection from "@/components/sections/UniqueSection"; // ✅ NEW
 import { ShipSection } from "@/components/sections/ShipSection";
