@@ -2,18 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Calendar, MapPin, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
-import { getEvents, Event } from "@/lib/adminStore";
+import { Event, slugify } from "@/lib/adminStore";
+import { useEventsQuery } from "@/hooks/useContent";
 
 export type { Event };
 
-const slugify = (text: string) =>
-  text.toLowerCase().replace(/\s+/g, "-").replace(/[^\w\-]+/g, "");
-
 const Events = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [events, setEvents] = useState<Event[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: events = [], isLoading, isError } = useEventsQuery();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,17 +17,12 @@ const Events = () => {
       const windowHeight =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
-      setScrollProgress((totalScroll / windowHeight) * 100);
+      if (windowHeight > 0) {
+        setScrollProgress((totalScroll / windowHeight) * 100);
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    getEvents()
-      .then(setEvents)
-      .catch(() => setError("Failed to load events"))
-      .finally(() => setIsLoading(false));
   }, []);
 
   return (
@@ -55,34 +46,57 @@ const Events = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           {isLoading ? (
-            <div className="text-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-              <p className="mt-4 text-muted-foreground">Loading events...</p>
+            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="bg-card rounded-3xl overflow-hidden border border-border shadow-sm animate-pulse"
+                >
+                  <div className="h-64 bg-muted"></div>
+                  <div className="p-6 space-y-4">
+                    <div className="h-4 w-full bg-muted rounded"></div>
+                    <div className="h-4 w-3/4 bg-muted rounded"></div>
+                    <div className="space-y-2 pt-2">
+                      <div className="h-3 w-1/2 bg-muted rounded"></div>
+                      <div className="h-3 w-1/3 bg-muted rounded"></div>
+                    </div>
+                    <div className="h-10 w-full bg-muted rounded-xl mt-4"></div>
+                  </div>
+                </div>
+              ))}
             </div>
-          ) : error ? (
-            <div className="text-center py-20 text-red-500">{error}</div>
+          ) : isError ? (
+            <div className="text-center py-20 text-red-500">
+              Failed to load events. Please try again later.
+            </div>
           ) : (
             <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-              {events?.map((event) => (
+              {events.map((event) => (
                 <div
                   key={event.id}
-                  className="group relative bg-card rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 border border-border hover:-translate-y-2"
+                  className="group relative bg-card rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 border border-border hover:-translate-y-2 flex flex-col"
                 >
                   {/* Image Section */}
                   <Link
                     to={`/events/${slugify(event.title)}`}
-                    className="relative block overflow-hidden"
+                    className="relative block overflow-hidden bg-muted aspect-[4/3]"
                   >
-                    {event.images?.[0] && (
+                    {event.images?.[0] ? (
                       <img
                         src={event.images[0]}
                         alt={event.title}
-                        className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                        No image
+                      </div>
                     )}
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-80"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-80 pointer-events-none"></div>
 
                     {/* Category Badge */}
                     <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-xs font-semibold text-primary shadow">
@@ -91,44 +105,50 @@ const Events = () => {
 
                     {/* Title on Image */}
                     <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="text-lg font-bold text-white">
+                      <h3 className="text-lg font-bold text-white drop-shadow-sm line-clamp-1">
                         {event.title}
                       </h3>
                     </div>
                   </Link>
 
                   {/* Content */}
-                  <div className="p-6">
+                  <div className="p-6 flex-1 flex flex-col justify-between">
                     <p className="text-muted-foreground mb-4 line-clamp-2 text-sm">
                       {event.description}
                     </p>
 
                     <div className="space-y-2 text-sm mb-4">
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <Calendar className="h-4 w-4 text-primary" />
+                        <Calendar className="h-4 w-4 text-primary shrink-0" />
                         <span>{event.date}</span>
                       </div>
 
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <Clock className="h-4 w-4 text-primary" />
+                        <Clock className="h-4 w-4 text-primary shrink-0" />
                         <span>{event.time}</span>
                       </div>
 
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <MapPin className="h-4 w-4 text-primary" />
-                        <span>{event.location}</span>
+                        <MapPin className="h-4 w-4 text-primary shrink-0" />
+                        <span className="truncate">{event.location}</span>
                       </div>
                     </div>
 
                     <Link
                       to={`/events/${slugify(event.title)}`}
-                      className="inline-block w-full text-center py-2 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
+                      className="inline-block w-full text-center py-2.5 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors mt-auto"
                     >
                       View Gallery
                     </Link>
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {!isLoading && !isError && events.length === 0 && (
+            <div className="text-center py-16 text-muted-foreground">
+              No events found. Stay tuned for upcoming celebrations!
             </div>
           )}
         </div>

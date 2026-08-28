@@ -13,14 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { LogOut, Plus, Pencil, Trash2, Calendar, BookOpen, X, Upload } from "lucide-react";
 import RichTextEditor from "@/components/ui/RichTextEditor";
 import { toast } from "sonner";
-
-const fileToDataUrl = (file: File): Promise<string> =>
-  new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
+import { compressImageFile } from "@/lib/imageUtils";
 
 type Tab = "events" | "blogs";
 
@@ -136,7 +129,7 @@ const AdminDashboard = () => {
     const files = Array.from(e.target.files);
     const newImages: string[] = [];
     for (const file of files) {
-      newImages.push(await fileToDataUrl(file));
+      newImages.push(await compressImageFile(file, { maxWidth: 1000, quality: 0.8 }));
     }
     setEditingEvent({ ...editingEvent, images: [...(editingEvent.images || []), ...newImages] });
     e.target.value = "";
@@ -149,7 +142,7 @@ const AdminDashboard = () => {
   // ─── Blog cover image upload ───
   const handleBlogImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!editingBlog || !e.target.files?.[0]) return;
-    setEditingBlog({ ...editingBlog, image_url: await fileToDataUrl(e.target.files[0]) });
+    setEditingBlog({ ...editingBlog, image_url: await compressImageFile(e.target.files[0], { maxWidth: 1000, quality: 0.8 }) });
     e.target.value = "";
   };
 
