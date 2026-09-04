@@ -61,39 +61,15 @@ const Admission: React.FC = () => {
 
     // Only trigger submission after user has had the chance to fill ALL pages!
     if (count >= requiredLoads && elapsed > 2000) {
-      setIsSubmitted(true);
+      toast.success("Application submitted successfully! Welcome to Junior Odyssey.");
+      navigate("/", { replace: true });
     }
   };
 
   const handleReturnHome = () => {
     toast.success("Application submitted successfully! Welcome to Junior Odyssey.");
-    navigate("/");
+    navigate("/", { replace: true });
   };
-
-  const handleContinueEditing = () => {
-    // Escape hatch if user went back to previous page
-    setIsSubmitted(false);
-    loadCountRef.current = 1;
-    setCurrentStep(1);
-  };
-
-  useEffect(() => {
-    if (!isSubmitted) return;
-
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          toast.success("Application submitted successfully! Welcome to Junior Odyssey.");
-          navigate("/");
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [isSubmitted, navigate]);
 
   return (
     <div className="min-h-screen w-full bg-slate-900 flex flex-col">
