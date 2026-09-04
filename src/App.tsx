@@ -87,6 +87,7 @@ const App = () => (
                 <Route path="/founders" element={<Founder />} />
                 <Route path="/art-craft" element={<ArtCraft />} />
                 <Route path="/apply-now" element={<Admission />} />
+                <Route path="/apply-popup" element={<Admission />} />
                 <Route path="/events" element={<Events />} />
                 <Route path="/events/:id" element={<EventDetail />} />
                 <Route path="/blog" element={<Blog />} />
