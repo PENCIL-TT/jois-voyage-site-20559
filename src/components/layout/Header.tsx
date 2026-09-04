@@ -92,7 +92,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
         {/* BUTTONS - Hover opacity removed */}
         <div className="flex items-center gap-3">
           <Button
-            onClick={() => window.open("/apply-now", "_blank")}
+            onClick={() => navigate("/apply-now")}
             className="hidden xl:flex bg-jois-pink text-white h-10 px-6 font-bold rounded-full"
           >
             Apply Now
@@ -126,7 +126,7 @@ export const Header = ({ scrollProgress }: HeaderProps) => {
                   <div className="block lg:hidden mt-4">
                     <div className="h-px bg-gray-200 my-6" />
                     <Button
-                      onClick={() => { window.open("/apply-now", "_blank"); setIsMenuOpen(false); }}
+                      onClick={() => { navigate("/apply-now"); setIsMenuOpen(false); }}
                       className="bg-jois-pink text-white font-bold w-full py-6 text-lg"
                     >
                       Apply Now
