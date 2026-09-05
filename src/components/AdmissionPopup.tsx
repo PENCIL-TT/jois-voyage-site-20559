@@ -33,7 +33,7 @@ export const AdmissionPopup = () => {
           </button>
           
           {/* Image - Clickable to redirect */}
-          <Link to="/apply-now?source=popup" onClick={() => setOpen(false)} className="block w-full h-full md:h-auto">
+          <Link to="/vijayadashmi/admissions" onClick={() => setOpen(false)} className="block w-full h-full md:h-auto">
             <img
               src="/joispopup.jpeg"
               alt="Admissions Open - Bridge Course at JOIS Feb-Mar 2026"
@@ -43,7 +43,7 @@ export const AdmissionPopup = () => {
           
           {/* CTA Buttons */}
           <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 w-full justify-center px-4 z-10">
-            <Link to="/apply-now?source=popup" className="flex-1 sm:flex-none max-w-[200px]">
+            <Link to="/vijayadashmi/admissions" className="flex-1 sm:flex-none max-w-[200px]">
               <Button
                 onClick={() => setOpen(false)}
                 className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold text-sm md:text-lg h-10 md:h-auto px-4 md:px-8 md:py-6 shadow-xl animate-pulse-soft whitespace-nowrap"

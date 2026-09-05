@@ -88,6 +88,8 @@ const App = () => (
                 <Route path="/art-craft" element={<ArtCraft />} />
                 <Route path="/apply-now" element={<Admission />} />
                 <Route path="/apply-popup" element={<Admission />} />
+                <Route path="/vijayadashmi/admissions" element={<Admission />} />
+                <Route path="/vijayadashmi/admission" element={<Admission />} />
                 <Route path="/events" element={<Events />} />
                 <Route path="/events/:id" element={<EventDetail />} />
                 <Route path="/blog" element={<Blog />} />

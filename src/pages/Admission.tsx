@@ -26,7 +26,9 @@ const Admission: React.FC = () => {
     searchParams.get("type") === "popup" ||
     searchParams.get("from") === "popup" ||
     searchParams.get("popup") === "true" ||
-    location.pathname === "/apply-popup";
+    location.pathname === "/apply-popup" ||
+    location.pathname.startsWith("/vijayadashmi") ||
+    location.pathname.startsWith("/vijayadhasami");
 
   const formEmbedUrl = isPopupForm ? POPUP_FORM_EMBED : MAIN_FORM_EMBED;
   const formDirectUrl = isPopupForm ? POPUP_FORM_DIRECT : MAIN_FORM_DIRECT;
