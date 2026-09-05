@@ -14,6 +14,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="description" content="Junior Odyssey International School - Nurturing curiosity, creativity & confidence through student-centric, holistic, inquiry-based, and play-based learning." />
     <meta name="author" content="Junior Odyssey International School" />
     <meta name="keywords" content="preschool, international school, Montessori, early childhood education, JOIS, play-based learning" />
+    <!-- Event snippet for Submit lead form (3) conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-17813687663/-iCvCO7b-e4cEO-ana5C',
+      'value': 1.0,
+      'currency': 'INR',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
+
 
     <meta property="og:title" content="Sailing into Learning | Junior Odyssey International School" />
     <meta property="og:description" content="Nurturing curiosity, creativity & confidence through holistic early childhood education" />
