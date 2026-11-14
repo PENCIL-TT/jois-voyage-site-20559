@@ -29,7 +29,7 @@ export const ScheduleSection = () => {
         text: "text-rose-900",
         shadow: "shadow-rose-300/50",
       },
-      img: "/002.png",
+      img: "/JOIS-Quick-Bite.png",
     },
     {
       time: "12:30 PM",
