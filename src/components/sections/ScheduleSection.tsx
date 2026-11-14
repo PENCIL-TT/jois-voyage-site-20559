@@ -54,7 +54,7 @@ export const ScheduleSection = () => {
         text: "text-green-900",
         shadow: "shadow-green-300/50",
       },
-      img: "/003.png",
+      img: "/JOIS-Lunch-Time.png",
     },
     {
       time: "2:00 PM",
