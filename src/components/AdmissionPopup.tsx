@@ -35,7 +35,7 @@ export const AdmissionPopup = () => {
           {/* Image - Clickable to redirect */}
           <Link to="/apply-now" onClick={() => setOpen(false)} className="block w-full h-full md:h-auto">
             <img
-              src="/earlybird.jpeg"
+              src="/✨ Admissions Open at JOIS – Junior Odyssey International School! ✨Let your little one’s learning.jpg"
               alt="Admissions Open - Bridge Course at JOIS Feb-Mar 2026"
               className="w-full h-full md:max-h-[85vh] md:w-auto object-contain md:rounded-2xl shadow-2xl"
             />
