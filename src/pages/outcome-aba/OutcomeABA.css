@@ -61,6 +61,8 @@
   gap: 22px;
 }
 
+/* BRAND LOGO - REDUCED SIZE */
+
 .outcome-aba-page .brand {
   display: inline-flex;
   align-items: center;
@@ -69,29 +71,25 @@
 }
 
 .outcome-aba-page .brand-mark {
-  font-size: 39px;
-  font-weight: 1000;
-  letter-spacing: -3px;
-  line-height: 1;
-  color: #073b59;
+  width: 65px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0;
   position: relative;
 }
 
-.outcome-aba-page .brand-mark span {
-  color: #e85d55;
-  position: relative;
+.outcome-aba-page .brand-mark img {
+  width: 65px !important;
+  height: 45px !important;
+  object-fit: contain;
+  display: block;
 }
 
 .outcome-aba-page .brand-mark:after {
-  content: '';
-  position: absolute;
-  width: 24px;
-  height: 5px;
-  border-radius: 50%;
-  background: #f49b27;
-  bottom: -7px;
-  left: 13px;
-  transform: rotate(-12deg);
+  display: none;
 }
 
 .outcome-aba-page .brand-divider {
@@ -708,8 +706,16 @@
   padding: 18px 10px 22px;
 }
 
+/* FOOTER LOGO SMALLER */
+
 .outcome-aba-page .footer .brand-mark {
-  font-size: 32px;
+  width: 55px;
+  height: 38px;
+}
+
+.outcome-aba-page .footer .brand-mark img {
+  width: 55px !important;
+  height: 38px !important;
 }
 
 .outcome-aba-page .footer .brand-copy strong {
@@ -827,7 +833,13 @@
   }
 
   .outcome-aba-page .brand-mark {
-    font-size: 32px;
+    width: 55px;
+    height: 38px;
+  }
+
+  .outcome-aba-page .brand-mark img {
+    width: 55px !important;
+    height: 38px !important;
   }
 
   .outcome-aba-page .brand-divider {
