@@ -416,6 +416,8 @@ const OutcomeABA = () => {
 
         </div>
 
+      <div></div>
+
 
         <div className="service-grid">
 
@@ -467,7 +469,7 @@ const OutcomeABA = () => {
 
       </section>
 
-
+      <div></div>
       {/* BENEFITS SECTION */}
 
       <section className="benefits section-wrap" id="benefit">
@@ -494,6 +496,8 @@ const OutcomeABA = () => {
           </p>
 
         </div>
+
+        <div></div>
 
 
         <div className="benefit-grid">
@@ -534,6 +538,7 @@ const OutcomeABA = () => {
 
 
       {/* WHY CHOOSE US SECTION */}
+      <div></div>
 
       <section className="why section-wrap" id="why-us">
 
@@ -544,7 +549,7 @@ const OutcomeABA = () => {
             <span className="heading-spark" aria-hidden="true">
               ✳
             </span>
-
+            
 
             <h2>
               Why Choose Us?
