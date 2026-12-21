@@ -69,7 +69,7 @@ function Brand({ onClick }: { onClick?: (e: MouseEvent<HTMLAnchorElement>) => vo
   return (
     <a className="brand" href="#home" aria-label="JOIS Outcome ABA home" onClick={onClick}>
       <span className="brand-mark">
-        <img src="/assets/jois-logo-BUnvOotz.png.png" alt="JOIS Logo" />
+        <img src="/assets/jois-logo-BUnvOotz.png" alt="JOIS Logo" />
       </span>
       <span className="brand-divider" />
       <span className="brand-copy">
