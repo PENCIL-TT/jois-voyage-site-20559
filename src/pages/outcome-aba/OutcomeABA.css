@@ -31,7 +31,7 @@
 
 .outcome-aba-page section[id],
 .outcome-aba-page footer[id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 100px;
 }
 
 .outcome-aba-page .section-wrap {
@@ -42,7 +42,7 @@
 /* HEADER */
 
 .outcome-aba-page .site-header {
-  height: 86px;
+  height: 96px;
   background: rgba(255,255,255,.94);
   border-bottom: 1px solid #f2eee7;
   position: sticky;
@@ -61,8 +61,6 @@
   gap: 22px;
 }
 
-/* BRAND LOGO */
-
 .outcome-aba-page .brand {
   display: inline-flex;
   align-items: center;
@@ -71,21 +69,21 @@
 }
 
 .outcome-aba-page .brand-mark {
-  width: 75px;
-  height: 50px;
+  width: 95px;
+  height: 65px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 0;
   position: relative;
+  font-size: 0;
 }
 
 .outcome-aba-page .brand-mark img {
-  width: 75px !important;
-  height: 50px !important;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
   display: block;
+  object-fit: contain;
 }
 
 .outcome-aba-page .brand-mark:after {
@@ -94,9 +92,10 @@
 
 .outcome-aba-page .brand-divider {
   width: 2px;
-  height: 42px;
+  height: 48px;
   background: #183f51;
   opacity: .5;
+  flex-shrink: 0;
 }
 
 .outcome-aba-page .brand-copy {
@@ -118,8 +117,6 @@
   line-height: 1.2;
 }
 
-/* NAVIGATION */
-
 .outcome-aba-page .main-nav {
   display: flex;
   align-items: center;
@@ -139,8 +136,6 @@
 .outcome-aba-page .main-nav a.active {
   background: #e5f1df;
 }
-
-/* BUTTONS */
 
 .outcome-aba-page .button {
   display: inline-flex;
@@ -326,7 +321,7 @@
   font-size: 48px;
 }
 
-/* SECTION KICKER */
+/* SECTION INTRO */
 
 .outcome-aba-page .section-kicker {
   width: fit-content;
@@ -341,8 +336,6 @@
   font-weight: 900;
   letter-spacing: 3px;
 }
-
-/* INTRO */
 
 .outcome-aba-page .intro {
   display: grid;
@@ -396,7 +389,11 @@
   font-size: 55px;
 }
 
-/* SECTION HEADINGS */
+/* SERVICES */
+
+.outcome-aba-page .services {
+  padding: 15px 0 30px;
+}
 
 .outcome-aba-page .section-heading {
   text-align: center;
@@ -423,12 +420,6 @@
   color: #f5b900;
   font-size: 30px;
   vertical-align: 2px;
-}
-
-/* SERVICES */
-
-.outcome-aba-page .services {
-  padding: 15px 0 30px;
 }
 
 .outcome-aba-page .service-grid {
@@ -711,13 +702,8 @@
 }
 
 .outcome-aba-page .footer .brand-mark {
-  width: 65px;
-  height: 45px;
-}
-
-.outcome-aba-page .footer .brand-mark img {
-  width: 65px !important;
-  height: 45px !important;
+  width: 80px;
+  height: 55px;
 }
 
 .outcome-aba-page .footer .brand-copy strong {
@@ -798,7 +784,7 @@
   }
 
   .outcome-aba-page .site-header {
-    height: 72px;
+    height: 76px;
   }
 
   .outcome-aba-page .header-inner {
@@ -808,7 +794,7 @@
   .outcome-aba-page .main-nav {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 76px;
     left: 0;
     right: 0;
     padding: 14px 20px 20px;
@@ -835,17 +821,12 @@
   }
 
   .outcome-aba-page .brand-mark {
-    width: 65px;
-    height: 45px;
-  }
-
-  .outcome-aba-page .brand-mark img {
-    width: 65px !important;
-    height: 45px !important;
+    width: 80px;
+    height: 55px;
   }
 
   .outcome-aba-page .brand-divider {
-    height: 34px;
+    height: 38px;
   }
 
   .outcome-aba-page .brand-copy strong {
@@ -965,6 +946,27 @@
     width: calc(100% - 30px);
   }
 
+  .outcome-aba-page .brand {
+    gap: 8px;
+  }
+
+  .outcome-aba-page .brand-mark {
+    width: 70px;
+    height: 50px;
+  }
+
+  .outcome-aba-page .brand-divider {
+    height: 34px;
+  }
+
+  .outcome-aba-page .brand-copy strong {
+    font-size: 15px;
+  }
+
+  .outcome-aba-page .brand-copy small {
+    font-size: 7px;
+  }
+
   .outcome-aba-page .hero h1 {
     font-size: 43px;
   }
@@ -1004,5 +1006,10 @@
 
   .outcome-aba-page .footer-detail {
     width: 100%;
+  }
+
+  .outcome-aba-page .footer .brand-mark {
+    width: 70px;
+    height: 50px;
   }
 }
