@@ -73,7 +73,7 @@ function Brand({ onClick }: { onClick?: (e: MouseEvent<HTMLAnchorElement>) => vo
     src="assets/jois-logo-BUnvOotz.png" 
     alt="Brand Logo" 
     style="width: 100%; height: auto; display: block; object-fit: contain;"
-  >
+ />
       </span>
       <span className="brand-divider" />
       <span className="brand-copy">
