@@ -1,112 +1,22 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import {
-  BOOKING_WHATSAPP_URL,
-  CENTRE_ADDRESS,
-  EMAIL_ADDRESS,
-  PHONE_DISPLAY,
-} from "./outcome-aba/constants";
+import { useEffect, useState } from "react";
+import { BOOKING_WHATSAPP_URL, NAV_ITEMS } from "./outcome-aba/constants";
+import HeaderABA from "./outcome-aba/HeaderABA";
+import HeroABA from "./outcome-aba/HeroABA";
+import PersonalisedTherapyABA from "./outcome-aba/PersonalisedTherapyABA";
+import ServicesABA from "./outcome-aba/ServicesABA";
+import WhoCanBenefitABA from "./outcome-aba/WhoCanBenefitABA";
+import WhyChooseUsABA from "./outcome-aba/WhyChooseUsABA";
+import ContactABA from "./outcome-aba/ContactABA";
+import FooterABA from "./outcome-aba/FooterABA";
 import WhatsAppIcon from "./outcome-aba/WhatsAppIcon";
-import "./outcome-aba/OutcomeABA.css";
-
-const services = [
-  {
-    number: "01",
-    title: "ABA Therapy",
-    subtitle: "Applied Behaviour Analysis",
-    description:
-      "Individualised programmes that help children develop communication, social interaction, learning, independence and everyday life skills through positive, meaningful learning experiences.",
-    tone: "mint",
-    art: "🧩",
-  },
-  {
-    number: "02",
-    title: "Speech & Language Therapy",
-    subtitle: "Helping Children Find Their Voice",
-    description:
-      "Supporting children with speech clarity, language development, understanding, expression, social communication and alternative communication methods when appropriate.",
-    tone: "peach",
-    art: "💬",
-  },
-  {
-    number: "03",
-    title: "Occupational Therapy",
-    subtitle: "Building Everyday Independence",
-    description:
-      "Helping children develop fine motor skills, sensory processing, coordination, self-care abilities, attention and participation in everyday activities.",
-    tone: "lavender",
-    art: "🪁",
-  },
-];
-
-const benefits = [
-  ["🧩", "Autism spectrum-related developmental differences.", "blue"],
-  ["💬", "Speech and language delays.", "peach"],
-  ["🔊", "Communication difficulties.", "mint"],
-  ["🧠", "Attention and learning difficulties.", "peach"],
-  ["✋", "Sensory processing challenges.", "pink"],
-  ["🏃", "Delays in motor and everyday living skills.", "lavender"],
-  ["👨‍👩‍👧", "Social interaction challenges.", "blue"],
-  ["📊", "Developmental delays.", "yellow"],
-];
-
-const reasons = [
-  "Child-centred and individualised therapy.",
-  "Qualified and trained professionals.",
-  "Integrated ABA, Speech and Occupational Therapy services.",
-  "Goal-oriented intervention plans.",
-  "Regular parent consultations.",
-  "A safe, welcoming and supportive environment.",
-];
-
-const navLinks = [
-  { id: "home", label: "Home" },
-  { id: "services", label: "Services" },
-  { id: "benefit", label: "Who Can Benefit" },
-  { id: "why-us", label: "Why Choose Us" },
-];
-
-function Brand({ onClick }: { onClick?: (e: MouseEvent<HTMLAnchorElement>) => void }) {
-  return (
-    <a className="brand" href="#home" aria-label="JOIS Outcome ABA home" onClick={onClick}>
-      <span className="brand-mark">
-        JO<span>i</span>S
-      </span>
-      <span className="brand-divider" />
-      <span className="brand-copy">
-        <strong>Outcome ABA</strong>
-        <small>Child Development and Therapy Centre</small>
-      </span>
-    </a>
-  );
-}
-
-function WhatsAppButton({
-  children = "Book an Assessment",
-  light = false,
-}: {
-  children?: ReactNode;
-  light?: boolean;
-}) {
-  return (
-    <a
-      className={`button button-whatsapp ${light ? "button-light" : ""}`}
-      href={BOOKING_WHATSAPP_URL}
-      target="_blank"
-      rel="noreferrer"
-    >
-      <WhatsAppIcon className="wa-icon" />
-      {children}
-    </a>
-  );
-}
 
 const OutcomeABA = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>("home");
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "JOIS Outcome ABA | Child Development & Therapy Centre";
+    document.title = "JOIS - Outcome ABA | Child Development & Therapy Centre";
     return () => {
       document.title = previousTitle;
     };
@@ -114,11 +24,15 @@ const OutcomeABA = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140;
-      for (let i = navLinks.length - 1; i >= 0; i--) {
-        const section = document.getElementById(navLinks[i].id);
+      const el = document.scrollingElement || document.documentElement;
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      setScrollProgress(maxScroll > 0 ? (el.scrollTop / maxScroll) * 100 : 0);
+
+      const scrollPosition = window.scrollY + 180;
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const section = document.getElementById(NAV_ITEMS[i].id);
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navLinks[i].id);
+          setActiveSection(NAV_ITEMS[i].id);
           break;
         }
       }
@@ -126,15 +40,14 @@ const OutcomeABA = () => {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
-  const handleNavClick = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    if (navLinks.some((link) => link.id === id)) {
-      setActiveSection(id);
-    }
+  const scrollToSection = (id: string) => {
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -142,216 +55,39 @@ const OutcomeABA = () => {
   };
 
   return (
-    <div className={`outcome-aba-page${menuOpen ? " menu-open" : ""}`}>
-      <header className="site-header">
-        <div className="header-inner">
-          <Brand onClick={handleNavClick("home")} />
-          <nav className="main-nav" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                className={activeSection === link.id ? "active" : undefined}
-                href={`#${link.id}`}
-                onClick={handleNavClick(link.id)}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <WhatsAppButton />
-          <button
-            type="button"
-            className="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            ☰
-          </button>
-        </div>
-      </header>
+    <div className="min-h-screen bg-[#EFEAE0] text-[#1A2B30] font-body selection:bg-[#0F4C5C]/15 selection:text-[#0F4C5C]">
+      <HeaderABA
+        scrollProgress={scrollProgress}
+        activeSection={activeSection}
+        onNavigate={scrollToSection}
+      />
 
-      <section className="hero section-wrap" id="home">
-        <div className="hero-copy">
-          <span className="eyebrow">A little support. A world of possibilities.</span>
-          <h1>
-            ABA Therapy for Children in <span className="highlight">Tamil Nadu</span>
-          </h1>
-          <p>
-            An intervention based on applied behaviour analysis, with individual goals for
-            communication, learning and independence.
-          </p>
-          <div className="hero-actions">
-            <WhatsAppButton>Book for Assessment</WhatsAppButton>
-            <a
-              className="button button-outline"
-              href="#contact"
-              onClick={handleNavClick("contact")}
-            >
-              Talk to Our Team
-            </a>
-          </div>
-          <span className="doodle doodle-rays" aria-hidden="true">✳</span>
+      <main className="pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-20 px-3 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-10 sm:space-y-14 lg:space-y-16">
+          <HeroABA onNavigate={scrollToSection} />
+          <PersonalisedTherapyABA />
+          <ServicesABA />
+          <WhoCanBenefitABA />
+          <WhyChooseUsABA />
+          <ContactABA />
         </div>
-        <div className="hero-photo photo-shape">
-          <img
-            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=85"
-            alt="Child enjoying a playful learning activity"
-          />
-          <span className="photo-sticker">
-            Every little
-            <br />
-            milestone matters <b>♡</b>
-          </span>
-        </div>
-        <span className="hero-spark" aria-hidden="true">✦</span>
-      </section>
+      </main>
 
-      <div className="section-kicker">CHILD DEVELOPMENT &amp; THERAPY CENTRE</div>
+      <FooterABA onNavigate={scrollToSection} />
 
-      <section className="intro section-wrap">
-        <div className="intro-photo photo-shape">
-          <img
-            src="https://images.unsplash.com/photo-1566004100631-35d015d6a491?auto=format&fit=crop&w=900&q=85"
-            alt="A child taking part in a positive learning activity"
-          />
-        </div>
-        <div className="intro-copy">
-          <span className="mini-label">Growing together, every day</span>
-          <h2>
-            Helping Every Child <span>Grow, Learn &amp; Thrive.</span>
-          </h2>
-          <p>
-            Every child is unique, and every child&apos;s developmental journey is different. We
-            provide personalised, evidence-informed therapy programmes that help children build
-            communication, social, behavioural, sensory and everyday living skills.
-          </p>
-          <p>
-            Our goal is to empower children, support families and make every little milestone count.
-          </p>
-        </div>
-        <span className="intro-star" aria-hidden="true">✧</span>
-      </section>
-
-      <section className="services section-wrap" id="services">
-        <div className="section-heading">
-          <span className="heading-spark" aria-hidden="true">✳</span>
-          <h2>Our Specialised Therapy Services</h2>
-          <span className="heading-spark" aria-hidden="true">✳</span>
-          <p>
-            We bring together specialised therapies under one roof, creating an integrated approach
-            to child development.
-          </p>
-        </div>
-        <div className="service-grid">
-          {services.map((service) => (
-            <article className={`service-card ${service.tone}`} key={service.number}>
-              <span className="service-number">{service.number}</span>
-              <span className="service-art" aria-hidden="true">
-                {service.art}
-              </span>
-              <h3>{service.title}</h3>
-              <span className="service-subtitle">{service.subtitle}</span>
-              <p>{service.description}</p>
-              <a
-                href="#contact"
-                className="learn-link"
-                onClick={handleNavClick("contact")}
-              >
-                Know more <span>→</span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="benefits section-wrap" id="benefit">
-        <div className="section-heading">
-          <span className="heading-spark" aria-hidden="true">✳</span>
-          <h2>Who Can Benefit From Our Services?</h2>
-          <span className="heading-spark" aria-hidden="true">✳</span>
-          <p>Our therapy programmes support children who may experience:</p>
-        </div>
-        <div className="benefit-grid">
-          {benefits.map(([icon, label, tone]) => (
-            <div className={`benefit-item ${tone}`} key={label}>
-              <span className="benefit-icon" aria-hidden="true">
-                {icon}
-              </span>
-              <strong>{label}</strong>
-            </div>
-          ))}
-        </div>
-        <p className="note">
-          <span>ⓘ</span> Every child is different. An individual assessment helps determine the
-          most appropriate support.
-        </p>
-      </section>
-
-      <section className="why section-wrap" id="why-us">
-        <div className="why-copy">
-          <div className="section-heading left">
-            <span className="heading-spark" aria-hidden="true">✳</span>
-            <h2>Why Choose Us?</h2>
-          </div>
-          <div className="reason-grid">
-            {reasons.map((reason) => (
-              <div className="reason" key={reason}>
-                <span>✓</span>
-                <p>{reason}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="why-photo photo-shape">
-          <img
-            src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1100&q=85"
-            alt="Family spending a happy moment together"
-          />
-        </div>
-      </section>
-
-      <section className="final-cta section-wrap">
-        <span className="cta-doodle" aria-hidden="true">✳</span>
-        <h2>
-          Let&apos;s work together to unlock
-          <br /> your child&apos;s potential.
-        </h2>
-        <span className="cta-divider" />
-        <WhatsAppButton light>Book an Assessment</WhatsAppButton>
-        <span className="cta-star" aria-hidden="true">✦</span>
-      </section>
-
-      <footer id="contact" className="footer section-wrap">
-        <Brand onClick={handleNavClick("home")} />
-        <div className="footer-detail">
-          <span aria-hidden="true">📍</span>
-          <p>
-            <b>Our Centre Address</b>
-            <br />
-            {CENTRE_ADDRESS}
-          </p>
-        </div>
-        <div className="footer-detail">
-          <span aria-hidden="true">☎</span>
-          <p>
-            <b>Phone</b>
-            <br />
-            <a href={`tel:${PHONE_DISPLAY.replace(/\s+/g, "")}`}>{PHONE_DISPLAY}</a>
-          </p>
-        </div>
-        <div className="footer-detail">
-          <span aria-hidden="true">✉</span>
-          <p>
-            <b>Email</b>
-            <br />
-            <a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a>
-          </p>
-        </div>
-      </footer>
-      <div className="copyright">
-        © {new Date().getFullYear()} JOIS Outcome ABA. All rights reserved.
-      </div>
+      {/* FLOATING WHATSAPP ACTION (Mobile & Desktop) */}
+      <a
+        href={BOOKING_WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Book for Assessment Consultation on WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#1E8E4E] hover:bg-[#187640] text-white px-4 py-3.5 shadow-[0_12px_30px_-6px_rgba(30,142,78,0.65)] ring-4 ring-white/80 transition-all hover:scale-105"
+      >
+        <WhatsAppIcon className="h-6 w-6" />
+        <span className="hidden sm:inline font-semibold text-sm pr-1">
+          WhatsApp Us
+        </span>
+      </a>
     </div>
   );
 };
