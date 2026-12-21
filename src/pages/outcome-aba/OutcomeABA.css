@@ -1120,15 +1120,21 @@
 .outcome-aba-page .hero-photo {
   height: clamp(390px, 39vw, 570px);
   border-radius: 34px 110px 34px 34px;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 28px 70px rgba(16, 56, 74, 0.16);
 }
 
 .outcome-aba-page .photo-sticker {
   font-size: 16px;
-  padding: 18px 24px;
-  left: -30px;
-  bottom: 28px;
+  padding: 16px 22px;
+  left: -24px;
+  bottom: 26px;
+  z-index: 2;
+  background: #fff;
+  color: #10384a;
+  border: 1px solid rgba(16, 56, 74, 0.1);
+  box-shadow: 0 12px 32px rgba(16, 56, 74, 0.22);
+  transform: rotate(-2deg);
 }
 
 .outcome-aba-page .section-kicker {
@@ -1481,6 +1487,13 @@
     border-radius: 26px 72px 26px 26px;
   }
 
+  .outcome-aba-page .photo-sticker {
+    left: 16px;
+    bottom: 16px;
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+
   .outcome-aba-page .intro {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -1611,5 +1624,867 @@
 
   .outcome-aba-page .final-cta h2 {
     font-size: 30px;
+  }
+}
+
+
+/* =========================================================
+   ANIMATIONS, MICRO-INTERACTIONS & VISIBILITY POLISH
+   ========================================================= */
+
+.outcome-aba-page {
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Ensure decorative doodles never block clicks or selection */
+.outcome-aba-page .doodle-rays,
+.outcome-aba-page .hero-spark,
+.outcome-aba-page .intro-star,
+.outcome-aba-page .heading-spark,
+.outcome-aba-page .cta-doodle,
+.outcome-aba-page .cta-star,
+.outcome-aba-page .service-art {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Keep card text cleanly above decorative emoji art */
+.outcome-aba-page .service-card > *:not(.service-art) {
+  position: relative;
+  z-index: 1;
+}
+
+.outcome-aba-page .service-art {
+  z-index: 0;
+  transition: transform 0.4s var(--ease-spring), filter 0.3s ease;
+}
+
+/* Rounded inner frame for hero photo so image zooms cleanly without clipping sticker */
+.outcome-aba-page .hero-photo .photo-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.outcome-aba-page .photo-shape img {
+  transition: transform 0.7s var(--ease-out-smooth);
+  will-change: transform;
+}
+
+.outcome-aba-page .hero-photo:hover img,
+.outcome-aba-page .intro-photo:hover img,
+.outcome-aba-page .why-photo:hover img {
+  transform: scale(1.045);
+}
+
+/* Scroll-aware header elevation */
+.outcome-aba-page .site-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+}
+
+.outcome-aba-page .site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 12px 32px rgba(16, 56, 74, 0.1);
+}
+
+/* Smooth nav link hover & active pill */
+.outcome-aba-page .main-nav a {
+  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-out-smooth);
+}
+
+.outcome-aba-page .main-nav a:hover {
+  background: #eaf5e6;
+  transform: translateY(-1px);
+}
+
+.outcome-aba-page .main-nav a.active {
+  background: #dcf0d6;
+  color: #0b4f4a;
+  box-shadow: inset 0 0 0 1px rgba(19, 139, 120, 0.14);
+}
+
+/* Glossy sheen sweep & tactile feedback on primary buttons */
+.outcome-aba-page .button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.outcome-aba-page .button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.outcome-aba-page .button-whatsapp::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s var(--ease-out-smooth);
+  pointer-events: none;
+}
+
+.outcome-aba-page .button-whatsapp:hover::after {
+  left: 140%;
+}
+
+.outcome-aba-page .button-outline {
+  transition: transform 0.25s var(--ease-spring), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.outcome-aba-page .button-outline:hover {
+  background: #10384a;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(16, 56, 74, 0.18);
+}
+
+/* Hero load entrance animations (always end visible) */
+@keyframes abaFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes abaFadeScale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes abaHighlightSweep {
+  from {
+    transform: rotate(-1deg) scaleX(0);
+  }
+  to {
+    transform: rotate(-1deg) scaleX(1);
+  }
+}
+
+@keyframes abaFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(8deg);
+  }
+}
+
+@keyframes abaTwinkle {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(14deg);
+  }
+}
+
+@keyframes abaStickerBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes abaHeartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.22);
+  }
+  32% {
+    transform: scale(0.98);
+  }
+  46% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes abaCtaPulse {
+  0% {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14), 0 0 0 0 rgba(255, 255, 255, 0.45);
+  }
+  70% {
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18), 0 0 0 14px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14), 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes abaMenuDrop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes abaBgShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.outcome-aba-page .hero-copy .eyebrow {
+  display: inline-block;
+  animation: abaFadeUp 0.65s var(--ease-out-smooth) 0.05s both;
+}
+
+.outcome-aba-page .hero-copy h1 {
+  animation: abaFadeUp 0.75s var(--ease-out-smooth) 0.14s both;
+}
+
+.outcome-aba-page .highlight::before {
+  transform-origin: left center;
+  animation: abaHighlightSweep 0.75s var(--ease-out-smooth) 0.52s both;
+}
+
+.outcome-aba-page .hero-copy > p {
+  animation: abaFadeUp 0.75s var(--ease-out-smooth) 0.24s both;
+}
+
+.outcome-aba-page .hero-actions {
+  animation: abaFadeUp 0.75s var(--ease-out-smooth) 0.34s both;
+}
+
+.outcome-aba-page .hero-photo {
+  animation: abaFadeScale 0.85s var(--ease-out-smooth) 0.2s both;
+}
+
+/* Always crisp & lively hero sticker */
+.outcome-aba-page .photo-sticker {
+  z-index: 3;
+  animation: abaStickerBob 4.2s ease-in-out 0.9s infinite;
+  transition: box-shadow 0.3s ease, transform 0.3s var(--ease-spring);
+}
+
+.outcome-aba-page .photo-sticker:hover {
+  animation-play-state: paused;
+  transform: translate3d(0, -4px, 0) scale(1.04) rotate(0deg);
+  box-shadow: 0 18px 36px rgba(16, 56, 74, 0.26);
+}
+
+.outcome-aba-page .photo-sticker b {
+  display: inline-block;
+  animation: abaHeartBeat 2.8s ease-in-out infinite;
+}
+
+/* Ambient twinkle & float on decorative sparks */
+.outcome-aba-page .doodle-rays {
+  animation: abaFloat 5.5s ease-in-out infinite;
+}
+
+.outcome-aba-page .hero-spark {
+  animation: abaTwinkle 4.2s ease-in-out 0.6s infinite;
+}
+
+.outcome-aba-page .intro-star {
+  animation: abaFloat 6s ease-in-out 0.4s infinite;
+}
+
+.outcome-aba-page .heading-spark {
+  display: inline-block;
+  animation: abaTwinkle 4.8s ease-in-out infinite;
+}
+
+.outcome-aba-page .cta-doodle {
+  animation: abaFloat 5s ease-in-out infinite;
+}
+
+.outcome-aba-page .cta-star {
+  animation: abaTwinkle 3.8s ease-in-out 0.5s infinite;
+}
+
+/* Card & tile interactive hover choreography */
+.outcome-aba-page .service-card {
+  transition: transform 0.32s var(--ease-spring), box-shadow 0.32s ease;
+}
+
+.outcome-aba-page .service-card:hover .service-art {
+  transform: rotate(6deg) scale(1.14) translate3d(0, -4px, 0);
+  filter: drop-shadow(0 10px 10px rgba(16, 56, 74, 0.14));
+}
+
+.outcome-aba-page .service-number {
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.outcome-aba-page .service-card:hover .service-number {
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(16, 56, 74, 0.15);
+}
+
+.outcome-aba-page .learn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s ease;
+}
+
+.outcome-aba-page .learn-link span {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.outcome-aba-page .learn-link:hover span,
+.outcome-aba-page .service-card:hover .learn-link span {
+  transform: translateX(6px);
+}
+
+.outcome-aba-page .benefit-item {
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.outcome-aba-page .benefit-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(19, 139, 120, 0.18);
+  box-shadow: 0 18px 34px rgba(16, 56, 74, 0.1);
+}
+
+.outcome-aba-page .benefit-icon {
+  display: inline-block;
+  transition: transform 0.32s var(--ease-spring);
+}
+
+.outcome-aba-page .benefit-item:hover .benefit-icon {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.outcome-aba-page .reason {
+  transition: transform 0.25s var(--ease-out-smooth);
+}
+
+.outcome-aba-page .reason:hover {
+  transform: translateX(5px);
+}
+
+.outcome-aba-page .reason > span {
+  transition: transform 0.28s var(--ease-spring), background-color 0.25s ease;
+}
+
+.outcome-aba-page .reason:hover > span {
+  transform: scale(1.15);
+  background: #138b78;
+}
+
+.outcome-aba-page .final-cta {
+  background-size: 140% 140%;
+  animation: abaBgShift 10s ease-in-out infinite;
+}
+
+.outcome-aba-page .final-cta .button-light {
+  animation: abaCtaPulse 3s ease-out infinite;
+}
+
+.outcome-aba-page .final-cta .button-light:hover {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.03);
+}
+
+.outcome-aba-page .footer-detail > span {
+  display: inline-block;
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.outcome-aba-page .footer-detail:hover > span {
+  transform: translateY(-3px) scale(1.14);
+}
+
+.outcome-aba-page .footer-detail a {
+  text-decoration: underline;
+  text-decoration-color: rgba(19, 139, 120, 0.3);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.outcome-aba-page .footer-detail a:hover {
+  color: #138b78;
+  text-decoration-color: #138b78;
+}
+
+/* Smooth scroll-reveal (ONLY hides items once JS adds .reveal-ready) */
+.outcome-aba-page.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.68s var(--ease-out-smooth),
+    transform 0.68s var(--ease-out-smooth);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.outcome-aba-page.reveal-ready [data-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.outcome-aba-page.reveal-ready [data-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.outcome-aba-page.reveal-ready [data-reveal="zoom"] {
+  transform: translate3d(0, 18px, 0) scale(0.95);
+}
+
+.outcome-aba-page.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Mobile menu open animation */
+@media (max-width: 800px) {
+  .outcome-aba-page.menu-open .main-nav {
+    animation: abaMenuDrop 0.28s var(--ease-out-smooth) both;
+  }
+
+  .outcome-aba-page .hero-spark,
+  .outcome-aba-page .doodle-rays {
+    font-size: 32px;
+  }
+
+  .outcome-aba-page .intro-star {
+    font-size: 38px;
+    top: 22px;
+    right: 12px;
+  }
+
+  .outcome-aba-page .service-art {
+    font-size: 56px;
+    right: 20px;
+    top: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .outcome-aba-page .photo-sticker {
+    left: 12px;
+    bottom: 12px;
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+
+  .outcome-aba-page .heading-spark {
+    font-size: 22px;
+  }
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .outcome-aba-page *,
+  .outcome-aba-page *::before,
+  .outcome-aba-page *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .outcome-aba-page.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* =========================================================
+   ADDITIONAL SECTIONS: JOURNEY, FOCUS AREAS & FAQ
+   ========================================================= */
+
+/* Slightly tighter tablet nav to fit 5 links cleanly */
+@media (max-width: 1120px) {
+  .outcome-aba-page .main-nav {
+    gap: 2px;
+  }
+
+  .outcome-aba-page .main-nav a {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+}
+
+/* HOW OUR THERAPY JOURNEY WORKS */
+.outcome-aba-page .journey {
+  padding-top: 84px;
+  padding-bottom: 88px;
+  background: #fffdf9;
+  position: relative;
+}
+
+.outcome-aba-page .journey-grid {
+  max-width: 1600px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+  position: relative;
+}
+
+.outcome-aba-page .journey-grid::before {
+  content: '';
+  position: absolute;
+  top: 54px;
+  left: 11%;
+  right: 11%;
+  border-top: 2px dashed rgba(19, 139, 120, 0.28);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.outcome-aba-page .journey-step {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border-radius: 26px;
+  padding: 28px 24px 26px;
+  text-align: center;
+  border: 1px solid rgba(16, 56, 74, 0.06);
+  box-shadow: 0 12px 30px rgba(16, 56, 74, 0.06);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.outcome-aba-page .journey-step:hover {
+  transform: translateY(-7px);
+  border-color: rgba(19, 139, 120, 0.2);
+  box-shadow: 0 22px 42px rgba(16, 56, 74, 0.11);
+}
+
+.outcome-aba-page .journey-icon-wrap {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  position: relative;
+  box-shadow: 0 8px 18px rgba(16, 56, 74, 0.08);
+  transition: transform 0.32s var(--ease-spring);
+}
+
+.outcome-aba-page .journey-step:hover .journey-icon-wrap {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.outcome-aba-page .journey-step.mint .journey-icon-wrap {
+  background: #e4f3e2;
+}
+
+.outcome-aba-page .journey-step.blue .journey-icon-wrap {
+  background: #e7f4fa;
+}
+
+.outcome-aba-page .journey-step.peach .journey-icon-wrap {
+  background: #fff0df;
+}
+
+.outcome-aba-page .journey-step.lavender .journey-icon-wrap {
+  background: #eee8f6;
+}
+
+.outcome-aba-page .journey-num {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  background: #10384a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.4px;
+  border: 2px solid #fff;
+}
+
+.outcome-aba-page .journey-step h3 {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+
+.outcome-aba-page .journey-step p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* EVERYDAY SKILLS & PARENT HIGHLIGHTS */
+.outcome-aba-page .focus-section {
+  padding-top: 84px;
+  padding-bottom: 88px;
+  background:
+    radial-gradient(circle at 6% 18%, rgba(255, 201, 40, 0.14), transparent 24%),
+    linear-gradient(120deg, #edf8f5 0%, #f7fbf5 55%, #fff8ec 100%);
+}
+
+.outcome-aba-page .focus-grid {
+  max-width: 1600px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.outcome-aba-page .focus-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  padding: 28px 24px;
+  border: 1px solid rgba(16, 56, 74, 0.06);
+  box-shadow: 0 12px 28px rgba(16, 56, 74, 0.055);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+}
+
+.outcome-aba-page .focus-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(16, 56, 74, 0.1);
+}
+
+.outcome-aba-page .focus-badge {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 1000;
+  color: #138b78;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.outcome-aba-page .focus-card h3 {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--navy);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.outcome-aba-page .focus-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.outcome-aba-page .skill-chips {
+  max-width: 1100px;
+  margin: 34px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.outcome-aba-page .skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid rgba(19, 139, 120, 0.18);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(16, 56, 74, 0.05);
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.outcome-aba-page .skill-chip:hover {
+  transform: translateY(-3px);
+  background: #e7f6f1;
+  border-color: rgba(19, 139, 120, 0.4);
+}
+
+/* FAQ SECTION */
+.outcome-aba-page .faq-section {
+  padding-top: 86px;
+  padding-bottom: 94px;
+  background: #fff;
+}
+
+.outcome-aba-page .faq-list {
+  max-width: 920px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.outcome-aba-page .faq-item {
+  background: #fffdf9;
+  border: 1.5px solid #e6ece9;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.outcome-aba-page .faq-item:hover {
+  border-color: #b7dfd4;
+}
+
+.outcome-aba-page .faq-item.open {
+  background: #f4fbf8;
+  border-color: #7cc9b8;
+  box-shadow: 0 14px 32px rgba(19, 139, 120, 0.09);
+}
+
+.outcome-aba-page .faq-question {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.outcome-aba-page .faq-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e4f3e2;
+  color: #0b6d5f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
+}
+
+.outcome-aba-page .faq-item.open .faq-toggle {
+  background: #138b78;
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+.outcome-aba-page .faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s var(--ease-out-smooth);
+}
+
+.outcome-aba-page .faq-item.open .faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.outcome-aba-page .faq-answer {
+  overflow: hidden;
+}
+
+.outcome-aba-page .faq-answer p {
+  margin: 0;
+  padding: 0 24px 22px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.outcome-aba-page .faq-cta-note {
+  text-align: center;
+  margin: 30px auto 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.outcome-aba-page .faq-cta-note a {
+  color: #138b78;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.outcome-aba-page .faq-cta-note a:hover {
+  color: #0b6356;
+}
+
+/* Responsive adjustments for new sections */
+@media (max-width: 1050px) {
+  .outcome-aba-page .journey-grid,
+  .outcome-aba-page .focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .outcome-aba-page .journey-grid::before {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .outcome-aba-page .journey,
+  .outcome-aba-page .focus-section,
+  .outcome-aba-page .faq-section {
+    padding-top: 64px;
+    padding-bottom: 68px;
+  }
+
+  .outcome-aba-page .faq-question {
+    font-size: 16px;
+    padding: 18px 20px;
+  }
+
+  .outcome-aba-page .faq-answer p {
+    padding: 0 20px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .outcome-aba-page .journey-grid,
+  .outcome-aba-page .focus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .outcome-aba-page .skill-chip {
+    font-size: 13px;
+    padding: 9px 14px;
+  }
+
+  .outcome-aba-page .faq-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
   }
 }
