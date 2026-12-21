@@ -61,7 +61,7 @@
   gap: 22px;
 }
 
-/* BRAND LOGO - REDUCED SIZE */
+/* BRAND LOGO */
 
 .outcome-aba-page .brand {
   display: inline-flex;
@@ -71,8 +71,8 @@
 }
 
 .outcome-aba-page .brand-mark {
-  width: 65px;
-  height: 45px;
+  width: 75px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -82,8 +82,8 @@
 }
 
 .outcome-aba-page .brand-mark img {
-  width: 65px !important;
-  height: 45px !important;
+  width: 75px !important;
+  height: 50px !important;
   object-fit: contain;
   display: block;
 }
@@ -117,6 +117,8 @@
   font-weight: 700;
   line-height: 1.2;
 }
+
+/* NAVIGATION */
 
 .outcome-aba-page .main-nav {
   display: flex;
@@ -195,7 +197,7 @@
   cursor: pointer;
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .outcome-aba-page .hero {
   min-height: 420px;
@@ -340,7 +342,7 @@
   letter-spacing: 3px;
 }
 
-/* INTRO SECTION */
+/* INTRO */
 
 .outcome-aba-page .intro {
   display: grid;
@@ -394,11 +396,7 @@
   font-size: 55px;
 }
 
-/* SERVICES */
-
-.outcome-aba-page .services {
-  padding: 15px 0 30px;
-}
+/* SECTION HEADINGS */
 
 .outcome-aba-page .section-heading {
   text-align: center;
@@ -425,6 +423,12 @@
   color: #f5b900;
   font-size: 30px;
   vertical-align: 2px;
+}
+
+/* SERVICES */
+
+.outcome-aba-page .services {
+  padding: 15px 0 30px;
 }
 
 .outcome-aba-page .service-grid {
@@ -706,16 +710,14 @@
   padding: 18px 10px 22px;
 }
 
-/* FOOTER LOGO SMALLER */
-
 .outcome-aba-page .footer .brand-mark {
-  width: 55px;
-  height: 38px;
+  width: 65px;
+  height: 45px;
 }
 
 .outcome-aba-page .footer .brand-mark img {
-  width: 55px !important;
-  height: 38px !important;
+  width: 65px !important;
+  height: 45px !important;
 }
 
 .outcome-aba-page .footer .brand-copy strong {
@@ -758,7 +760,7 @@
   font-size: 11px;
 }
 
-/* TABLET RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 1050px) {
   .outcome-aba-page .main-nav {
@@ -788,7 +790,7 @@
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 800px) {
   .outcome-aba-page .section-wrap {
@@ -833,13 +835,13 @@
   }
 
   .outcome-aba-page .brand-mark {
-    width: 55px;
-    height: 38px;
+    width: 65px;
+    height: 45px;
   }
 
   .outcome-aba-page .brand-mark img {
-    width: 55px !important;
-    height: 38px !important;
+    width: 65px !important;
+    height: 45px !important;
   }
 
   .outcome-aba-page .brand-divider {
