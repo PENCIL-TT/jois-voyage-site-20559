@@ -1,4 +1,3 @@
-
 import {
   useEffect,
   useRef,
@@ -329,7 +328,7 @@ const OutcomeABA = () => {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
+      revealEls.forEach((el) => el.setAttribute("data-revealed", "true"));
       return;
     }
 
@@ -337,10 +336,10 @@ const OutcomeABA = () => {
 
     const showIfVisible = (el: HTMLElement) => {
       if (
-        !el.classList.contains("is-visible") &&
+        el.getAttribute("data-revealed") !== "true" &&
         el.getBoundingClientRect().top < window.innerHeight + 60
       ) {
-        el.classList.add("is-visible");
+        el.setAttribute("data-revealed", "true");
         observer.unobserve(el);
       }
     };
@@ -349,7 +348,7 @@ const OutcomeABA = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.setAttribute("data-revealed", "true");
             observer.unobserve(entry.target);
           }
         });
@@ -359,7 +358,7 @@ const OutcomeABA = () => {
 
     revealEls.forEach((el) => {
       if (el.getBoundingClientRect().top < window.innerHeight + 40) {
-        el.classList.add("is-visible");
+        el.setAttribute("data-revealed", "true");
       } else {
         observer.observe(el);
       }
