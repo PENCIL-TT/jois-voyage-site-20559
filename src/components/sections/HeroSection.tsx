@@ -50,7 +50,7 @@ export const HeroSection = () => {
           {/* Blue Box */}
           <div className="p-5 sm:p-6 md:p-7 rounded-2xl bg-[#0EA5E9]/95 backdrop-blur-xl shadow-2xl text-white text-center">
             <p className="hidden md:inline-block rounded-full px-4 py-1 text-[11px] sm:text-xs font-medium bg-white/15 ring-1 ring-white/30 mb-3">
-              “Sailing into Learning”
+              “Sailing into Learnin”
             </p>
 
             <h1 className="font-heading font-extrabold leading-snug">
