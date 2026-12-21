@@ -30,6 +30,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const LinkTree = lazy(() => import("./pages/LinkTree"));
+const OutcomeABA = lazy(() => import("./pages/OutcomeABA"));
 
 // Component Imports
 import AdmissionPopup from "@/components/AdmissionPopup";
@@ -103,6 +104,7 @@ const App = () => (
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/links" element={<LinkTree />} />
+                <Route path="/outcome-aba" element={<OutcomeABA />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

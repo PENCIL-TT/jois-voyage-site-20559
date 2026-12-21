@@ -4,21 +4,30 @@ import {
   DialogContent,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import admissionImage from "@/assets/admission-popup.jpeg";
 
 export const AdmissionPopup = () => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isOutcomeAbaPage = pathname === "/outcome-aba";
 
   useEffect(() => {
+    if (isOutcomeAbaPage) {
+      setOpen(false);
+      return;
+    }
+
     // Show popup after 3 seconds on every page load
     const timer = setTimeout(() => {
       setOpen(true);
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isOutcomeAbaPage]);
+
+  if (isOutcomeAbaPage) return null;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
