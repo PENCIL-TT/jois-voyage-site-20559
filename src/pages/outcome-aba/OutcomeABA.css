@@ -2057,7 +2057,8 @@
   transform: translate3d(0, 18px, 0) scale(0.95);
 }
 
-.outcome-aba-page.reveal-ready [data-reveal].is-visible {
+.outcome-aba-page.reveal-ready [data-reveal].is-visible,
+.outcome-aba-page.reveal-ready [data-reveal][data-revealed="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -2412,6 +2413,7 @@
 
 .outcome-aba-page .faq-answer {
   overflow: hidden;
+  min-height: 0;
 }
 
 .outcome-aba-page .faq-answer p {
