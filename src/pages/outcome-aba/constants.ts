@@ -12,7 +12,7 @@ export const buildWhatsAppUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 export const BOOKING_WHATSAPP_URL = buildWhatsAppUrl(
-  "Hello JOIS - Outcome ABA, I would like to book an Assessment Consultation for my child."
+  "Hello JOIS ABA, I would like to book an Assessment Consultation for my child."
 );
 
 export const NAV_ITEMS = [
