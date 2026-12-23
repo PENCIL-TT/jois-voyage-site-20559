@@ -505,7 +505,7 @@ const OutcomeABA = () => {
           <div className="photo-frame">
 
             <img
-              src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=85"
+              src="/Colourful Jois Therapy Classroom.png"
               alt="Child enjoying a playful learning activity"
             />
 
