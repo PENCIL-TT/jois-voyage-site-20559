@@ -542,7 +542,7 @@ const OutcomeABA = () => {
         <div className="intro-photo photo-shape" data-reveal="left">
 
           <img
-            src="https://images.unsplash.com/photo-1566004100631-35d015d6a491?auto=format&fit=crop&w=900&q=85"
+            src="Inclusive Playtime at JOIS Learning Centre.png"
             alt="A child taking part in a positive learning activity"
           />
 
@@ -683,7 +683,7 @@ const OutcomeABA = () => {
 
 
           <h2>
-            How Our Therapy Journey Works
+            How Our Therapy Journey Works?
           </h2>
 
 
@@ -860,7 +860,7 @@ const OutcomeABA = () => {
         >
 
           <img
-            src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1100&q=85"
+            src="Joyful Classroom High-Five with Building Blocks.png"
             alt="Family spending a happy moment together"
           />
 
