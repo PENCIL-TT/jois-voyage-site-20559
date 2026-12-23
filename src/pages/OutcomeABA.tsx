@@ -229,7 +229,7 @@ function Brand({
       <span className="brand-divider" />
 
       <span className="brand-copy">
-        <strong>Outcome ABA</strong>
+        <strong>JOIS ABA</strong>
 
         <small>Child Development and Therapy Centre</small>
       </span>
@@ -1150,7 +1150,7 @@ const OutcomeABA = () => {
 
       <div className="copyright">
 
-        © {new Date().getFullYear()} JOIS Outcome ABA. All rights reserved.
+        © {new Date().getFullYear()} JOIS ABA. All rights reserved.
 
       </div>
 
