@@ -3,8 +3,8 @@
  * Uses the existing JOIS WhatsApp / phone and email from this site.
  * Update these constants if Outcome ABA has separate contact details.
  */
-export const WHATSAPP_NUMBER = "919940455190";
-export const PHONE_DISPLAY = "+91 99404 55190";
+export const WHATSAPP_NUMBER = "919940455580";
+export const PHONE_DISPLAY = "+91 99404 55580";
 export const EMAIL_ADDRESS = "admin@joischools.com";
 export const CENTRE_ADDRESS = "Chennai, Tamil Nadu";
 
