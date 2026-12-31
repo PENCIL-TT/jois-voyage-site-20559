@@ -191,11 +191,11 @@ function Brand({
         revealDelay ? ({ "--reveal-delay": revealDelay } as CSSProperties) : undefined
       }
     >
-<span className="brand-mark flex items-center shrink-0 overflow-visible pl-2">
+<span className="brand-mark flex items-center shrink-0 overflow-visible">
   <img
     src="/logo 2.jpg-cutout.png"
     alt="JOIS Brand Logo"
-    className="scale-[1.6] sm:scale-[1.7] md:scale-[1.8] lg:scale-[2.2]"
+    className="scale-[2.0] sm:scale-[2.0] md:scale-[2.1] lg:scale-[2.2]"
     style={{
       width: "100%",
       height: "100%",
