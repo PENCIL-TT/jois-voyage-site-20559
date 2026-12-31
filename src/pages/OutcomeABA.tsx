@@ -211,18 +211,13 @@ function Brand({
         revealDelay ? ({ "--reveal-delay": revealDelay } as CSSProperties) : undefined
       }
     >
-      <span className="brand-mark">
-
-<img
-  src="/logo 2.jpg-cutout.png"
-  alt="JOIS Brand Logo"
-  className="w-[160px] md:w-[200px] lg:w-[250px] h-auto object-contain shrink-0"
-/>
-
-      </span>
-
-     
-
+<span className="brand-mark flex items-center justify-center shrink-0 overflow-visible w-[180px] md:w-[240px] lg:w-[280px] max-w-none">
+  <img
+    src="/logo 2.jpg-cutout.png"
+    alt="JOIS Brand Logo"
+    className="w-full h-auto max-w-none object-contain block"
+  />
+</span>
     </a>
   );
 }
