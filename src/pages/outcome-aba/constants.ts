@@ -6,7 +6,7 @@
 export const WHATSAPP_NUMBER = "919940455580";
 export const PHONE_DISPLAY = "+91 99404 55580";
 export const EMAIL_ADDRESS = "admin@joischools.com";
-export const CENTRE_ADDRESS = "Chennai, Tamil Nadu";
+export const CENTRE_ADDRESS = "1/13, MR Radha Street, Pudupakkam,OMR Near SIPCOT Siruseri,Chennai – 603103";
 
 export const buildWhatsAppUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
