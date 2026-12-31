@@ -213,16 +213,16 @@ function Brand({
     >
       <span className="brand-mark">
 
-        <img
-          src="/logo 2.jpg-cutout.png"
-          alt="JOIS Brand Logo"
-          style={{
-            width: "100%",
-            height: "auto",
-            display: "block",
-            objectFit: "contain",
-          }}
-        />
+<img
+  src="/logo 2.jpg-cutout.png"
+  alt="JOIS Brand Logo"
+  style={{
+    width: "250px",
+    height: "auto",
+    display: "block",
+    objectFit: "contain",
+  }}
+/>
 
       </span>
 
