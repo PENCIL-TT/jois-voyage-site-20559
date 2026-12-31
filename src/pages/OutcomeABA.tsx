@@ -212,7 +212,7 @@ function Brand({
       }
     >
 <span className="brand-mark flex items-center justify-center shrink-0 overflow-visible w-[180px] md:w-[240px] lg:w-[280px] max-w-none">
- <img
+<img
   src="/logo 2.jpg-cutout.png"
   alt="JOIS Brand Logo"
   style={{
@@ -221,7 +221,7 @@ function Brand({
     maxWidth: "none",
     display: "block",
     objectFit: "contain",
-    transform: "scale(1.8)",
+    transform: "scale(2.0)",
     transformOrigin: "center",
   }}
 />
