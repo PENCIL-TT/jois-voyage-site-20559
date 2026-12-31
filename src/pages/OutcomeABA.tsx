@@ -221,7 +221,7 @@ function Brand({
     maxWidth: "none",
     display: "block",
     objectFit: "contain",
-    transform: "scale(2.0)",
+    transform: "scale(2.2)",
     transformOrigin: "center",
   }}
 />
