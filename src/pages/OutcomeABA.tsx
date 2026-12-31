@@ -216,12 +216,7 @@ function Brand({
 <img
   src="/logo 2.jpg-cutout.png"
   alt="JOIS Brand Logo"
-  style={{
-    width: "250px",
-    height: "auto",
-    display: "block",
-    objectFit: "contain",
-  }}
+  className="w-[160px] md:w-[200px] lg:w-[250px] h-auto object-contain shrink-0"
 />
 
       </span>
