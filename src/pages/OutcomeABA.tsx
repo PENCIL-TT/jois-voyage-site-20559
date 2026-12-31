@@ -29,26 +29,6 @@ const services = [
     tone: "mint",
     art: "🧩",
   },
-
-  {
-    number: "02",
-    title: "Speech & Language Therapy",
-    subtitle: "Helping Children Find Their Voice",
-    description:
-      "Supporting children with speech clarity, language development, understanding, expression, social communication and alternative communication methods when appropriate.",
-    tone: "peach",
-    art: "💬",
-  },
-
-  {
-    number: "03",
-    title: "Occupational Therapy",
-    subtitle: "Building Everyday Independence",
-    description:
-      "Helping children develop fine motor skills, sensory processing, coordination, self-care abilities, attention and participation in everyday activities.",
-    tone: "lavender",
-    art: "🪁",
-  },
 ];
 
 
