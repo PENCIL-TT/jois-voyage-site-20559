@@ -195,13 +195,13 @@ function Brand({
 <img
   src="/logo 2.jpg-cutout.png"
   alt="JOIS Brand Logo"
+  className="scale-[1.3] sm:scale-[1.5] md:scale-[1.8] lg:scale-[2.2]"
   style={{
     width: "100%",
     height: "100%",
     maxWidth: "none",
     display: "block",
     objectFit: "contain",
-    transform: "scale(2.2)",
     transformOrigin: "center",
   }}
 />
