@@ -226,13 +226,7 @@ function Brand({
 
       </span>
 
-      <span className="brand-divider" />
-
-      <span className="brand-copy">
-        <strong>JOIS ABA</strong>
-
-        <small>Child Development and Therapy Centre</small>
-      </span>
+     
 
     </a>
   );
