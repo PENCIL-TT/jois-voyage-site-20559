@@ -214,7 +214,7 @@ function Brand({
       <span className="brand-mark">
 
         <img
-          src="/assets/jois-logo-BUnvOotz.png"
+          src="/logo 2.jpg-cutout.png"
           alt="JOIS Brand Logo"
           style={{
             width: "100%",
